@@ -1,0 +1,24 @@
+{
+  "name": "Sangli Property Hub — सांगली प्रॉपर्टी हब",
+  "short_name": "SangliPropHub",
+  "description": "सुवर्णनगरीतील सुवर्ण गुंतवणूक — सांगली जिल्ह्यातील फ्लॅट्स, NA प्लॉट्स, शेतजमीन, 15 कॅल्क्युलेटर्स व प्रॉपर्टी सेवा.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#1565C0",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

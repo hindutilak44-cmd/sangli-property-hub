@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सांगली प्रॉपर्टी हब | Sangli Property Hub — Flats, NA Plots & Land</title>
+  <meta name="description" content="सांगली जिल्ह्यातील खात्रीशीर फ्लॅट्स, NA प्लॉट्स, शेतजमीन, कमर्शियल दुकाने, EMI कॅल्क्युलेटर आणि होम लोन सेवा — सांगली प्रॉपर्टी हब." />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1565C0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <style>
+    .hero-req-cta {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.65);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-req-cta span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFF8E1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-req-cta button {
+      background: #FFA000;
+      color: #1A2332;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <div id="app-header"></div>
+
+  <!-- 1. Hero + Location Selector + Search Bar -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-top-row">
+        <div class="location-pill">
+          <i class="fa-solid fa-location-dot" style="color:#FFA000;"></i>
+          <select id="talukaSelect" onchange="filterByTaluka()">
+            <option value="all">संपूर्ण सांगली जिल्हा (All Talukas)</option>
+            <option value="Sangli">सांगली शहर (विश्रामबाग / धामणी रोड)</option>
+            <option value="Miraj">मिरज (Miraj)</option>
+            <option value="Kupwad">कुपवाड (Kupwad MIDC)</option>
+            <option value="Islampur">इस्लामपूर / वाळवा</option>
+            <option value="Vita">विटा / खानापूर</option>
+            <option value="Tasgaon">तासगाव (Tasgaon)</option>
+            <option value="Palus">पलूस (Palus)</option>
+            <option value="Kadegaon">कडेगाव (Kadegaon)</option>
+            <option value="KavatheMahankal">कवठेमहांकाळ</option>
+            <option value="Shirala">शिराळा (Shirala)</option>
+            <option value="Atpadi">आटपाडी (Atpadi)</option>
+            <option value="Jat">जत (Jat)</option>
+          </select>
+        </div>
+        <span style="font-size:11.5px; opacity:0.9;"><i class="fa-solid fa-shield-halved"></i> Verified Sangli Ecosystem</span>
+      </div>
+
+      <h2 class="hero-tagline" data-i18n="heroTitle">सांगली जिल्ह्यातील खात्रीशीर फ्लॅट, NA प्लॉट व जमीन शोधा</h2>
+      <p class="hero-sub" data-i18n="heroSub">थेट बिल्डर आणि जमीन मालकांकडून — शून्य गोंधळ, पारदर्शक माहिती</p>
+
+      <div class="search-card">
+        <div class="search-tabs">
+          <button class="search-tab active" onclick="setSearchTab(this, 'flat')" data-i18n="tabBuy">खरेदी (फ्लॅट/घर)</button>
+          <button class="search-tab" onclick="setSearchTab(this, 'plot')" data-i18n="tabPlot">NA प्लॉट / जमीन</button>
+          <button class="search-tab" onclick="setSearchTab(this, 'commercial')" data-i18n="tabCommercial">कमर्शियल / दुकान</button>
+        </div>
+        <div class="search-inputs">
+          <div class="search-field">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="heroKeyword" data-i18n-placeholder="searchPlaceholder" placeholder="विश्रामबाग, कुपवाड, मिरज, इस्लामपूर शोधा..." />
+          </div>
+          <div class="search-field">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <select id="heroBudget">
+              <option value="all" data-i18n="allBudget">सर्व बजेट</option>
+              <option value="20">₹20 लाखांपर्यंत</option>
+              <option value="40">₹20 ते ₹40 लाख</option>
+              <option value="75">₹40 ते ₹75 लाख</option>
+              <option value="100">₹75 लाखांपुढे</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <i class="fa-solid fa-building"></i>
+            <select id="heroConfig">
+              <option value="all">सर्व प्रकार (BHK / गुंठे)</option>
+              <option value="1BHK">1 BHK</option>
+              <option value="2BHK">2 BHK</option>
+              <option value="3BHK">3 BHK+</option>
+              <option value="NA">NA Plot (गुंठे)</option>
+            </select>
+          </div>
+          <button class="btn-search-main" onclick="runHeroSearch()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="searchBtn">प्रॉपर्टी शोधा</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Strip: "मला घर / प्रॉपर्टी हवी आहे" -->
+      <div class="hero-req-cta">
+        <span><i class="fa-solid fa-house-circle-check" style="color:#FFA000;"></i> तुमच्या बजेटमधील घर किंवा NA प्लॉट शोधायला मदत हवी आहे का?</span>
+        <button type="button" onclick="scrollToRequirement()">मला घर / प्रॉपर्टी हवी आहे →</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 2. Property Categories -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-layer-group"></i> <span data-i18n="secCategories">प्रॉपर्टी प्रकार</span></h3>
+      </div>
+      <div class="category-strip">
+        <a href="./pages/search.html?type=flat" class="cat-item">
+          <div class="cat-icon"><i class="fa-solid fa-building"></i></div>
+          <div class="cat-label" data-i18n="catFlats">फ्लॅट्स</div>
+        </a>
+        <a href="./pages/search.html?type=rowhouse" class="cat-item gold-cat">
+          <div class="cat-icon"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="cat-label" data-i18n="catRowHouse">रो-हाऊस / बंगले</div>
+        </a>
+        <a href="./pages/search.html?type=plot" class="cat-item">
+          <div class="cat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <div class="cat-label" data-i18n="catNaPlot">NA प्लॉट्स</div>
+        </a>
+        <a href="./pages/search.html?type=farmplot" class="cat-item gold-cat">
+          <div class="cat-icon"><i class="fa-solid fa-tree"></i></div>
+          <div class="cat-label" data-i18n="catFarmPlot">फार्म प्लॉट्स</div>
+        </a>
+        <a href="./pages/search.html?type=land" class="cat-item">
+          <div class="cat-icon"><i class="fa-solid fa-tractor"></i></div>
+          <div class="cat-label" data-i18n="catAgriLand">शेतजमीन</div>
+        </a>
+        <a href="./pages/search.html?type=commercial" class="cat-item gold-cat">
+          <div class="cat-icon"><i class="fa-solid fa-store"></i></div>
+          <div class="cat-label" data-i18n="catShops">दुकाने / ऑफिस</div>
+        </a>
+        <a href="./pages/search.html?type=resale" class="cat-item">
+          <div class="cat-icon"><i class="fa-solid fa-key"></i></div>
+          <div class="cat-label" data-i18n="catResale">रिसेल प्रॉपर्टी</div>
+        </a>
+        <a href="./pages/search.html?type=upcoming" class="cat-item gold-cat">
+          <div class="cat-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+          <div class="cat-label" data-i18n="catUpcoming">आगामी प्रोजेक्ट्स</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Builder Launch Ads: Ticker + Poster Slider + 10-Sec Video Reels + Flash Popup -->
+    <div id="sph-front-ads-root"></div>
+
+    <!-- 3. Featured & Verified Properties -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-star"></i> <span data-i18n="secFeatured">फीचर्ड प्रोजेक्ट्स (Featured)</span></h3>
+        <a href="./pages/search.html" class="view-all-link" data-i18n="viewAll">सर्व पहा →</a>
+      </div>
+      <div class="property-grid" id="featuredPropertiesGrid">
+        <!-- JS मध्ये लोड होईल (पुढे थेट Firestore मधून येईल) -->
+      </div>
+    </section>
+
+    <!-- 4. Popular Locations in Sangli District -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-location-crosshairs"></i> <span data-i18n="secLocations">सांगली जिल्ह्यातील लोकप्रिय ठिकाणे</span></h3>
+      </div>
+      <div class="chip-scroll">
+        <a href="./pages/search.html?loc=Vishrambag" class="loc-chip">विश्रामबाग <span>Flats</span></a>
+        <a href="./pages/search.html?loc=Dhamni" class="loc-chip">धामणी रोड <span>Premium</span></a>
+        <a href="./pages/search.html?loc=Vijaynagar" class="loc-chip">विजयनगर <span>Plots</span></a>
+        <a href="./pages/search.html?loc=Kupwad" class="loc-chip">कुपवाड MIDC <span>Budget</span></a>
+        <a href="./pages/search.html?loc=Miraj" class="loc-chip">मिरज <span>Medical Hub</span></a>
+        <a href="./pages/search.html?loc=Islampur" class="loc-chip">इस्लामपूर <span>Growing</span></a>
+        <a href="./pages/search.html?loc=Vita" class="loc-chip">विटा <span>Plots</span></a>
+        <a href="./pages/search.html?loc=Tasgaon" class="loc-chip">तासगाव <span>Land</span></a>
+      </div>
+    </section>
+
+    <!-- 5. Popular Builders (Connected to Builder Mini-Sites) -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-city"></i> <span data-i18n="secBuilders">लोकप्रिय बिल्डर्स व डेव्हलपर्स</span></h3>
+        <a href="./pages/auth.html?role=builder" class="view-all-link">बिल्डर नोंदणी →</a>
+      </div>
+      <div class="chip-scroll">
+        <div class="builder-card">
+          <div class="builder-badge">KR</div>
+          <h4>कृष्णा रिअॅल्टी ग्रुप</h4>
+          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> KYC Verified • 4 Projects</p>
+        </div>
+        <div class="builder-card">
+          <div class="builder-badge">SV</div>
+          <h4>सुवर्णभूमी डेव्हलपर्स</h4>
+          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> NA Layouts • 6 Projects</p>
+        </div>
+        <div class="builder-card">
+          <div class="builder-badge">SD</div>
+          <h4>सह्याद्री कन्स्ट्रक्शन्स</h4>
+          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> RERA Reg • 3 Projects</p>
+        </div>
+        <div class="builder-card">
+          <div class="builder-badge">+</div>
+          <h4>तुमचे प्रोजेक्ट जोडा</h4>
+          <p>सांगली प्रॉपर्टी हब वर मोफत सुरुवात करा</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Growth Features: "मला घर / प्रॉपर्टी हवी आहे" (Reverse Lead Form) + सांगली परिसर दर तक्ता -->
+    <div id="sph-growth-root"></div>
+
+    <!-- 6. Financial Tools Shortcut -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-calculator"></i> <span data-i18n="secTools">फायनान्शियल टूल्स व कॅल्क्युलेटर्स (15 टूल्स)</span></h3>
+        <a href="./pages/tools.html" class="view-all-link" data-i18n="viewAll">सर्व पहा →</a>
+      </div>
+      <div class="tools-grid">
+        <a href="./pages/tools.html#emi" class="tool-box">
+          <h4 data-i18n="toolEmi">होम लोन EMI कॅल्क्युलेटर</h4>
+          <p data-i18n="toolEmiSub">मासिक हप्ता व व्याज मोजा</p>
+        </a>
+        <a href="./pages/tools.html#stampduty" class="tool-box gold-border">
+          <h4 data-i18n="toolStamp">स्टॅम्प ड्युटी कॅल्क्युलेटर</h4>
+          <p data-i18n="toolStampSub">महाराष्ट्र नोंदणी खर्च अंदाज</p>
+        </a>
+        <a href="./pages/tools.html#area" class="tool-box">
+          <h4 data-i18n="toolArea">गुंठे / Sq.Ft. कन्व्हर्टर</h4>
+          <p data-i18n="toolAreaSub">एकर, गुंठे व चौ.फूट रूपांतरण</p>
+        </a>
+        <a href="./pages/tools.html#eligibility" class="tool-box gold-border">
+          <h4 data-i18n="toolAfford">कर्ज पात्रता (Eligibility)</h4>
+          <p data-i18n="toolAffordSub">पगारानुसार किती लोन मिळेल</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. Knowledge Center Preview -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-book-open"></i> <span data-i18n="secKnowledge">प्रॉपर्टी खरेदी मार्गदर्शन व टिप्स</span></h3>
+        <a href="./pages/knowledge.html" class="view-all-link" data-i18n="viewAll">सर्व पहा →</a>
+      </div>
+      <div class="guide-grid">
+        <a href="./pages/knowledge.html#na-check" class="guide-card">
+          <div class="guide-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <div>
+            <h4>NA प्लॉट घेताना तपासायच्या 7 गोष्टी</h4>
+            <p>7/12 उतारा, झोन दाखला, रस्ता रुंदी व कलेक्टर NA ऑर्डर माहिती</p>
+          </div>
+        </a>
+        <a href="./pages/knowledge.html#rera" class="guide-card">
+          <div class="guide-icon"><i class="fa-solid fa-building-shield"></i></div>
+          <div>
+            <h4>MahaRERA क्रमांक कसा तपासायचा?</h4>
+            <p>फ्लॅट बुकिंगपूर्वी प्रोजेक्टची अधिकृत वैधता तपासण्याची सोपी पद्धत</p>
+          </div>
+        </a>
+        <a href="./pages/knowledge.html#loan" class="guide-card">
+          <div class="guide-icon"><i class="fa-solid fa-landmark"></i></div>
+          <div>
+            <h4>होम लोन व स्टॅम्प ड्युटी सवलत</h4>
+            <p>महिला खरेदीदारांसाठी सवलत आणि बँक कागदपत्रांची यादी</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. Services & Local Advertisement Banner -->
+    <section class="section-block">
+      <div class="promo-banner">
+        <div>
+          <span class="badge badge-featured" style="margin-bottom:6px;">SPH SERVICES HUB</span>
+          <h3 data-i18n="promoTitle">होम लोन, इंटेरिअर किंवा कायदेशीर सल्ला हवा आहे का?</h3>
+          <p data-i18n="promoSub">सांगलीतील विश्वासार्ह बँका, वकील, आर्किटेक्ट व इंटेरिअर डिझायनर्स एकाच ठिकाणी.</p>
+        </div>
+        <a href="./pages/services.html" class="btn-dark" data-i18n="promoBtn">सेवा पहा</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Enquiry Modal (Consent-based Lead Capture) -->
+  <div class="modal-overlay" id="enquiryModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15.5px; color:var(--primary-dark);" data-i18n="modalTitle">थेट बिल्डर / मालकाशी चौकशी करा</h3>
+        <button class="modal-close" onclick="closeEnquiryModal()">✕</button>
+      </div>
+      <p id="modalPropName" style="font-size:12.5px; font-weight:700; color:var(--accent); margin-bottom:10px;"></p>
+      <form onsubmit="submitEnquiry(event)">
+        <div class="form-group">
+          <label data-i18n="labelName">तुमचे पूर्ण नाव</label>
+          <input type="text" id="enqName" required placeholder="उदा. अजित पाटील" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="labelPhone">मोबाईल नंबर (10 अंकी)</label>
+          <input type="tel" id="enqPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" id="enqConsent" required checked />
+          <span data-i18n="consentText">मी या प्रॉपर्टीच्या माहितीसाठी माझा संपर्क क्रमांक संबंधित बिल्डर/मालकासोबत शेअर करण्यास संमती देतो.</span>
+        </label>
+        <button type="submit" class="btn-search-main" data-i18n="submitEnquiry">चौकशी पाठवा</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Footer & Bottom Nav -->
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <!-- Firebase Compat (Hybrid Ready) + Core Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./js/firebase-config.js"></script>
+  <script src="./js/lang.js"></script>
+  <script src="./js/components.js"></script>
+  <script src="./js/homepage-ads.js"></script>
+  <script src="./js/growth-features.js"></script>
+
+  <!-- Homepage Logic (Demo Data -> Next step: Live Firestore) -->
+  <script>
+    let selectedSearchType = "flat";
+    let activeEnquiryProp = { id: "", title: "" };
+
+    // डेमो डेटा (Firebase जोडल्यावर हा थेट 'properties' कलेक्शनमधून लोड होईल)
+    const DEMO_PROPERTIES = [
+      {
+        id: "SPH-SGL-101",
+        title: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
+        location: "विश्रामबाग, सांगली",
+        taluka: "Sangli",
+        type: "flat",
+        price: 4200000,
+        priceText: "₹42 लाख",
+        area: "980 Sq.Ft.",
+        spec2: "2 BHK • Ready",
+        badge: "MahaRERA",
+        verified: true,
+        featured: true,
+        updated: "28 Nov 2026",
+        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=70",
+        phone: "9423151668"
+      },
+      {
+        id: "SPH-SGL-102",
+        title: "सुवर्णनगरी NA प्लॉटिंग लेआउट",
+        location: "धामणी रोड, सांगली",
+        taluka: "Sangli",
+        type: "plot",
+        price: 1850000,
+        priceText: "₹18.5 लाख",
+        area: "2 गुंठे (2,178 Sq.Ft.)",
+        spec2: "R-Zone • 30ft रोड",
+        badge: "Collector NA",
+        verified: true,
+        featured: true,
+        updated: "27 Nov 2026",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=70",
+        phone: "9423151668"
+      },
+      {
+        id: "SPH-MRJ-103",
+        title: "शांतीवन रो-हाऊस व कॉर्नर दुकाने",
+        location: "कुपवाड-मिरज रोड, मिरज",
+        taluka: "Miraj",
+        type: "rowhouse",
+        price: 5600000,
+        priceText: "₹56 लाख",
+        area: "1,350 Sq.Ft.",
+        spec2: "3 BHK Duplex • Parking",
+        badge: "MahaRERA",
+        verified: true,
+        featured: false,
+        updated: "26 Nov 2026",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=70",
+        phone: "9423151668"
+      }
+    ];
+
+    function calcApproxEmi(price) {
+      const loan = price * 0.80; // 80% Loan
+      const r = 8.75 / 12 / 100;
+      const n = 20 * 12;
+      const emi = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      return Math.round(emi).toLocaleString("en-IN");
+    }
+
+    function getSavedIds() {
+      return JSON.parse(localStorage.getItem("sph_saved") || "[]");
+    }
+
+    function toggleSave(id, btn) {
+      let saved = getSavedIds();
+      if (saved.includes(id)) {
+        saved = saved.filter(x => x !== id);
+        btn.classList.remove("saved");
+        btn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+      } else {
+        saved.push(id);
+        btn.classList.add("saved");
+        btn.innerHTML = '<i class="fa-solid fa-heart"></i>';
+      }
+      localStorage.setItem("sph_saved", JSON.stringify(saved));
+    }
+
+    function renderProperties(list) {
+      const grid = document.getElementById("featuredPropertiesGrid");
+      const saved = getSavedIds();
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="background:#fff; padding:24px; border-radius:14px; text-align:center; grid-column:1/-1;">
+          <p style="font-weight:700; color:#5A6779;">या तालुक्यामध्ये सध्या डेमो प्रॉपर्टी नाही. कृपया 'संपूर्ण सांगली जिल्हा' निवडा.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isSaved = saved.includes(p.id);
+        const waMsg = encodeURIComponent(`नमस्कार, Sangli Property Hub वर तुमची प्रॉपर्टी पाहिली: ${p.title} (${p.id}). कृपया अधिक माहिती द्या.`);
+        return `
+          <article class="prop-card">
+            <div class="prop-img-wrap">
+              <a href="./pages/property.html?id=${p.id}">
+                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+              </a>
+              <div class="prop-badges-top">
+                ${p.featured ? '<span class="badge badge-featured"><i class="fa-solid fa-crown"></i> Featured</span>' : ''}
+                ${p.verified ? '<span class="badge badge-verified"><i class="fa-solid fa-check"></i> Verified</span>' : ''}
+                <span class="badge ${p.type === 'plot' ? 'badge-na' : 'badge-rera'}">${p.badge}</span>
+              </div>
+              <button class="btn-fav ${isSaved ? 'saved' : ''}" onclick="toggleSave('${p.id}', this)" aria-label="Save">
+                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+              <div class="prop-price-tag">${p.priceText}</div>
+            </div>
+
+            <div class="prop-body">
+              <div class="prop-id-row">
+                <span>ID: ${p.id}</span>
+                <span>Updated: ${p.updated}</span>
+              </div>
+              <a href="./pages/property.html?id=${p.id}" class="prop-title">${p.title}</a>
+              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
+
+              <div class="prop-specs">
+                <span><i class="fa-solid fa-ruler-combined"></i> ${p.area}</span>
+                <span>•</span>
+                <span>${p.spec2}</span>
+              </div>
+
+              <div class="prop-emi-hint">
+                <span><i class="fa-solid fa-calculator"></i> अंदाजे EMI: ₹${calcApproxEmi(p.price)}/महिना</span>
+                <a href="./pages/tools.html?price=${p.price}#emi" style="text-decoration:underline;">गणना करा</a>
+              </div>
+
+              <div class="prop-actions">
+                <a href="tel:${p.phone}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> <span data-i18n="btnCall">कॉल</span></a>
+                <a href="https://wa.me/91${p.phone}?text=${waMsg}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <button class="btn-action btn-enquire" onclick="openEnquiryModal('${p.id}', '${p.title}')">
+                  <span data-i18n="btnEnquire">चौकशी करा</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterByTaluka() {
+      const val = document.getElementById("talukaSelect").value;
+      const filtered = val === "all" ? DEMO_PROPERTIES : DEMO_PROPERTIES.filter(p => p.taluka === val);
+      renderProperties(filtered);
+    }
+
+    function setSearchTab(btn, type) {
+      document.querySelectorAll(".search-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedSearchType = type;
+    }
+
+    function runHeroSearch() {
+      const kw = encodeURIComponent(document.getElementById("heroKeyword").value.trim());
+      const budget = document.getElementById("heroBudget").value;
+      const taluka = document.getElementById("talukaSelect").value;
+      window.location.href = `./pages/search.html?type=${selectedSearchType}&taluka=${taluka}&budget=${budget}&q=${kw}`;
+    }
+
+    function scrollToRequirement() {
+      const sec = document.getElementById("buyerRequirementSection") || document.getElementById("sph-growth-root");
+      if (sec) {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openEnquiryModal(id, title) {
+      activeEnquiryProp = { id, title };
+      document.getElementById("modalPropName").textContent = `${title} (${id})`;
+      document.getElementById("enquiryModal").classList.add("open");
+    }
+
+    function closeEnquiryModal() {
+      document.getElementById("enquiryModal").classList.remove("open");
+    }
+
+    async function submitEnquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById("enqName").value.trim();
+      const phone = document.getElementById("enqPhone").value.trim();
+
+      if (window.SPH_DB && typeof window.SPH_DB.saveLead === "function") {
+        await window.SPH_DB.saveLead({
+          id: "LD-" + Math.floor(100 + Math.random() * 899),
+          propertyId: activeEnquiryProp.id,
+          propertyTitle: activeEnquiryProp.title,
+          customerName: name,
+          customerPhone: phone,
+          customerConsent: true
+        });
+      }
+
+      alert(`धन्यवाद ${name}! तुमची चौकशी नोंदवली गेली आहे. संबंधित बिल्डर/मालक लवकरच संपर्क साधतील.`);
+      closeEnquiryModal();
+      e.target.reset();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProperties(DEMO_PROPERTIES);
+    });
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
