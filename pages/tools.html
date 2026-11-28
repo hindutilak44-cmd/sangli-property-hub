@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 फायनान्शियल टूल्स व कॅल्क्युलेटर्स | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .calc-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .calc-pill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+    .calc-pill-card i {
+      color: var(--accent);
+      font-size: 15px;
+      width: 20px;
+      text-align: center;
+    }
+    .calc-pill-card.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .calc-pill-card.active i { color: var(--gold); }
+
+    .calc-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .calc-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-panel.active { display: block; }
+    .calc-panel h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .calc-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .calc-inputs label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+    .calc-inputs input,
+    .calc-inputs select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      background: var(--bg-body);
+    }
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .res-card {
+      background: var(--bg-body);
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+    .res-card.highlight {
+      background: var(--gold-light);
+      border-left-color: var(--accent);
+    }
+    .res-card small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .res-card strong {
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+    .disclaimer-bar {
+      background: #FFF8E1;
+      border: 1px solid #FFE082;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #5D4037;
+      margin-top: 14px;
+    }
+    @media (min-width: 768px) {
+      .calc-selector-grid { grid-template-columns: repeat(5, 1fr); }
+      .calc-workspace { grid-template-columns: 2fr 1fr; align-items: start; }
+      .calc-inputs { grid-template-columns: repeat(2, 1fr); }
+      .res-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h2><i class="fa-solid fa-calculator"></i> 15 प्रॉपर्टी फायनान्शियल कॅल्क्युलेटर्स</h2>
+      <p>होम लोन EMI, महाराष्ट्र स्टॅम्प ड्युटी, गुंठे कन्व्हर्टर, बांधकाम खर्च आणि ROI एकाच छताखाली</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 15 Calculator Selector Cards -->
+    <div class="calc-selector-grid" id="calcCardsBar">
+      <div class="calc-pill-card active" data-calc="emi" onclick="switchCalc('emi', this)"><i class="fa-solid fa-percent"></i> 1. EMI कॅल्क्युलेटर</div>
+      <div class="calc-pill-card" data-calc="eligibility" onclick="switchCalc('eligibility', this)"><i class="fa-solid fa-user-check"></i> 2. कर्ज पात्रता</div>
+      <div class="calc-pill-card" data-calc="affordability" onclick="switchCalc('affordability', this)"><i class="fa-solid fa-wallet"></i> 3. बजेट अंदाज</div>
+      <div class="calc-pill-card" data-calc="stampduty" onclick="switchCalc('stampduty', this)"><i class="fa-solid fa-stamp"></i> 4. स्टॅम्प ड्युटी</div>
+      <div class="calc-pill-card" data-calc="area" onclick="switchCalc('area', this)"><i class="fa-solid fa-ruler-combined"></i> 5. गुंठे कन्व्हर्टर</div>
+      <div class="calc-pill-card" data-calc="pricesqft" onclick="switchCalc('pricesqft', this)"><i class="fa-solid fa-tags"></i> 6. दर प्रति Sq.Ft.</div>
+      <div class="calc-pill-card" data-calc="downpayment" onclick="switchCalc('downpayment', this)"><i class="fa-solid fa-hand-holding-dollar"></i> 7. डाउन पेमेंट</div>
+      <div class="calc-pill-card" data-calc="roi" onclick="switchCalc('roi', this)"><i class="fa-solid fa-chart-line"></i> 8. गुंतवणूक ROI</div>
+      <div class="calc-pill-card" data-calc="rentalyield" onclick="switchCalc('rentalyield', this)"><i class="fa-solid fa-house-user"></i> 9. भाडे परतावा</div>
+      <div class="calc-pill-card" data-calc="rentvsbuy" onclick="switchCalc('rentvsbuy', this)"><i class="fa-solid fa-scale-unbalanced"></i> 10. भाडे विरुद्ध खरेदी</div>
+      <div class="calc-pill-card" data-calc="prepayment" onclick="switchCalc('prepayment', this)"><i class="fa-solid fa-piggy-bank"></i> 11. लोन प्री-पेमेंट</div>
+      <div class="calc-pill-card" data-calc="appreciation" onclick="switchCalc('appreciation', this)"><i class="fa-solid fa-arrow-trend-up"></i> 12. मूल्यवाढ अंदाज</div>
+      <div class="calc-pill-card" data-calc="construction" onclick="switchCalc('construction', this)"><i class="fa-solid fa-helmet-safety"></i> 13. बांधकाम खर्च</div>
+      <div class="calc-pill-card" data-calc="plotmeasure" onclick="switchCalc('plotmeasure', this)"><i class="fa-solid fa-vector-square"></i> 14. प्लॉट मोजमाप</div>
+      <div class="calc-pill-card" data-calc="carpet" onclick="switchCalc('carpet', this)"><i class="fa-solid fa-border-all"></i> 15. कार्पेट एरिया</div>
+    </div>
+
+    <div class="calc-workspace">
+      <!-- Left: Active Calculator Panel -->
+      <div>
+        <!-- 1. EMI -->
+        <div class="calc-panel active" id="panel-emi">
+          <h3>1. होम लोन EMI कॅल्क्युलेटर</h3>
+          <p class="calc-sub">कर्जाची रक्कम, व्याजदर आणि मुदतीनुसार मासिक हप्ता व एकूण व्याज मोजा.</p>
+          <div class="calc-inputs">
+            <div><label>कर्जाची रक्कम (₹)</label><input type="number" id="emiAmount" value="3500000" /></div>
+            <div><label>वार्षिक व्याजदर (%)</label><input type="number" step="0.05" id="emiRate" value="8.75" /></div>
+            <div><label>मुदत (वर्षे)</label><input type="number" id="emiYears" value="20" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcEMI()">EMI मोजा</button>
+          <div id="res-emi"></div>
+        </div>
+
+        <!-- 2. Eligibility -->
+        <div class="calc-panel" id="panel-eligibility">
+          <h3>2. होम लोन पात्रता (Loan Eligibility)</h3>
+          <p class="calc-sub">मासिक उत्पन्नानुसार तुम्हाला अंदाजे किती होम लोन मिळू शकते ते पहा.</p>
+          <div class="calc-inputs">
+            <div><label>निव्वळ मासिक उत्पन्न (₹)</label><input type="number" id="elIncome" value="65000" /></div>
+            <div><label>सध्याचे चालू हप्ते / EMI (₹)</label><input type="number" id="elExisting" value="5000" /></div>
+            <div><label>व्याजदर (%)</label><input type="number" step="0.1" id="elRate" value="8.75" /></div>
+            <div><label>मुदत (वर्षे)</label><input type="number" id="elYears" value="20" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcEligibility()">पात्रता तपासा</button>
+          <div id="res-eligibility"></div>
+        </div>
+
+        <!-- 3. Affordability -->
+        <div class="calc-panel" id="panel-affordability">
+          <h3>3. प्रॉपर्टी बजेट अंदाज (Affordability)</h3>
+          <p class="calc-sub">तुमचे उत्पन्न आणि डाउन पेमेंटनुसार किती किमतीचे घर परवडेल ते पहा.</p>
+          <div class="calc-inputs">
+            <div><label>मासिक उत्पन्न (₹)</label><input type="number" id="afIncome" value="75000" /></div>
+            <div><label>उपलब्ध डाउन पेमेंट (₹)</label><input type="number" id="afDown" value="1000000" /></div>
+            <div><label>चालू इतर हप्ते (₹)</label><input type="number" id="afExisting" value="0" /></div>
+            <div><label>व्याजदर (%) / मुदत (वर्षे)</label>
+              <div style="display:flex; gap:6px;">
+                <input type="number" step="0.1" id="afRate" value="8.75" />
+                <input type="number" id="afYears" value="20" />
+              </div>
+            </div>
+          </div>
+          <button class="btn-search-main" onclick="calcAffordability()">बजेट काढा</button>
+          <div id="res-affordability"></div>
+        </div>
+
+        <!-- 4. Stamp Duty -->
+        <div class="calc-panel" id="panel-stampduty">
+          <h3>4. महाराष्ट्र स्टॅम्प ड्युटी व रजिस्ट्रेशन कॅल्क्युलेटर</h3>
+          <p class="calc-sub" id="stampMetaInfo">अधिकृत दरांवर आधारित अंदाजे नोंदणी खर्च</p>
+          <div class="calc-inputs">
+            <div><label>प्रॉपर्टी किंमत / करार मूल्य (₹)</label><input type="number" id="sdValue" value="4200000" /></div>
+            <div><label>स्थानिक क्षेत्र (Location)</label>
+              <select id="sdLoc">
+                <option value="municipal_corp">महापालिका (सांगली-मिरज-कुपवाड)</option>
+                <option value="nagar_parishad">नगरपरिषद (इस्लामपूर, विटा, तासगाव)</option>
+                <option value="gram_panchayat">ग्रामपंचायत / ग्रामीण भाग</option>
+              </select>
+            </div>
+            <div><label>खरेदीदार प्रकार (सवलतीनुसार)</label>
+              <select id="sdBuyer">
+                <option value="male">पुरुष (Male)</option>
+                <option value="female">महिला (Female — 1% सवलत लागू असल्यास)</option>
+                <option value="joint">संयुक्त (Joint Male + Female)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-search-main" onclick="calcStampDuty()">नोंदणी खर्च मोजा</button>
+          <div id="res-stampduty"></div>
+        </div>
+
+        <!-- 5. Area Converter -->
+        <div class="calc-panel" id="panel-area">
+          <h3>5. क्षेत्रफळ रूपांतरण (Area Unit Converter)</h3>
+          <p class="calc-sub">महाराष्ट्रातील प्लॉट व जमिनीसाठी Sq.Ft., गुंठे, एकर, चौ.मीटर व हेक्टर रूपांतरण.</p>
+          <div class="calc-inputs">
+            <div><label>मूल्य टाका (Value)</label><input type="number" step="any" id="arVal" value="2" /></div>
+            <div><label>एकक निवडा (Unit)</label>
+              <select id="arUnit">
+                <option value="guntha">गुंठे (Guntha)</option>
+                <option value="sqft">चौ. फूट (Sq.Ft.)</option>
+                <option value="acre">एकर (Acre)</option>
+                <option value="sqm">चौ. मीटर (Sq.m.)</option>
+                <option value="hectare">हेक्टर (Hectare)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-search-main" onclick="calcAreaConvert()">रूपांतरण करा</button>
+          <div id="res-area"></div>
+        </div>
+
+        <!-- 6. Price Per Sq.Ft. -->
+        <div class="calc-panel" id="panel-pricesqft">
+          <h3>6. प्रति Sq.Ft. व गुंठा दर कॅल्क्युलेटर</h3>
+          <p class="calc-sub">एकूण किमतीवरून प्रति चौरस फूट व प्रति गुंठा दर काढा.</p>
+          <div class="calc-inputs">
+            <div><label>एकूण किंमत (₹)</label><input type="number" id="psPrice" value="4200000" /></div>
+            <div><label>एकूण क्षेत्रफळ (Sq.Ft.)</label><input type="number" id="psArea" value="980" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcPricePerSqft()">दर मोजा</button>
+          <div id="res-pricesqft"></div>
+        </div>
+
+        <!-- 7. Down Payment -->
+        <div class="calc-panel" id="panel-downpayment">
+          <h3>7. डाउन पेमेंट कॅल्क्युलेटर</h3>
+          <p class="calc-sub">घर किंवा प्लॉट खरेदीसाठी किती आगाऊ रक्कम लागेल ते मोजा.</p>
+          <div class="calc-inputs">
+            <div><label>प्रॉपर्टी किंमत (₹)</label><input type="number" id="dpPrice" value="4200000" /></div>
+            <div><label>डाउन पेमेंट टक्केवारी (%)</label><input type="number" id="dpPercent" value="20" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcDownPayment()">हिशोब करा</button>
+          <div id="res-downpayment"></div>
+        </div>
+
+        <!-- 8. ROI -->
+        <div class="calc-panel" id="panel-roi">
+          <h3>8. प्रॉपर्टी गुंतवणूक ROI व CAGR</h3>
+          <p class="calc-sub">खरेदी-विक्रीतून होणारा नफा आणि वार्षिक परतावा (CAGR) काढा.</p>
+          <div class="calc-inputs">
+            <div><label>खरेदी किंमत (₹)</label><input type="number" id="roiBuy" value="2000000" /></div>
+            <div><label>स्टॅम्प ड्युटी / इतर खर्च (₹)</label><input type="number" id="roiExtra" value="150000" /></div>
+            <div><label>अपेक्षित विक्री किंमत (₹)</label><input type="number" id="roiSell" value="3200000" /></div>
+            <div><label>कालावधी (वर्षे)</label><input type="number" id="roiYears" value="5" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcROI()">ROI काढा</button>
+          <div id="res-roi"></div>
+        </div>
+
+        <!-- 9. Rental Yield -->
+        <div class="calc-panel" id="panel-rentalyield">
+          <h3>9. भाडे परतावा (Rental Yield)</h3>
+          <p class="calc-sub">प्रॉपर्टीतून वार्षिक किती टक्के भाडे उत्पन्न मिळते ते मोजा.</p>
+          <div class="calc-inputs">
+            <div><label>प्रॉपर्टी किंमत (₹)</label><input type="number" id="ryPrice" value="4000000" /></div>
+            <div><label>मासिक भाडे (₹)</label><input type="number" id="ryRent" value="14000" /></div>
+            <div><label>वार्षिक मेन्टेनन्स / टॅक्स (₹)</label><input type="number" id="ryExp" value="18000" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcRentalYield()">परतावा मोजा</button>
+          <div id="res-rentalyield"></div>
+        </div>
+
+        <!-- 10. Rent vs Buy -->
+        <div class="calc-panel" id="panel-rentvsbuy">
+          <h3>10. भाड्याने घ्यावे की विकत? (Rent vs Buy)</h3>
+          <p class="calc-sub">ठराविक वर्षांत एकूण भाडे विरुद्ध घराची संभाव्य वाढ तुलना करा.</p>
+          <div class="calc-inputs">
+            <div><label>घराची किंमत (₹)</label><input type="number" id="rbPrice" value="4200000" /></div>
+            <div><label>सध्याचे मासिक भाडे (₹)</label><input type="number" id="rbRent" value="12000" /></div>
+            <div><label>कालावधी (वर्षे)</label><input type="number" id="rbYears" value="10" /></div>
+            <div><label>वार्षिक भाडे वाढ (%)</label><input type="number" id="rbInc" value="5" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcRentVsBuy()">तुलना पहा</button>
+          <div id="res-rentvsbuy"></div>
+        </div>
+
+        <!-- 11. Prepayment -->
+        <div class="calc-panel" id="panel-prepayment">
+          <h3>11. लोन प्री-पेमेंट बचत कॅल्क्युलेटर</h3>
+          <p class="calc-sub">एकरकमी अतिरिक्त रक्कम भरल्यास किती व्याज व महिने वाचतील ते पहा.</p>
+          <div class="calc-inputs">
+            <div><label>शिल्लक कर्ज (₹)</label><input type="number" id="ppLoan" value="3000000" /></div>
+            <div><label>व्याजदर (%)</label><input type="number" step="0.1" id="ppRate" value="8.75" /></div>
+            <div><label>उर्वरित मुदत (वर्षे)</label><input type="number" id="ppYears" value="15" /></div>
+            <div><label>भरायची अतिरिक्त रक्कम (₹)</label><input type="number" id="ppExtra" value="500000" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcPrepayment()">बचत मोजा</button>
+          <div id="res-prepayment"></div>
+        </div>
+
+        <!-- 12. Appreciation -->
+        <div class="calc-panel" id="panel-appreciation">
+          <h3>12. प्रॉपर्टी मूल्यवाढ अंदाज (Appreciation)</h3>
+          <p class="calc-sub">ठराविक वाढीच्या दराने प्रॉपर्टीची भविष्यातील संभाव्य किंमत पहा.</p>
+          <div class="calc-inputs">
+            <div><label>सध्याची किंमत (₹)</label><input type="number" id="apValue" value="2500000" /></div>
+            <div><label>अपेक्षित वार्षिक वाढ (%)</label><input type="number" step="0.5" id="apRate" value="8" /></div>
+            <div><label>कालावधी (वर्षे)</label><input type="number" id="apYears" value="5" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcAppreciation()">अंदाज काढा</button>
+          <div id="res-appreciation"></div>
+        </div>
+
+        <!-- 13. Construction Cost -->
+        <div class="calc-panel" id="panel-construction">
+          <h3>13. घर बांधकाम खर्च कॅल्क्युलेटर</h3>
+          <p class="calc-sub">बांधकामाच्या दर्जानुसार अंदाजे मटेरियल व लेबर खर्च मोजा.</p>
+          <div class="calc-inputs">
+            <div><label>एका मजल्याचे क्षेत्रफळ (Sq.Ft.)</label><input type="number" id="ccArea" value="1000" /></div>
+            <div><label>मजल्यांची संख्या</label><input type="number" id="ccFloors" value="1" /></div>
+            <div><label>बांधकाम दर्जा (प्रति Sq.Ft.)</label>
+              <select id="ccQuality">
+                <option value="1550">बेसिक दर्जा (~₹1,550 / Sq.Ft.)</option>
+                <option value="1850" selected>स्टँडर्ड दर्जा (~₹1,850 / Sq.Ft.)</option>
+                <option value="2300">प्रीमियम लक्झरी (~₹2,300 / Sq.Ft.)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-search-main" onclick="calcConstruction()">बांधकाम खर्च मोजा</button>
+          <div id="res-construction"></div>
+        </div>
+
+        <!-- 14. Plot Measurement -->
+        <div class="calc-panel" id="panel-plotmeasure">
+          <h3>14. प्लॉट मोजमाप कॅल्क्युलेटर</h3>
+          <p class="calc-sub">प्लॉटची लांबी व रुंदी (फूटमध्ये) टाकून चौ.फूट आणि गुंठे काढा.</p>
+          <div class="calc-inputs">
+            <div><label>लांबी (फूट)</label><input type="number" step="any" id="pmLen" value="60" /></div>
+            <div><label>रुंदी (फूट)</label><input type="number" step="any" id="pmWid" value="40" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcPlotMeasure()">क्षेत्रफळ काढा</button>
+          <div id="res-plotmeasure"></div>
+        </div>
+
+        <!-- 15. Carpet Area -->
+        <div class="calc-panel" id="panel-carpet">
+          <h3>15. कार्पेट एरिया कॅल्क्युलेटर</h3>
+          <p class="calc-sub">Super Built-up एरियावरून अंदाजे वापरण्यायोग्य Carpet Area काढा.</p>
+          <div class="calc-inputs">
+            <div><label>Super Built-up Area (Sq.Ft.)</label><input type="number" id="caSuper" value="1050" /></div>
+            <div><label>लोडींग टक्केवारी (% — सामान्यतः 25% ते 32%)</label><input type="number" id="caLoading" value="28" /></div>
+          </div>
+          <button class="btn-search-main" onclick="calcCarpetArea()">कार्पेट एरिया काढा</button>
+          <div id="res-carpet"></div>
+        </div>
+
+        <div class="disclaimer-bar">
+          <i class="fa-solid fa-circle-info"></i> <strong>अस्वीकरण (Estimated Calculation):</strong> वरील सर्व आकडे केवळ मार्गदर्शक अंदाज आहेत. अंतिम होम लोन व्याजदर, मंजुरी व स्टॅम्प ड्युटी शुल्क हे संबंधित बँक आणि महाराष्ट्र शासनाच्या अद्ययावत नियमांवर अवलंबून राहतील.
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Home Loan Lead CTA + Calculation History -->
+      <div>
+        <div class="info-box" style="border-left:4px solid var(--accent);">
+          <h3><i class="fa-solid fa-landmark"></i> कमी व्याजदरात होम लोन हवे का?</h3>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+            सांगलीतील प्रमुख सरकारी व खाजगी बँकांचे होम लोन ऑफर तपासा आणि मोफत पात्रता सल्ला घ्या.
+          </p>
+          <a href="./services.html#homeloan" class="btn-search-main">होम लोन चौकशी करा →</a>
+        </div>
+
+        <div class="info-box">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> अलीकडील हिशोब (History)</h3>
+          <div id="calcHistoryList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/calculators.js"></script>
+
+  <script>
+    function switchCalc(id, cardEl) {
+      document.querySelectorAll(".calc-pill-card").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".calc-panel").forEach(p => p.classList.remove("active"));
+      if (cardEl) cardEl.classList.add("active");
+      const panel = document.getElementById(`panel-${id}`);
+      if (panel) panel.classList.add("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadDynamicStampDutyRates();
+      renderCalcHistory();
+
+      // प्रॉपर्टी पेजवरून आलेली किंमत Auto-Fill करणे (?price=4200000#emi)
+      const params = new URLSearchParams(window.location.search);
+      const propPrice = Number(params.get("price"));
+      if (propPrice > 0) {
+        document.getElementById("emiAmount").value = Math.round(propPrice * 0.8);
+        document.getElementById("sdValue").value = propPrice;
+        document.getElementById("dpPrice").value = propPrice;
+        document.getElementById("psPrice").value = propPrice;
+      }
+
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        const targetCard = document.querySelector(`.calc-pill-card[data-calc="${hash}"]`);
+        if (targetCard) switchCalc(hash, targetCard);
+      }
+
+      // Default initial calculation
+      calcEMI();
+    });
+  </script>
+</body>
+</html>

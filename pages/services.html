@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>होम लोन व प्रॉपर्टी सेवा | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .loan-hero-card {
+      background: linear-gradient(135deg, #0D47A1, #1565C0);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .loan-form-box {
+      background: #fff;
+      color: var(--text-dark);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .srv-cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .srv-cat-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 22px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .srv-cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .srv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .srv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .srv-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .srv-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .srv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .srv-tag {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    @media (min-width: 768px) {
+      .loan-hero-card { grid-template-columns: 1.1fr 1fr; align-items: center; }
+      .srv-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h2><i class="fa-solid fa-handshake"></i> होम लोन आणि प्रॉपर्टी सेवा हब</h2>
+      <p>होम लोन, वकील, आर्किटेक्ट, इंटेरिअर, मॉड्युलर किचन, वास्तू व पॅकर्स-मूव्हर्स एकाच ठिकाणी</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. Home Loan Assistance Lead Box (Referral Revenue) -->
+    <section class="loan-hero-card" id="homeloan">
+      <div>
+        <span class="badge badge-featured" style="margin-bottom:8px;">HOME LOAN ASSISTANCE</span>
+        <h2 style="font-size:20px; margin-bottom:8px;">सांगलीतील प्रमुख बँकांकडून जलद होम लोन व प्लॉट लोन मिळवा</h2>
+        <p style="font-size:13px; color:#E3F2FD; margin-bottom:12px;">
+          नवीन फ्लॅट, रिसेल घर, NA प्लॉट खरेदी किंवा घर बांधकामासाठी तुमच्या उत्पन्न व कागदपत्रांनुसार सर्वोत्तम बँक पर्याय आणि व्याजदर तुलना मोफत जाणून घ्या.
+        </p>
+        <ul style="font-size:12.5px; color:#FFF8E1; padding-left:18px;">
+          <li>SBI, HDFC, ICICI, Bank of Maharashtra व स्थानिक सहकारी बँक पर्याय</li>
+          <li>कोणतेही छुपी फी नाही — थेट अधिकृत बँक प्रतिनिधीकडून संपर्क</li>
+          <li>कागदपत्रे व पात्रता तपासाची मोफत प्राथमिक मदत</li>
+        </ul>
+      </div>
+
+      <div class="loan-form-box">
+        <h3 style="font-size:15px; color:var(--primary-dark); margin-bottom:10px;">
+          <i class="fa-solid fa-landmark"></i> मोफत होम लोन चौकशी फॉर्म
+        </h3>
+        <form onsubmit="submitLoanEnquiry(event)">
+          <div class="filter-grid" style="margin-bottom:8px;">
+            <div class="form-group">
+              <label>तुमचे नाव</label>
+              <input type="text" id="lnName" required placeholder="पूर्ण नाव" />
+            </div>
+            <div class="form-group">
+              <label>मोबाईल नंबर</label>
+              <input type="tel" id="lnPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label>कर्जाचा प्रकार</label>
+              <select id="lnType" style="width:100%; padding:9px; border:1px solid var(--border); border-radius:8px;">
+                <option>नवीन फ्लॅट / घर लोन</option>
+                <option>NA प्लॉट खरेदी लोन</option>
+                <option>घर बांधकाम (Construction) लोन</option>
+                <option>होम लोन बॅलन्स ट्रान्सफर</option>
+                <option>मॉर्गेज / प्रॉपर्टीवर कर्ज (LAP)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>अपेक्षित कर्ज रक्कम (₹)</label>
+              <input type="number" id="lnAmount" required value="3000000" placeholder="उदा. 3000000" />
+            </div>
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" required checked />
+            <span>मी होम लोन मार्गदर्शनासाठी माझा संपर्क क्रमांक सांगली प्रॉपर्टी हबच्या अधिकृत फायनान्स पार्टनर्ससोबत शेअर करण्यास संमती देतो.</span>
+          </label>
+          <button type="submit" class="btn-search-main">होम लोन कॉल मिळवा</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Local Verified Service Providers Directory -->
+    <div class="section-header">
+      <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> सांगलीतील प्रॉपर्टी सेवा पुरवठादार (Directory)</h3>
+      <button class="btn-pill save-search" onclick="openPartnerModal()">+ तुमची सेवा जोडा</button>
+    </div>
+
+    <div class="srv-cat-scroll" id="srvFilterBar">
+      <button class="srv-cat-btn active" onclick="filterServices('all', this)">सर्व सेवा</button>
+      <button class="srv-cat-btn" onclick="filterServices('legal', this)">कायदेशीर सल्ला / वकील</button>
+      <button class="srv-cat-btn" onclick="filterServices('architect', this)">आर्किटेक्ट / सिव्हिल इंजिनिअर</button>
+      <button class="srv-cat-btn" onclick="filterServices('interior', this)">इंटेरिअर व मॉड्युलर किचन</button>
+      <button class="srv-cat-btn" onclick="filterServices('valuation', this)">प्रॉपर्टी व्हॅल्युएशन</button>
+      <button class="srv-cat-btn" onclick="filterServices('docs', this)">दस्त नोंदणी / 7/12 मदत</button>
+      <button class="srv-cat-btn" onclick="filterServices('movers', this)">पॅकर्स अँड मूव्हर्स</button>
+      <button class="srv-cat-btn" onclick="filterServices('vastu', this)">वास्तू सल्लागार</button>
+      <button class="srv-cat-btn" onclick="filterServices('insurance', this)">होम इन्शुरन्स</button>
+    </div>
+
+    <div class="srv-grid" id="servicesGrid"></div>
+
+    <!-- Partner Onboarding Banner -->
+    <section class="promo-banner" style="margin-bottom:16px;">
+      <div>
+        <span class="badge badge-verified" style="margin-bottom:6px;">BUSINESS PARTNER</span>
+        <h3>तुम्ही वकील, आर्किटेक्ट, इंटेरिअर डिझायनर किंवा बँक DSA आहात का?</h3>
+        <p>सांगली जिल्ह्यातील थेट घर व प्लॉट खरेदीदारांपर्यंत पोहोचण्यासाठी तुमचे प्रोफाइल सांगली प्रॉपर्टी हब वर जोडा.</p>
+      </div>
+      <button class="btn-dark" onclick="openPartnerModal()">पार्टनर नोंदणी करा</button>
+    </section>
+
+    <div class="trust-notice">
+      <i class="fa-solid fa-circle-info"></i> <strong>पारदर्शकता सूचना:</strong> सांगली प्रॉपर्टी हब हा केवळ ग्राहक व स्थानिक सेवा पुरवठादार यांना जोडणारा डिजिटल प्लॅटफॉर्म आहे. कोणतेही शुल्क, कायदेशीर सल्ला किंवा कामाचा करार थेट संबंधित व्यावसायिकांसोबत निश्चित करावा.
+    </div>
+  </main>
+
+  <!-- Service Enquiry Modal -->
+  <div class="modal-overlay" id="srvModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15px; color:var(--primary-dark);">सेवा चौकशी पाठवा</h3>
+        <button class="modal-close" onclick="closeSrvModal('srvModal')">✕</button>
+      </div>
+      <p id="srvModalTitle" style="font-size:12.5px; font-weight:700; color:var(--accent); margin-bottom:10px;"></p>
+      <form onsubmit="submitServiceEnquiry(event)">
+        <div class="form-group"><label>तुमचे नाव</label><input type="text" id="seName" required /></div>
+        <div class="form-group"><label>मोबाईल नंबर</label><input type="tel" id="sePhone" pattern="[0-9]{10}" required /></div>
+        <div class="form-group"><label>कामाचा थोडक्यात तपशील</label><input type="text" id="seNote" placeholder="उदा. 2 BHK इंटेरिअर / टायटल सर्च" /></div>
+        <label class="consent-row">
+          <input type="checkbox" required checked />
+          <span>माझा संपर्क क्रमांक संबंधित सेवा पुरवठादाराला देण्यास माझी संमती आहे.</span>
+        </label>
+        <button type="submit" class="btn-search-main">चौकशी पाठवा</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partner Registration Modal -->
+  <div class="modal-overlay" id="partnerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15px; color:var(--primary-dark);">सेवा पुरवठादार नोंदणी (Partner)</h3>
+        <button class="modal-close" onclick="closeSrvModal('partnerModal')">✕</button>
+      </div>
+      <form onsubmit="submitPartnerRequest(event)">
+        <div class="form-group"><label>व्यवसाय / व्यक्तीचे नाव</label><input type="text" id="ptName" required /></div>
+        <div class="form-group"><label>सेवा प्रकार</label>
+          <select id="ptCat" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+            <option>वकील / प्रॉपर्टी लिगल</option>
+            <option>आर्किटेक्ट / सिव्हिल इंजिनिअर</option>
+            <option>इंटेरिअर डिझायनर / मॉड्युलर किचन</option>
+            <option>प्रॉपर्टी व्हॅल्युअर</option>
+            <option>दस्त नोंदणी / डॉक्युमेंटेशन</option>
+            <option>पॅकर्स अँड मूव्हर्स</option>
+            <option>वास्तू सल्लागार</option>
+            <option>होम लोन DSA / इन्शुरन्स</option>
+          </select>
+        </div>
+        <div class="form-group"><label>मोबाईल नंबर</label><input type="tel" id="ptPhone" pattern="[0-9]{10}" required /></div>
+        <div class="form-group"><label>शहर / तालुका</label><input type="text" id="ptCity" required placeholder="उदा. विश्रामबाग, सांगली" /></div>
+        <button type="submit" class="btn-search-main">नोंदणी विनंती पाठवा</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    const SERVICE_PROVIDERS = [
+      {
+        id: "SRV-01",
+        category: "legal",
+        name: "अॅड. देशपांडे अँड असोसिएट्स",
+        role: "प्रॉपर्टी वकील व टायटल सर्च तज्ञ",
+        location: "सिव्हिल हॉस्पिटल रोड, सांगली",
+        icon: "fa-scale-balanced",
+        tags: ["30 वर्षे Search Report", "खरेदीखत", "NA कायदेशीर सल्ला"],
+        verified: true,
+        phone: "9822000101"
+      },
+      {
+        id: "SRV-02",
+        category: "architect",
+        name: "आर्किटेक्ट कुलकर्णी स्टुडिओ",
+        role: "बंगला प्लॅनिंग व महानगरपालिका परवानगी",
+        location: "विश्रामबाग, सांगली",
+        icon: "fa-compass-drafting",
+        tags: ["3D एलिव्हेशन", "बांधकाम परवानगी", "NA लेआउट प्लॅन"],
+        verified: true,
+        phone: "9822000102"
+      },
+      {
+        id: "SRV-03",
+        category: "interior",
+        name: "सुवर्ण होम इंटेरिअर्स & किचन",
+        role: "मॉड्युलर किचन व पूर्ण फ्लॅट इंटेरिअर",
+        location: "धामणी रोड, सांगली",
+        icon: "fa-couch",
+        tags: ["मॉड्युलर किचन", "फॉल सिलिंग", "वॉर्डरोब & फर्निचर"],
+        verified: true,
+        phone: "9822000103"
+      },
+      {
+        id: "SRV-04",
+        category: "valuation",
+        name: "इंजि. पाटील व्हॅल्युएशन सर्व्हिसेस",
+        role: "सरकारी व बँक मान्य प्रॉपर्टी व्हॅल्युअर",
+        location: "मिरज रोड, सांगली",
+        icon: "fa-file-invoice-dollar",
+        tags: ["बँक लोन व्हॅल्युएशन", "प्लॉट मोजणी", "इस्टिमेट रिपोर्ट"],
+        verified: true,
+        phone: "9822000104"
+      },
+      {
+        id: "SRV-05",
+        category: "docs",
+        name: "महा-दस्त डॉक्युमेंटेशन सेंटर",
+        role: "दस्त नोंदणी, फेरफार व 7/12 सहाय्य",
+        location: "दुय्यम निबंधक कार्यालय समोर, सांगली",
+        icon: "fa-file-signature",
+        tags: ["ई-रजिस्ट्रेशन", "स्टॅम्प ड्युटी चलन", "प्रॉपर्टी कार्ड नोंद"],
+        verified: true,
+        phone: "9822000105"
+      },
+      {
+        id: "SRV-06",
+        category: "movers",
+        name: "कृष्णा सेफ पॅकर्स अँड मूव्हर्स",
+        role: "घर व ऑफिस सुरक्षित शिफ्टिंग",
+        location: "कुपवाड फाटा, सांगली",
+        icon: "fa-truck-moving",
+        tags: ["लोकल शिफ्टिंग", "पुणे-मुंबई ट्रान्सपोर्ट", "सुरक्षित पॅकिंग"],
+        verified: true,
+        phone: "9822000106"
+      },
+      {
+        id: "SRV-07",
+        category: "vastu",
+        name: "श्री वास्तू मार्गदर्शन केंद्र",
+        role: "फ्लॅट, बंगला व औद्योगिक वास्तू सल्ला",
+        location: "सांगली-मिरज",
+        icon: "fa-compass",
+        tags: ["प्लॉट दिशा तपासणी", "फ्लॅट वास्तू नकाशा", "बांधकाम सल्ला"],
+        verified: false,
+        phone: "9822000107"
+      },
+      {
+        id: "SRV-08",
+        category: "insurance",
+        name: "सेफहोम इन्शुरन्स अँड फायनान्स",
+        role: "होम प्रोटेक्शन व कर्ज विमा सल्लागार",
+        location: "विजयनगर, सांगली",
+        icon: "fa-shield-halved",
+        tags: ["घर व सामान विमा", "होम लोन कव्हर", "क्लेम सहाय्य"],
+        verified: true,
+        phone: "9822000108"
+      }
+    ];
+
+    let activeServiceTarget = "";
+
+    function renderServices(cat = "all") {
+      const list = cat === "all" ? SERVICE_PROVIDERS : SERVICE_PROVIDERS.filter(s => s.category === cat);
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = list.map(s => `
+        <article class="srv-card">
+          <div class="srv-head">
+            <div class="srv-avatar"><i class="fa-solid ${s.icon}"></i></div>
+            <div>
+              <h4 style="font-size:14.5px; color:var(--primary-dark);">${s.name}</h4>
+              <p style="font-size:12px; color:var(--text-muted);">${s.role}</p>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">
+            <i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> ${s.location}
+            ${s.verified ? '<span class="badge badge-verified" style="margin-left:6px;">Verified</span>' : ''}
+          </div>
+          <div class="srv-tags">
+            ${s.tags.map(t => `<span class="srv-tag">${t}</span>`).join("")}
+          </div>
+          <div class="prop-actions" style="margin-top:auto; grid-template-columns:1fr 1.3fr;">
+            <a href="tel:${s.phone}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> कॉल</a>
+            <button class="btn-action btn-enquire" onclick="openServiceEnquiry('${s.name}')">चौकशी करा</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterServices(cat, btn) {
+      document.querySelectorAll(".srv-cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderServices(cat);
+    }
+
+    function openServiceEnquiry(name) {
+      activeServiceTarget = name;
+      document.getElementById("srvModalTitle").textContent = `सेवा पुरवठादार: ${name}`;
+      document.getElementById("srvModal").classList.add("open");
+    }
+
+    function openPartnerModal() {
+      document.getElementById("partnerModal").classList.add("open");
+    }
+
+    function closeSrvModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    async function saveServiceRecord(record) {
+      if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.firestore().collection("service_enquiries").add(record);
+      } else {
+        const list = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
+        list.unshift(record);
+        localStorage.setItem("sph_service_enquiries", JSON.stringify(list));
+      }
+    }
+
+    async function submitLoanEnquiry(e) {
+      e.preventDefault();
+      await saveServiceRecord({
+        serviceType: "Home Loan — " + document.getElementById("lnType").value,
+        customerName: document.getElementById("lnName").value.trim(),
+        phone: document.getElementById("lnPhone").value.trim(),
+        loanAmount: document.getElementById("lnAmount").value,
+        customerConsent: true,
+        status: "Loan Requested",
+        createdAt: new Date().toISOString()
+      });
+      alert("धन्यवाद! तुमची होम लोन चौकशी नोंदवली आहे. अधिकृत बँक प्रतिनिधी लवकरच संपर्क साधतील.");
+      e.target.reset();
+    }
+
+    async function submitServiceEnquiry(e) {
+      e.preventDefault();
+      await saveServiceRecord({
+        serviceType: activeServiceTarget,
+        customerName: document.getElementById("seName").value.trim(),
+        phone: document.getElementById("sePhone").value.trim(),
+        notes: document.getElementById("seNote").value.trim(),
+        customerConsent: true,
+        status: "Enquiry Sent",
+        createdAt: new Date().toISOString()
+      });
+      alert(`तुमची चौकशी '${activeServiceTarget}' कडे पाठवली आहे.`);
+      closeSrvModal("srvModal");
+      e.target.reset();
+    }
+
+    async function submitPartnerRequest(e) {
+      e.preventDefault();
+      const reqs = JSON.parse(localStorage.getItem("sph_partner_requests") || "[]");
+      reqs.unshift({
+        name: document.getElementById("ptName").value.trim(),
+        category: document.getElementById("ptCat").value,
+        phone: document.getElementById("ptPhone").value.trim(),
+        city: document.getElementById("ptCity").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem("sph_partner_requests", JSON.stringify(reqs));
+      alert("धन्यवाद! तुमची पार्टनर नोंदणी विनंती Admin कडे पाठवली आहे. पडताळणीनंतर तुमचे प्रोफाइल लाईव्ह केले जाईल.");
+      closeSrvModal("partnerModal");
+      e.target.reset();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => renderServices("all"));
+  </script>
+</body>
+</html>

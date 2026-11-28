@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जमीन मालक पोर्टल | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .lo-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .lo-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 22px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lo-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .lo-pane { display: none; }
+    .lo-pane.active { display: block; }
+    .privacy-lock-box {
+      background: #E8F5E9;
+      border: 1px solid #A5D6A7;
+      border-left: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #1B5E20;
+      margin-bottom: 12px;
+    }
+    .legal-warn-box {
+      background: #FFF8E1;
+      border: 1px solid #FFE082;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #5D4037;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Landowner Sub-Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./landowner-dashboard.html" class="pnav-link active"><i class="fa-solid fa-map-location-dot"></i> जमीन मालक पोर्टल</a>
+      <a href="./tools.html#area" class="pnav-link"><i class="fa-solid fa-ruler-combined"></i> गुंठे / एकर कन्व्हर्टर</a>
+      <a href="./knowledge.html#na-check" class="pnav-link"><i class="fa-solid fa-file-contract"></i> 7/12 व NA गाईड</a>
+      <a href="./auth.html" class="pnav-link"><i class="fa-solid fa-repeat"></i> खाते स्विच</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Landowner KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>माझ्या जमीन / प्लॉट जाहिराती</span><i class="fa-solid fa-map"></i></div>
+        <div class="kpi-val" id="loKpiCount">0</div>
+        <div class="kpi-sub">सक्रिय व मंजुरी प्रलंबित</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>ग्राहक चौकशा (Enquiries)</span><i class="fa-solid fa-phone-volume"></i></div>
+        <div class="kpi-val" id="loKpiEnq">0</div>
+        <div class="kpi-sub">थेट खरेदीदारांचे संपर्क</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-head"><span>कागदपत्र सुरक्षा</span><i class="fa-solid fa-lock"></i></div>
+        <div class="kpi-val">खाजगी (Private)</div>
+        <div class="kpi-sub">7/12 फक्त Admin रिव्ह्यूसाठी</div>
+      </div>
+    </div>
+
+    <!-- Main Tabs -->
+    <div class="lo-tabs">
+      <button class="lo-tab active" id="btnLoListings" onclick="switchLoTab('listings', this)">
+        <i class="fa-solid fa-list"></i> माझ्या जाहिराती (My Land Listings)
+      </button>
+      <button class="lo-tab" id="btnLoAdd" onclick="switchLoTab('add', this)">
+        <i class="fa-solid fa-circle-plus"></i> नवीन जमीन / प्लॉट टाका
+      </button>
+      <button class="lo-tab" id="btnLoEnq" onclick="switchLoTab('enquiries', this)">
+        <i class="fa-solid fa-envelope-open-text"></i> आलेल्या चौकशा (Enquiries)
+      </button>
+    </div>
+
+    <!-- Pane 1: My Land Listings -->
+    <section id="lo-pane-listings" class="lo-pane active">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-map-pin"></i> माझ्या नोंदवलेल्या जमिनी व प्लॉट्स</h3>
+          <button class="btn-action btn-enquire" style="padding:8px 14px;" onclick="switchLoTab('add', document.getElementById('btnLoAdd'))">+ नवीन प्लॉट / जमीन</button>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>जमीन / प्लॉट तपशील</th>
+                <th>प्रकार व क्षेत्रफळ</th>
+                <th>किंमत</th>
+                <th>कागदपत्र व मंजुरी स्थिती</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="loListingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Add Land / Plot Form -->
+    <section id="lo-pane-add" class="lo-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-plus-circle"></i> स्वतःची जमीन किंवा प्लॉट विक्रीसाठी नोंदवा</h3>
+          <span style="font-size:11.5px; color:var(--text-muted);">सांगली जिल्हा विशेष फॉर्म</span>
+        </div>
+
+        <form id="landForm" onsubmit="submitLandListing(event)">
+          <h4 style="font-size:13.5px; color:var(--primary-dark); margin-bottom:8px;">१. जमीन / प्लॉट माहिती</h4>
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>जाहिरातीचे शीर्षक (Title) *</label>
+              <input type="text" id="lTitle" required placeholder="उदा. हायवे टच 2 गुंठे कलेक्टर NA प्लॉट / 2 एकर बागायती जमीन" />
+            </div>
+            <div class="dash-field">
+              <label>जमिनीचा प्रकार (Land Category) *</label>
+              <select id="lCategory" required>
+                <option value="plot">NA Plot (कलेक्टर NA प्लॉट)</option>
+                <option value="residential_plot">Residential Plot (R-Zone प्लॉट)</option>
+                <option value="land">Agricultural Land (शेतजमीन)</option>
+                <option value="farmplot">Farm Land / Farm Plot (फार्म प्लॉट)</option>
+                <option value="industrial_land">Industrial Land (औद्योगिक / MIDC)</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>तालुका (सांगली जिल्हा) *</label>
+              <select id="lTaluka" required>
+                <option value="Sangli">सांगली / मिरज परिसर</option>
+                <option value="Miraj">मिरज</option>
+                <option value="Kupwad">कुपवाड</option>
+                <option value="Islampur">इस्लामपूर / वाळवा</option>
+                <option value="Vita">विटा / खानापूर</option>
+                <option value="Tasgaon">तासगाव</option>
+                <option value="Palus">पलूस</option>
+                <option value="Kadegaon">कडेगाव</option>
+                <option value="KavatheMahankal">कवठेमहांकाळ</option>
+                <option value="Shirala">शिराळा</option>
+                <option value="Atpadi">आटपाडी</option>
+                <option value="Jat">जत</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>गावाचे नाव व जवळची खूण (Village / Landmark) *</label>
+              <input type="text" id="lVillage" required placeholder="उदा. धामणी, तासगाव रोडपासून 500 मीटर" />
+            </div>
+            <div class="dash-field">
+              <label>क्षेत्रफळ व एकक (Area) *</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="number" step="any" id="lAreaVal" required placeholder="उदा. 2 किंवा 1500" />
+                <select id="lAreaUnit">
+                  <option value="गुंठे">गुंठे (Guntha)</option>
+                  <option value="एकर">एकर (Acre)</option>
+                  <option value="Sq.Ft.">चौ. फूट (Sq.Ft.)</option>
+                  <option value="हेक्टर">हेक्टर (Hectare)</option>
+                </select>
+              </div>
+            </div>
+            <div class="dash-field">
+              <label>अपेक्षित एकूण किंमत (₹ पूर्ण अंकांत) *</label>
+              <input type="number" id="lPrice" required placeholder="उदा. 1850000" />
+            </div>
+            <div class="dash-field">
+              <label>रस्ता व रुंदी (Road Access) *</label>
+              <input type="text" id="lRoad" required placeholder="उदा. 20 फूट अधिकृत रस्ता / हायवे टच" />
+            </div>
+            <div class="dash-field">
+              <label>पाणी व वीज उपलब्धता</label>
+              <input type="text" id="lUtility" placeholder="उदा. विहीर, बोरवेल, महावितरण वीज उपलब्ध" />
+            </div>
+            <div class="dash-field">
+              <label>जमीन मालकाचे नाव *</label>
+              <input type="text" id="lOwnerName" required placeholder="उदा. सुनील देशमुख" />
+            </div>
+            <div class="dash-field">
+              <label>संपर्क मोबाईल नंबर (10 अंकी) *</label>
+              <input type="tel" id="lOwnerPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+            </div>
+          </div>
+
+          <h4 style="font-size:13.5px; color:var(--primary-dark); margin:14px 0 8px;">२. खाजगी कागदपत्रे (फक्त Admin Review साठी)</h4>
+          <div class="privacy-lock-box">
+            <i class="fa-solid fa-shield-halved"></i> <strong>गोपनीयता हमी:</strong> तुम्ही अपलोड केलेले 7/12, 8A किंवा NA ऑर्डर वेबसाईटवर सार्वजनिकपणे कधीही दाखवले जाणार नाहीत. ते फक्त सुरक्षित <code>private_docs/</code> स्टोरेजमध्ये Admin पडताळणीसाठी राहतील.
+          </div>
+
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>कोणती कागदपत्रे उपलब्ध आहेत?</label>
+              <select id="lDocType">
+                <option>अद्ययावत 7/12 व 8A उतारा उपलब्ध</option>
+                <option>कलेक्टर NA ऑर्डर + स्वतंत्र 7/12 उपलब्ध</option>
+                <option>प्रॉपर्टी कार्ड (City Survey) उपलब्ध</option>
+                <option>कागदपत्रे प्रत्यक्ष भेटीत दाखवली जातील</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>7/12 किंवा NA ऑर्डर अपलोड (ऐच्छिक — PDF/JPG कमाल 3MB)</label>
+              <input type="file" id="lPrivateDoc" accept=".pdf,image/*" onchange="checkLandDoc(this)" />
+              <small id="landDocStatus">खाजगी अपलोडसाठी सुरक्षित तपासणी केली जाईल.</small>
+            </div>
+            <div class="dash-field">
+              <label>जमीन व रस्त्याचे फोटो (ऑटो कॉम्प्रेस ~130KB)</label>
+              <input type="file" id="lPhotos" accept="image/*" multiple onchange="handleLandPhotos(this)" />
+              <small id="landPhotoStatus">जास्तीत जास्त 4 फोटो निवडा.</small>
+              <div class="upload-preview-row" id="landPhotoPreview"></div>
+            </div>
+            <div class="dash-field">
+              <label>अतिरिक्त माहिती (वर्णन)</label>
+              <textarea id="lDesc" rows="3" placeholder="जमिनीची गुणवत्ता, मोजणी स्थिती, हायवेपासून अंतर इ. लिहा..."></textarea>
+            </div>
+          </div>
+
+          <div class="legal-warn-box">
+            <i class="fa-solid fa-triangle-exclamation"></i> <strong>महत्त्वाची कायदेशीर सूचना:</strong> कागदपत्रे अपलोड केली म्हणजे जमीन कायदेशीररीत्या विक्रीयोग्य असल्याची हमी पोर्टल देत नाही. ग्राहकांना स्पष्टपणे <em>"Document Uploaded — Legal Verification Recommended"</em> असा स्टेटस दाखवला जाईल.
+          </div>
+
+          <button type="submit" class="btn-search-main" style="margin-top:14px;">
+            <i class="fa-solid fa-paper-plane"></i> जमीन जाहिरात Admin मंजुरीसाठी पाठवा
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pane 3: Landowner Enquiries -->
+    <section id="lo-pane-enquiries" class="lo-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-users"></i> तुमच्या जमिनीसाठी आलेल्या ग्राहक चौकशा</h3>
+        </div>
+        <div id="loEnquiriesWrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/image-compress.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    let landCompressedImgs = [];
+    let landPrivateDocName = "";
+
+    function switchLoTab(name, btn) {
+      document.querySelectorAll(".lo-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".lo-pane").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById(`lo-pane-${name}`).classList.add("active");
+    }
+
+    function checkLandDoc(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const res = window.SPH_IMG.validatePrivateDoc(file);
+      const el = document.getElementById("landDocStatus");
+      el.textContent = res.msg + (res.ok ? ` (${file.name})` : "");
+      el.style.color = res.ok ? "#2E7D32" : "#C62828";
+      if (res.ok) landPrivateDocName = file.name;
+      else { input.value = ""; landPrivateDocName = ""; }
+    }
+
+    async function handleLandPhotos(input) {
+      const files = [...input.files].slice(0, 4);
+      landCompressedImgs = [];
+      const wrap = document.getElementById("landPhotoPreview");
+      wrap.innerHTML = "";
+      let orig = 0, comp = 0;
+
+      for (const f of files) {
+        try {
+          const r = await window.SPH_IMG.compressImage(f, { maxWidth: 1000, maxSizeKB: 130 });
+          landCompressedImgs.push(r.dataUrl);
+          orig += r.originalKB;
+          comp += r.compressedKB;
+          const img = document.createElement("img");
+          img.src = r.dataUrl;
+          img.className = "upload-thumb";
+          wrap.appendChild(img);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+      if (landCompressedImgs.length) {
+        document.getElementById("landPhotoStatus").textContent =
+          `${landCompressedImgs.length} फोटो कॉम्प्रेस: ${orig} KB → ${comp} KB`;
+      }
+    }
+
+    function getLandListings() {
+      let list = JSON.parse(localStorage.getItem("sph_landowner_listings") || "null");
+      if (!list) {
+        list = [
+          {
+            id: "SPH-LND-501",
+            formType: "plot_land",
+            type: "land",
+            title: "हायवे टच बागायती शेतजमीन (2 एकर)",
+            taluka: "Islampur",
+            location: "पुणे-बेंगळुरू हायवे जवळ, इस्लामपूर",
+            areaText: "2 एकर (80 गुंठे)",
+            price: 9000000,
+            priceText: "₹90.0 लाख",
+            roadWidth: "20 फूट शेतरस्ता",
+            docVerificationBadge: "Documents Uploaded (Pending Admin Review)",
+            approvalStatus: "approved",
+            ownerName: "सुनील देशमुख",
+            phone: "9822000004",
+            updatedDate: "28 Nov 2026"
+          }
+        ];
+        localStorage.setItem("sph_landowner_listings", JSON.stringify(list));
+      }
+      return list;
+    }
+
+    async function submitLandListing(e) {
+      e.preventDefault();
+      const priceNum = Number(document.getElementById("lPrice").value) || 0;
+      const priceText = priceNum >= 10000000
+        ? `₹${(priceNum / 10000000).toFixed(2)} कोटी`
+        : `₹${(priceNum / 100000).toFixed(1)} लाख`;
+
+      const areaText = `${document.getElementById("lAreaVal").value} ${document.getElementById("lAreaUnit").value}`;
+      const newItem = {
+        id: "SPH-LND-" + Math.floor(510 + Math.random() * 480),
+        formType: "plot_land",
+        type: document.getElementById("lCategory").value,
+        title: document.getElementById("lTitle").value.trim(),
+        taluka: document.getElementById("lTaluka").value,
+        location: document.getElementById("lVillage").value.trim(),
+        areaText,
+        price: priceNum,
+        priceText,
+        roadWidth: document.getElementById("lRoad").value.trim(),
+        waterElectricity: document.getElementById("lUtility").value.trim(),
+        ownerName: document.getElementById("lOwnerName").value.trim(),
+        phone: document.getElementById("lOwnerPhone").value.trim(),
+        docStatus: document.getElementById("lDocType").value,
+        privateDocFile: landPrivateDocName || "None",
+        docVerificationBadge: landPrivateDocName
+          ? "7/12 अपलोड (Admin Review बाकी — कायदेशीर पडताळणी आवश्यक)"
+          : "कागदपत्रे अपलोड केलेली नाहीत (प्रत्यक्ष तपासणी करा)",
+        description: document.getElementById("lDesc").value.trim(),
+        images: landCompressedImgs.length ? landCompressedImgs : ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=70"],
+        approvalStatus: "pending",
+        updatedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+      };
+
+      const list = getLandListings();
+      list.unshift(newItem);
+      localStorage.setItem("sph_landowner_listings", JSON.stringify(list));
+
+      // Also push into shared admin approval queue
+      const projQueue = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+      projQueue.unshift(newItem);
+      localStorage.setItem("sph_builder_projects", JSON.stringify(projQueue));
+
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.firestore().collection("properties").doc(newItem.id).set(newItem);
+      }
+
+      alert(`तुमची जमीन जाहिरात (${newItem.id}) नोंदवली गेली असून Admin पडताळणीसाठी पाठवली आहे!`);
+      e.target.reset();
+      landCompressedImgs = [];
+      landPrivateDocName = "";
+      document.getElementById("landPhotoPreview").innerHTML = "";
+      renderLandownerDashboard();
+      switchLoTab("listings", document.getElementById("btnLoListings"));
+    }
+
+    function deleteLandListing(id) {
+      if (!confirm("तुम्हाला ही जमीन जाहिरात काढून टाकायची आहे का?")) return;
+      const list = getLandListings().filter(x => x.id !== id);
+      localStorage.setItem("sph_landowner_listings", JSON.stringify(list));
+      renderLandownerDashboard();
+    }
+
+    function renderLandownerDashboard() {
+      const list = getLandListings();
+      document.getElementById("loKpiCount").textContent = list.length;
+
+      const tbody = document.getElementById("loListingsBody");
+      tbody.innerHTML = list.map(item => {
+        const st = item.approvalStatus || "pending";
+        const cls = st === "approved" ? "pill-approved" : st === "rejected" ? "pill-rejected" : "pill-pending";
+        return `
+          <tr>
+            <td><strong>${item.id}</strong></td>
+            <td><strong>${item.title}</strong><br/><small style="color:var(--text-muted);">${item.location} (${item.taluka})</small></td>
+            <td>${item.type}<br/><strong>${item.areaText}</strong></td>
+            <td><strong>${item.priceText}</strong></td>
+            <td>
+              <span class="pill-status ${cls}">${st.toUpperCase()}</span>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">${item.docVerificationBadge || ''}</div>
+            </td>
+            <td>
+              <button class="btn-pill" style="color:var(--danger);" onclick="deleteLandListing('${item.id}')"><i class="fa-solid fa-trash"></i> काढा</button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
+      document.getElementById("loKpiEnq").textContent = leads.length || 1;
+      const enqWrap = document.getElementById("loEnquiriesWrap");
+      const showLeads = leads.length ? leads : [{
+        customerName: "विनायक शिंदे",
+        customerPhone: "9822998877",
+        propertyTitle: list[0]?.title || "जमीन चौकशी",
+        notes: "रविवारी जमीन पाहण्यासाठी यायचे आहे.",
+        createdAt: new Date().toISOString()
+      }];
+
+      enqWrap.innerHTML = showLeads.map(l => `
+        <div style="border:1px solid var(--border); border-left:4px solid var(--success); border-radius:10px; padding:12px; margin-bottom:10px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="color:var(--primary-dark);">${l.customerName} (${l.customerPhone})</strong>
+            <div style="font-size:12px; color:var(--accent); font-weight:700;">${l.propertyTitle}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${l.notes || 'थेट संपर्क चौकशी'}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <a href="tel:${l.customerPhone}" class="btn-action btn-call" style="padding:8px 12px;"><i class="fa-solid fa-phone"></i> कॉल</a>
+            <a href="https://wa.me/91${l.customerPhone}" target="_blank" class="btn-action btn-wa" style="padding:8px 12px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderLandownerDashboard();
+      if (new URLSearchParams(window.location.search).get("action") === "add") {
+        switchLoTab("add", document.getElementById("btnLoAdd"));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रॉपर्टी खरेदी मार्गदर्शन व टिप्स | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .article-card h3 {
+      font-size: 16.5px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .article-card ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+    }
+    .article-card li {
+      margin-bottom: 6px;
+    }
+    .locality-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .locality-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .locality-card h4 {
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .locality-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .checklist-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s;
+    }
+    @media (min-width: 768px) {
+      .locality-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h2><i class="fa-solid fa-book-open-reader"></i> प्रॉपर्टी खरेदी मार्गदर्शन केंद्र (Knowledge Center)</h2>
+      <p>NA प्लॉट, MahaRERA, 7/12 तपासणी, होम लोन आणि सांगली जिल्हा परिसर माहिती</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Guide 1: NA Plot Buying Guide -->
+    <article class="article-card" id="na-check">
+      <h3><i class="fa-solid fa-map-location-dot" style="color:var(--accent);"></i> 1. NA प्लॉट व जमीन घेताना तपासायच्या 7 आवश्यक गोष्टी</h3>
+      <ul>
+        <li><strong>अद्ययावत 7/12 व 8A उतारा:</strong> महाभूमी पोर्टलवर जमीन मालकाचे नाव, इतर हक्कांमधील बँकेचे बोजे (कर्ज), कोर्टाचा दावा किंवा कुळ नोंद आहे का ते तपासा.</li>
+        <li><strong>कलेक्टर NA ऑर्डर व झोन दाखला:</strong> प्लॉटला अंतिम बिनशेती (Final NA) परवानगी व मंजूर लेआउट नकाशा (Sanctioned Layout) असल्याची खात्री करा. फक्त 'R-Zone' म्हणजे NA झालेला प्लॉट नव्हे.</li>
+        <li><strong>30 वर्षांचा टायटल सर्च रिपोर्ट:</strong> अनुभवी प्रॉपर्टी वकिलाकडून मागील 30 वर्षांचे फेरफार (Mutation Entries) आणि मालकी हक्काची साखळी तपासून घ्या.</li>
+        <li><strong>मोजणी नकाशा व डीमार्केशन:</strong> प्रत्यक्ष जागेवर जाऊन चतुःसीमा, हद्दीचे खांब आणि प्लॉटचे क्षेत्रफळ (गुंठे / Sq.Ft.) मोजून खात्री करा.</li>
+        <li><strong>अधिकृत रस्ता व रुंदी:</strong> लेआउटच्या नकाशावर प्लॉटपर्यंत किमान 20 ते 30 फूट कायदेशीर रस्ता नोंदलेला आहे का ते तपासा.</li>
+        <li><strong>पाणी, वीज व ड्रेनेज:</strong> महावितरण ट्रान्सफॉर्मर, नळ पाणी पुरवठा आणि सांडपाणी व्यवस्थेची प्रत्यक्ष पाहणी करा.</li>
+        <li><strong>दुय्यम निबंधक कार्यालयात खरेदीखत:</strong> संपूर्ण व्यवहार बँक खात्याद्वारे करा आणि स्टॅम्प ड्युटी भरून अधिकृत नोंदणी (Registration) पूर्ण करा.</li>
+      </ul>
+    </article>
+
+    <!-- Guide 2: MahaRERA Verification -->
+    <article class="article-card" id="rera">
+      <h3><i class="fa-solid fa-building-shield" style="color:var(--primary);"></i> 2. फ्लॅट घेण्यापूर्वी MahaRERA क्रमांक कसा तपासायचा?</h3>
+      <ul>
+        <li>महाराष्ट्रात 500 चौ.मीटर पेक्षा मोठा किंवा 8 पेक्षा जास्त फ्लॅट्स/युनिट्स असलेला कोणताही नवीन प्रोजेक्ट <strong>MahaRERA</strong> कडे नोंदणीकृत असणे कायद्याने बंधनकारक आहे.</li>
+        <li>बिल्डरकडून घेतलेला <code>P531...</code> सारखा नोंदणी क्रमांक अधिकृत <strong>maharera.maharashtra.gov.in</strong> वेबसाईटवर टाकून तपासा.</li>
+        <li>पोर्टलवर प्रोजेक्ट पूर्ण होण्याची अधिकृत तारीख (Proposed Completion Date), मंजूर मजले, पार्किंग तपशील आणि प्रोजेक्टवर कोणतीही तक्रार आहे का ते स्पष्ट दिसते.</li>
+        <li><strong>कार्पेट एरिया (Carpet Area):</strong> करारनाम्यात (Agreement to Sale) नेहमी RERA नुसार मोजलेला 'कार्पेट एरिया' आणि एकूण किंमत स्पष्टपणे नमूद असल्याची खात्री करा.</li>
+      </ul>
+    </article>
+
+    <!-- Guide 3: Home Loan & Stamp Duty -->
+    <article class="article-card" id="loan">
+      <h3><i class="fa-solid fa-landmark" style="color:var(--success);"></i> 3. होम लोन व महाराष्ट्र स्टॅम्प ड्युटी माहिती</h3>
+      <ul>
+        <li><strong>डाउन पेमेंट नियोजन:</strong> बँका सामान्यतः प्रॉपर्टी किमतीच्या 75% ते 85% पर्यंत कर्ज देतात. त्यामुळे किमान 15%–20% डाउन पेमेंट + स्टॅम्प ड्युटी व रजिस्ट्रेशन खर्चाची तयारी आधी करा.</li>
+        <li><strong>महिला खरेदीदार सवलत:</strong> महाराष्ट्रात केवळ महिलेच्या नावे निवासी घर/फ्लॅट खरेदी केल्यास शासनाच्या नियमांनुसार स्टॅम्प ड्युटीत सवलत मिळू शकते (अद्ययावत अटी खरेदीपूर्वी वकिलांकडून तपासाव्यात).</li>
+        <li><strong>आवश्यक कागदपत्रे:</strong> ओळख व पत्त्याचा पुरावा, मागील 3–6 महिन्यांच्या पगार स्लिप / 3 वर्षांचे ITR, 6 महिन्यांचे बँक स्टेटमेंट आणि प्रॉपर्टीचे कायदेशीर कागदपत्रे.</li>
+      </ul>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="./tools.html#emi" class="btn-action btn-call" style="padding:8px 14px;">EMI कॅल्क्युलेटर पहा</a>
+        <a href="./tools.html#stampduty" class="btn-action btn-wa" style="padding:8px 14px;">स्टॅम्प ड्युटी मोजा</a>
+        <a href="./services.html#homeloan" class="btn-action btn-enquire" style="padding:8px 14px;">होम लोन मदत घ्या</a>
+      </div>
+    </article>
+
+    <!-- Sangli District Locality Guides -->
+    <article class="article-card">
+      <h3><i class="fa-solid fa-city" style="color:var(--accent);"></i> 4. सांगली जिल्हा प्रमुख परिसर मार्गदर्शक (Locality Guide)</h3>
+      <div class="locality-grid">
+        <div class="locality-card">
+          <h4>विश्रामबाग व धामणी रोड</h4>
+          <p>शैक्षणिक संस्था (वालचंद कॉलेज), शांत निवासी सोसायट्या, 2/3 BHK फ्लॅट्स आणि प्रीमियम NA प्लॉटिंगसाठी सर्वाधिक मागणी असलेला परिसर.</p>
+        </div>
+        <div class="locality-card">
+          <h4>कुपवाड व विजयनगर</h4>
+          <p>कुपवाड MIDC जवळील बजेट फ्लॅट्स, इंडस्ट्रियल प्लॉट्स, कमर्शियल दुकाने आणि वेगाने वाढणारे निवासी लेआउट्स.</p>
+        </div>
+        <div class="locality-card">
+          <h4>मिरज शहर</h4>
+          <p>वैद्यकीय केंद्र (मेडिकल हब) आणि रेल्वे जंक्शनमुळे रो-हाऊस, भाड्याच्या गुंतवणुकीसाठी फ्लॅट्स आणि क्लिनिक/कमर्शियल जागांसाठी उत्तम.</p>
+        </div>
+        <div class="locality-card">
+          <h4>इस्लामपूर (वाळवा)</h4>
+          <p>पुणे-बेंगळुरू महामार्गाजवळ शैक्षणिक व व्यापारी केंद्र; हायवे टच प्लॉट्स आणि बागायती जमिनीसाठी गुंतवणूकदारांची पसंती.</p>
+        </div>
+        <div class="locality-card">
+          <h4>विटा, तासगाव व पलूस</h4>
+          <p>तालुका पातळीवर स्वतःचे घर बांधण्यासाठी NA प्लॉट्स, कमर्शियल संकुले आणि द्राक्ष/ऊस बागायती शेतजमिनीची मोठी बाजारपेठ.</p>
+        </div>
+        <div class="locality-card">
+          <h4>जत, आटपाडी व कवठेमहांकाळ</h4>
+          <p>मोठे फार्म प्लॉट्स, वेअरहाऊस, सोलर/औद्योगिक गुंतवणूक आणि परवडणाऱ्या दरातील जमिनीसाठी वाढते आकर्षण.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Interactive Property Buying Checklist -->
+    <article class="article-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin-bottom:0;"><i class="fa-solid fa-list-check" style="color:var(--success);"></i> 5. तुमची प्रॉपर्टी खरेदी चेकलिस्ट (Interactive)</h3>
+        <span id="chkProgressText" style="font-size:12px; font-weight:800; color:var(--success);">0 / 8 पूर्ण</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="chkBar"></div></div>
+      <div id="checklistWrap"></div>
+    </article>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    const CHECKLIST_ITEMS = [
+      "बजेट, डाउन पेमेंट आणि EMI क्षमता निश्चित केली आहे.",
+      "प्रत्यक्ष जागेवर (Site Visit) जाऊन परिसर, रस्ता व पाणी व्यवस्था पाहिली आहे.",
+      "MahaRERA क्रमांक किंवा कलेक्टर NA ऑर्डरची पडताळणी केली आहे.",
+      "अद्ययावत 7/12 उतारा आणि इतर हक्कांतील बोजे तपासले आहेत.",
+      "वकिलाकडून टायटल सर्च (Search Report) करून घेतला आहे.",
+      "बँक होम लोन मंजुरी (Sanction) आणि व्याजदर तुलना केली आहे.",
+      "स्टॅम्प ड्युटी, रजिस्ट्रेशन आणि मेन्टेनन्स खर्चाचा अंदाज काढला आहे.",
+      "करारनाम्यातील (Agreement) Carpet Area व ताबा तारीख वाचून घेतली आहे."
+    ];
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem("sph_checklist") || "[]");
+      const wrap = document.getElementById("checklistWrap");
+      wrap.innerHTML = CHECKLIST_ITEMS.map((text, idx) => `
+        <label class="checklist-item">
+          <input type="checkbox" ${saved.includes(idx) ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+          <span>${text}</span>
+        </label>
+      `).join("");
+
+      const pct = Math.round((saved.length / CHECKLIST_ITEMS.length) * 100);
+      document.getElementById("chkProgressText").textContent = `${saved.length} / ${CHECKLIST_ITEMS.length} पूर्ण (${pct}%)`;
+      document.getElementById("chkBar").style.width = pct + "%";
+    }
+
+    function toggleCheck(idx) {
+      let saved = JSON.parse(localStorage.getItem("sph_checklist") || "[]");
+      if (saved.includes(idx)) saved = saved.filter(x => x !== idx);
+      else saved.push(idx);
+      localStorage.setItem("sph_checklist", JSON.stringify(saved));
+      renderChecklist();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderChecklist);
+  </script>
+</body>
+</html>

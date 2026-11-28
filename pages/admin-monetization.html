@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जाहिराती, रील्स, सबस्क्रिप्शन व दर नियंत्रण | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .mn-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .mn-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 22px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mn-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mn-pane { display: none; }
+    .mn-pane.active { display: block; }
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .rate-row input {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-body);
+    }
+    .loc-chip-admin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 3px;
+    }
+    .loc-chip-admin button {
+      border: none;
+      background: none;
+      color: var(--danger);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .click-badge {
+      background: #E8F5E9;
+      color: #1B5E20;
+      padding: 3px 9px;
+      border-radius: 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .front-ad-thumb {
+      width: 68px;
+      height: 46px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Admin Portal Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./admin-dashboard.html" class="pnav-link"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन डॅशबोर्ड & KYC</a>
+      <a href="./admin-approvals.html" class="pnav-link"><i class="fa-solid fa-clipboard-check"></i> प्रोजेक्ट मंजुरी & Audit</a>
+      <a href="./admin-monetization.html" class="pnav-link active"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती, प्लॅन्स & दर</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <div class="mn-tabs">
+      <button class="mn-tab active" onclick="switchMnTab('front-launch', this)"><i class="fa-solid fa-fire"></i> फ्रंट-पेज फ्लॅश, पोस्टर्स & रील्स</button>
+      <button class="mn-tab" onclick="switchMnTab('ads', this)"><i class="fa-solid fa-rectangle-ad"></i> लोकल बॅनर जाहिराती</button>
+      <button class="mn-tab" onclick="switchMnTab('stamp', this)"><i class="fa-solid fa-stamp"></i> स्टॅम्प ड्युटी दर</button>
+      <button class="mn-tab" onclick="switchMnTab('locations', this)"><i class="fa-solid fa-map-pin"></i> तालुके व कूपन्स</button>
+      <button class="mn-tab" onclick="switchMnTab('disputes', this)"><i class="fa-solid fa-flag"></i> तक्रारी, लीड्स व महसूल</button>
+    </div>
+
+    <!-- =====================================================
+         NEW PANE 0: Front-Page Flash Popup, Poster Slider & 10-Sec Reels Manager
+         ===================================================== -->
+    <section id="mn-pane-front-launch" class="mn-pane active">
+
+      <!-- Incoming Builder Launch Ad Booking Requests -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-bell" style="color:var(--accent);"></i> बिल्डर्सकडून आलेल्या जाहिरात बुकिंग विनंत्या</h3>
+          <span style="font-size:11.5px; color:var(--text-muted);">builder-plans.html मधून पेड बुकिंग</span>
+        </div>
+        <div id="adBookingRequestsWrap"></div>
+      </div>
+
+      <!-- A) Mega Flash Launch Popup Control -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-bolt" style="color:#D84315;"></i> 1. होमपेज मेगा फ्लॅश पॉपअप व टिकर नियंत्रण</h3>
+          <span class="click-badge" id="flashClickStat"><i class="fa-solid fa-computer-mouse"></i> 0 Clicks</span>
+        </div>
+        <form onsubmit="saveFlashPopupConfig(event)">
+          <div style="margin-bottom:12px;">
+            <label class="toggle-inline">
+              <input type="checkbox" id="flActive" checked />
+              होमपेजवर फ्लॅश पॉपअप चालू ठेवा (Active)
+            </label>
+          </div>
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>वरचा बॅज (Badge Text) *</label>
+              <input type="text" id="flBadge" required placeholder="🔥 नवीन साईट लॉन्च • सांगली" />
+            </div>
+            <div class="dash-field">
+              <label>मुख्य लॉन्च शीर्षक (Title) *</label>
+              <input type="text" id="flTitle" required placeholder="सुवर्ण टॉवर्स — 2 & 3 BHK प्री-लॉन्च ऑफर!" />
+            </div>
+            <div class="dash-field full">
+              <label>उप-माहिती / ऑफर तपशील (Subtitle) *</label>
+              <input type="text" id="flSub" required placeholder="विश्रामबाग, सांगली • बुकिंगवर ₹1.5 लाखांपर्यंत विशेष सूट" />
+            </div>
+            <div class="dash-field">
+              <label>पोस्टर इमेज लिंक (URL) किंवा मोबाईलवरून अपलोड करा</label>
+              <input type="text" id="flImgUrl" placeholder="https://..." />
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="compressAdImage(this, 'flImgUrl', 'flImgPreview')" />
+              <img id="flImgPreview" class="front-ad-thumb" style="margin-top:6px; display:none;" alt="Preview" />
+            </div>
+            <div class="dash-field">
+              <label>बिल्डर WhatsApp नंबर (10 अंकी) *</label>
+              <input type="tel" id="flPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+            </div>
+            <div class="dash-field">
+              <label>बटण मजकूर (CTA Button)</label>
+              <input type="text" id="flCta" value="ऑफर व ब्रोशर मिळवा" />
+            </div>
+            <div class="dash-field">
+              <label>प्रोजेक्ट लिंक (Target URL)</label>
+              <input type="text" id="flLink" value="./pages/property.html?id=SPH-SGL-101" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="submit" class="btn-search-main" style="max-width:260px;"><i class="fa-solid fa-floppy-disk"></i> फ्लॅश पॉपअप सेव्ह व लाईव्ह करा</button>
+            <button type="button" class="btn-pill" onclick="resetFlashSessionPreview()">फ्लॅश प्रिव्ह्यू रीसेट करा</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- B) Hero Launch Poster Slider Manager -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-images" style="color:var(--primary);"></i> 2. होमपेज पोस्टर स्लायडर मॅनेजर (Poster Carousel)</h3>
+        </div>
+        <form onsubmit="addPosterSlide(event)" style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>टॅग (उदा. MEGA LAUNCH / COLLECTOR NA) *</label>
+              <input type="text" id="psTag" required placeholder="MEGA LAUNCH" />
+            </div>
+            <div class="dash-field">
+              <label>पोस्टर शीर्षक *</label>
+              <input type="text" id="psTitle" required placeholder="कृष्णा हाइट्स — विश्रामबाग 2 BHK रेडी फ्लॅट्स" />
+            </div>
+            <div class="dash-field full">
+              <label>ऑफर / वैशिष्ट्ये (1 ओळ) *</label>
+              <input type="text" id="psSub" required placeholder="MahaRERA मंजूर • 90% बँक लोन • आजच साईट व्हिजिट बुक करा" />
+            </div>
+            <div class="dash-field">
+              <label>पोस्टर फोटो URL किंवा गॅलरीतून निवडा *</label>
+              <input type="text" id="psImgUrl" required placeholder="https://... किंवा खालील फाईल निवडा" />
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="compressAdImage(this, 'psImgUrl', 'psImgPreview')" />
+              <img id="psImgPreview" class="front-ad-thumb" style="margin-top:6px; display:none;" alt="Preview" />
+            </div>
+            <div class="dash-field">
+              <label>बिल्डर WhatsApp नंबर व प्रोजेक्ट लिंक</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="tel" id="psPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+                <input type="text" id="psLink" value="./pages/property.html?id=SPH-SGL-101" placeholder="./pages/property.html?id=..." />
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-action btn-enquire" style="padding:10px 18px; margin-top:10px;">
+            <i class="fa-solid fa-plus"></i> नवीन पोस्टर स्लायडरमध्ये जोडा
+          </button>
+        </form>
+
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr><th>पोस्टर</th><th>शीर्षक व टॅग</th><th>संपर्क</th><th>क्लिक रिपोर्ट (ROI)</th><th>कृती</th></tr>
+            </thead>
+            <tbody id="postersAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- C) 10-Second Builder Video Reels Manager -->
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-clapperboard" style="color:var(--accent);"></i> 3. 10-सेकंद बिल्डर व्हिडिओ रील्स मॅनेजर</h3>
+          <span style="font-size:11.5px; color:var(--text-muted);">Cloudinary MP4 किंवा YouTube Shorts Embed URL वापरा</span>
+        </div>
+        <form onsubmit="addVideoReel(event)" style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>बिल्डर / ग्रुपचे नाव *</label>
+              <input type="text" id="rlBuilder" required placeholder="उदा. कृष्णा रिअॅल्टी" />
+            </div>
+            <div class="dash-field">
+              <label>रील शीर्षक *</label>
+              <input type="text" id="rlTitle" required placeholder="2 BHK सॅम्पल फ्लॅट टूर — विश्रामबाग" />
+            </div>
+            <div class="dash-field">
+              <label>किंमत व वेळ (Duration) *</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="text" id="rlPrice" required placeholder="₹42 लाख" />
+                <input type="text" id="rlDur" required value="0:10" placeholder="0:10" />
+              </div>
+            </div>
+            <div class="dash-field">
+              <label>बिल्डर WhatsApp नंबर व प्रोजेक्ट लिंक *</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="tel" id="rlPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+                <input type="text" id="rlPropLink" value="./pages/property.html?id=SPH-SGL-101" />
+              </div>
+            </div>
+            <div class="dash-field">
+              <label>व्हिडिओ लिंक (Cloudinary MP4 किंवा YouTube Embed URL) *</label>
+              <input type="url" id="rlVideoUrl" required placeholder="https://res.cloudinary.com/.../reel.mp4 किंवा https://www.youtube.com/embed/..." />
+              <small>टीप: YouTube Shorts साठी <code>https://www.youtube.com/embed/VIDEO_ID</code> फॉरमॅट वापरा.</small>
+            </div>
+            <div class="dash-field">
+              <label>थंबनेल फोटो URL किंवा गॅलरीतून निवडा *</label>
+              <input type="text" id="rlThumbUrl" required placeholder="https://... किंवा खालील फाईल निवडा" />
+              <input type="file" accept="image/*" style="margin-top:6px;" onchange="compressAdImage(this, 'rlThumbUrl', 'rlThumbPreview')" />
+              <img id="rlThumbPreview" class="front-ad-thumb" style="margin-top:6px; display:none;" alt="Thumb" />
+            </div>
+          </div>
+          <button type="submit" class="btn-action btn-enquire" style="padding:10px 18px; margin-top:10px;">
+            <i class="fa-solid fa-plus"></i> 10-सेकंद रील लाईव्ह करा
+          </button>
+        </form>
+
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr><th>थंबनेल</th><th>बिल्डर व रील तपशील</th><th>कालावधी / किंमत</th><th>क्लिक रिपोर्ट (ROI)</th><th>कृती</th></tr>
+            </thead>
+            <tbody id="reelsAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Pane 1: Local Business Banner Advertisement Manager -->
+    <section id="mn-pane-ads" class="mn-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-bullhorn"></i> नवीन लोकल बॅनर / स्पॉन्सर्ड जाहिरात जोडा</h3>
+        </div>
+        <form onsubmit="addBannerAd(event)">
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>जाहिरातदार / व्यवसायाचे नाव *</label>
+              <input type="text" id="adClient" required placeholder="उदा. श्री स्वामी हार्डवेअर अँड टाईल्स, सांगली" />
+            </div>
+            <div class="dash-field">
+              <label>जाहिरात ठिकाण (Placement) *</label>
+              <select id="adSlot">
+                <option value="Home Page Top Banner">Home Page Top Banner</option>
+                <option value="Search Results Banner">Search Results Banner</option>
+                <option value="Featured Project Spotlight">Featured Project Spotlight</option>
+                <option value="Services Page Banner">Services Page Banner</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>सुरुवातीची तारीख (Start Date) *</label>
+              <input type="date" id="adStart" required />
+            </div>
+            <div class="dash-field">
+              <label>समाप्ती तारीख (End Date) *</label>
+              <input type="date" id="adEnd" required />
+            </div>
+            <div class="dash-field">
+              <label>जाहिरात शुल्क (₹) *</label>
+              <input type="number" id="adAmount" required value="2499" />
+            </div>
+            <div class="dash-field">
+              <label>क्लिक लिंक / WhatsApp नंबर</label>
+              <input type="text" id="adLink" placeholder="https://... किंवा 98XXXXXXXX" />
+            </div>
+          </div>
+          <button type="submit" class="btn-search-main" style="margin-top:12px;">जाहिरात सक्रिय करा (Publish Ad)</button>
+        </form>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-list"></i> सक्रिय व नियोजित जाहिराती</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>जाहिरातदार</th>
+                <th>ठिकाण (Slot)</th>
+                <th>कालावधी</th>
+                <th>शुल्क</th>
+                <th>स्थिती</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="adsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Dynamic Maharashtra Stamp Duty Rates Control -->
+    <section id="mn-pane-stamp" class="mn-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-stamp"></i> महाराष्ट्र स्टॅम्प ड्युटी दर नियंत्रण (Dynamic Settings)</h3>
+          <span style="font-size:11.5px; color:var(--text-muted);">Firestore: <code>platform_settings/stamp_duty_rates</code></span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+          येथून बदललेले दर थेट <strong>tools.html</strong> मधील Stamp Duty Calculator मध्ये लागू होतात. शासनाचा नवीन जीआर आल्यास कोड न बदलता येथून दर अपडेट करा.
+        </p>
+
+        <form onsubmit="saveStampRates(event)">
+          <div class="dash-form-grid" style="margin-bottom:14px;">
+            <div class="dash-field">
+              <label>लागू दिनांक (Effective Date) *</label>
+              <input type="date" id="sdEffDate" value="2026-04-01" required />
+            </div>
+            <div class="dash-field">
+              <label>अधिकृत स्रोत / नोंद (Official Source) *</label>
+              <input type="text" id="sdSource" value="IGR Maharashtra (अंदाजित दर — अधिकृत पोर्टलवर खात्री करा)" required />
+            </div>
+            <div class="dash-field">
+              <label>रजिस्ट्रेशन शुल्क (%)</label>
+              <input type="number" step="0.1" id="sdRegPct" value="1" required />
+            </div>
+            <div class="dash-field">
+              <label>रजिस्ट्रेशन कमाल मर्यादा (₹ Cap)</label>
+              <input type="number" id="sdRegCap" value="30000" required />
+            </div>
+          </div>
+
+          <div style="font-weight:800; font-size:12px; color:var(--primary-dark); display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:8px; padding-bottom:6px; border-bottom:2px solid var(--border);">
+            <span>स्थानिक क्षेत्र</span><span>पुरुष (%)</span><span>महिला (%)</span><span>संयुक्त (%)</span>
+          </div>
+          <div class="rate-row">
+            <strong>महापालिका (सांगली-मिरज-कुपवाड)</strong>
+            <input type="number" step="0.1" id="rCorpM" value="6" />
+            <input type="number" step="0.1" id="rCorpF" value="5" />
+            <input type="number" step="0.1" id="rCorpJ" value="5.5" />
+          </div>
+          <div class="rate-row">
+            <strong>नगरपरिषद (इस्लामपूर, विटा, तासगाव)</strong>
+            <input type="number" step="0.1" id="rNagM" value="5" />
+            <input type="number" step="0.1" id="rNagF" value="4" />
+            <input type="number" step="0.1" id="rNagJ" value="4.5" />
+          </div>
+          <div class="rate-row">
+            <strong>ग्रामपंचायत / ग्रामीण भाग</strong>
+            <input type="number" step="0.1" id="rGramM" value="4" />
+            <input type="number" step="0.1" id="rGramF" value="3" />
+            <input type="number" step="0.1" id="rGramJ" value="3.5" />
+          </div>
+
+          <button type="submit" class="btn-search-main" style="margin-top:14px;">
+            <i class="fa-solid fa-floppy-disk"></i> नवीन दर सेव्ह करा
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pane 3: Master Locations & Discount Coupons -->
+    <section id="mn-pane-locations" class="mn-pane">
+      <div class="dash-grid-2">
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3><i class="fa-solid fa-location-dot"></i> Master Location Management</h3>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+            भविष्यात नवीन गावे, परिसर किंवा कोल्हापूर/सातारा जिल्हे येथे थेट जोडा:
+          </p>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <input type="text" id="newLocInput" placeholder="उदा. सांगली - बुधगाव / कोल्हापूर" style="flex:1; padding:9px; border:1px solid var(--border); border-radius:8px;" />
+            <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="addMasterLocation()">+ जोडा</button>
+          </div>
+          <div id="masterLocList"></div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3><i class="fa-solid fa-ticket"></i> डिस्काउंट कूपन्स (Promo Codes)</h3>
+          </div>
+          <div style="display:grid; grid-template-columns:1.2fr 1fr auto; gap:6px; margin-bottom:12px;">
+            <input type="text" id="cpCode" placeholder="कोड (उदा. DIWALI25)" style="padding:9px; border:1px solid var(--border); border-radius:8px; text-transform:uppercase;" />
+            <input type="number" id="cpPct" placeholder="सूट %" style="padding:9px; border:1px solid var(--border); border-radius:8px;" />
+            <button class="btn-action btn-wa" style="padding:9px 12px;" onclick="addCoupon()">जोडा</button>
+          </div>
+          <div id="couponsListWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 4: Complaints, Lead Disputes, Home Loan Leads & Revenue -->
+    <section id="mn-pane-disputes" class="mn-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-landmark"></i> होम लोन व लोकल सर्व्हिस लीड्स (Referral Revenue)</h3>
+        </div>
+        <div id="serviceLeadsAdminWrap"></div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-flag"></i> ग्राहक तक्रारी व Reported Listings</h3>
+        </div>
+        <div id="reportsAdminWrap"></div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-file-invoice-dollar"></i> सबस्क्रिप्शन व जाहिरात पेमेंट नोंदी</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr><th>Invoice</th><th>तपशील</th><th>तारीख</th><th>रक्कम</th><th>स्थिती</th></tr>
+            </thead>
+            <tbody id="adminFinanceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/image-compress.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    function switchMnTab(name, btn) {
+      document.querySelectorAll(".mn-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".mn-pane").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById(`mn-pane-${name}`).classList.add("active");
+    }
+
+    function writeAudit(action, target, details) {
+      const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
+      logs.unshift({ time: new Date().toLocaleString("en-IN"), adminRole: "finance_admin", action, target, details });
+      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 120)));
+    }
+
+    // =================================================================
+    // 0. FRONT-PAGE FLASH POPUP, POSTER SLIDER & 10-SEC REELS MANAGER
+    //    Synced directly with js/homepage-ads.js via 'sph_front_ads'
+    // =================================================================
+    const DEFAULT_ADMIN_FRONT_ADS = {
+      flashPopup: {
+        id: "FL-01",
+        active: true,
+        badge: "🔥 नवीन साईट लॉन्च • सांगली",
+        title: "सुवर्ण टॉवर्स — 2 & 3 BHK प्री-लॉन्च ऑफर!",
+        subtitle: "विश्रामबाग, सांगली • बुकिंगवर ₹1.5 लाखांपर्यंत विशेष सूट",
+        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=75",
+        ctaText: "ऑफर व ब्रोशर मिळवा",
+        phone: "9423151668",
+        link: "./pages/property.html?id=SPH-SGL-101"
+      },
+      posters: [
+        {
+          id: "PS-01",
+          tag: "MEGA LAUNCH",
+          title: "कृष्णा हाइट्स — विश्रामबाग 2 BHK रेडी फ्लॅट्स",
+          sub: "MahaRERA मंजूर • 90% बँक लोन • आजच साईट व्हिजिट बुक करा",
+          img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=75",
+          phone: "9423151668",
+          link: "./pages/property.html?id=SPH-SGL-101"
+        },
+        {
+          id: "PS-02",
+          tag: "COLLECTOR NA",
+          title: "सुवर्णनगरी NA प्लॉटिंग — धामणी रोड, सांगली",
+          sub: "2 ते 4 गुंठे स्वतंत्र 7/12 • 30 फूट डांबरी रस्ता • ₹18.5 लाखांपासून",
+          img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=75",
+          phone: "9423151668",
+          link: "./pages/property.html?id=SPH-SGL-102"
+        },
+        {
+          id: "PS-03",
+          tag: "COMMERCIAL",
+          title: "गोल्डन प्लाझा — कुपवाड फाटा रोड-टच दुकाने",
+          sub: "व्यावसायिक गाळे व ऑफिसेस • मर्यादित युनिट्स शिल्लक",
+          img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=75",
+          phone: "9423151668",
+          link: "./pages/property.html?id=SPH-KPD-104"
+        }
+      ],
+      reels: [
+        {
+          id: "RL-01",
+          duration: "0:10",
+          builder: "कृष्णा रिअॅल्टी",
+          title: "2 BHK सॅम्पल फ्लॅट टूर — विश्रामबाग",
+          price: "₹42 लाख",
+          thumb: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=500&q=75",
+          videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          phone: "9423151668",
+          propLink: "./pages/property.html?id=SPH-SGL-101"
+        },
+        {
+          id: "RL-02",
+          duration: "0:12",
+          builder: "सुवर्णभूमी NA",
+          title: "धामणी रोड NA लेआउट ड्रोन व्ह्यू",
+          price: "₹18.5 लाख",
+          thumb: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=500&q=75",
+          videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          phone: "9423151668",
+          propLink: "./pages/property.html?id=SPH-SGL-102"
+        },
+        {
+          id: "RL-03",
+          duration: "0:10",
+          builder: "सह्याद्री ग्रुप",
+          title: "मिरज 3 BHK डुप्लेक्स रो-हाऊस लॉन्च",
+          price: "₹56 लाख",
+          thumb: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=75",
+          videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+          phone: "9423151668",
+          propLink: "./pages/property.html?id=SPH-MRJ-103"
+        }
+      ]
+    };
+
+    function getFrontAdsStore() {
+      let data = JSON.parse(localStorage.getItem("sph_front_ads") || "null");
+      if (!data) {
+        data = JSON.parse(JSON.stringify(DEFAULT_ADMIN_FRONT_ADS));
+        localStorage.setItem("sph_front_ads", JSON.stringify(data));
+      }
+      return data;
+    }
+
+    async function saveFrontAdsStore(data) {
+      localStorage.setItem("sph_front_ads", JSON.stringify(data));
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.firestore().collection("platform_settings").doc("front_page_ads").set(data, { merge: true });
+      }
+    }
+
+    function getAdClicks() {
+      return JSON.parse(localStorage.getItem("sph_ad_clicks") || "{}");
+    }
+
+    async function compressAdImage(fileInput, urlFieldId, previewImgId) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      try {
+        const res = await window.SPH_IMG.compressImage(file, { maxWidth: 1000, maxSizeKB: 130 });
+        document.getElementById(urlFieldId).value = res.dataUrl;
+        const img = document.getElementById(previewImgId);
+        if (img) {
+          img.src = res.dataUrl;
+          img.style.display = "block";
+        }
+        alert(`पोस्टर कॉम्प्रेस यशस्वी: ${res.originalKB} KB → ${res.compressedKB} KB`);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function resetFlashSessionPreview() {
+      sessionStorage.removeItem("sph_flash_seen");
+      alert("सेशन प्रिव्ह्यू रीसेट झाला आहे! आता index.html उघडताच फ्लॅश पॉपअप पुन्हा दिसेल.");
+    }
+
+    async function saveFlashPopupConfig(e) {
+      e.preventDefault();
+      const store = getFrontAdsStore();
+      store.flashPopup = {
+        id: store.flashPopup?.id || "FL-01",
+        active: document.getElementById("flActive").checked,
+        badge: document.getElementById("flBadge").value.trim(),
+        title: document.getElementById("flTitle").value.trim(),
+        subtitle: document.getElementById("flSub").value.trim(),
+        img: document.getElementById("flImgUrl").value.trim() || DEFAULT_ADMIN_FRONT_ADS.flashPopup.img,
+        ctaText: document.getElementById("flCta").value.trim() || "ऑफर पहा",
+        phone: document.getElementById("flPhone").value.trim(),
+        link: document.getElementById("flLink").value.trim() || "./pages/search.html"
+      };
+      await saveFrontAdsStore(store);
+      writeAudit("FLASH_AD_UPDATED", store.flashPopup.title, `Active=${store.flashPopup.active}`);
+      alert("होमपेज फ्लॅश पॉपअप व टिकर यशस्वीरीत्या अपडेट झाले आहेत!");
+      renderFrontLaunchManager();
+    }
+
+    async function addPosterSlide(e) {
+      e.preventDefault();
+      const store = getFrontAdsStore();
+      const item = {
+        id: "PS-" + Math.floor(10 + Math.random() * 89),
+        tag: document.getElementById("psTag").value.trim().toUpperCase(),
+        title: document.getElementById("psTitle").value.trim(),
+        sub: document.getElementById("psSub").value.trim(),
+        img: document.getElementById("psImgUrl").value.trim(),
+        phone: document.getElementById("psPhone").value.trim(),
+        link: document.getElementById("psLink").value.trim() || "./pages/search.html"
+      };
+      store.posters.unshift(item);
+      await saveFrontAdsStore(store);
+      writeAudit("POSTER_SLIDE_ADDED", item.title, `ID: ${item.id}`);
+      e.target.reset();
+      document.getElementById("psImgPreview").style.display = "none";
+      renderFrontLaunchManager();
+      alert("नवीन पोस्टर होमपेज स्लायडरवर लाईव्ह झाले आहे!");
+    }
+
+    async function deletePosterSlide(id) {
+      const store = getFrontAdsStore();
+      store.posters = store.posters.filter(p => p.id !== id);
+      await saveFrontAdsStore(store);
+      writeAudit("POSTER_SLIDE_DELETED", id, "Removed from homepage slider");
+      renderFrontLaunchManager();
+    }
+
+    async function addVideoReel(e) {
+      e.preventDefault();
+      const store = getFrontAdsStore();
+      let vidUrl = document.getElementById("rlVideoUrl").value.trim();
+      // Auto-convert YouTube Shorts watch URL into embed URL
+      if (vidUrl.includes("youtube.com/shorts/")) {
+        const vidId = vidUrl.split("youtube.com/shorts/")[1].split(/[?&]/)[0];
+        vidUrl = `https://www.youtube.com/embed/${vidId}`;
+      }
+      const item = {
+        id: "RL-" + Math.floor(10 + Math.random() * 89),
+        builder: document.getElementById("rlBuilder").value.trim(),
+        title: document.getElementById("rlTitle").value.trim(),
+        price: document.getElementById("rlPrice").value.trim(),
+        duration: document.getElementById("rlDur").value.trim() || "0:10",
+        phone: document.getElementById("rlPhone").value.trim(),
+        propLink: document.getElementById("rlPropLink").value.trim() || "./pages/search.html",
+        videoUrl: vidUrl,
+        thumb: document.getElementById("rlThumbUrl").value.trim()
+      };
+      store.reels.unshift(item);
+      await saveFrontAdsStore(store);
+      writeAudit("VIDEO_REEL_ADDED", item.title, `Builder: ${item.builder} (${item.id})`);
+      e.target.reset();
+      document.getElementById("rlThumbPreview").style.display = "none";
+      renderFrontLaunchManager();
+      alert("10-सेकंद बिल्डर व्हिडिओ रील होमपेजवर लाईव्ह झाली आहे!");
+    }
+
+    async function deleteVideoReel(id) {
+      const store = getFrontAdsStore();
+      store.reels = store.reels.filter(r => r.id !== id);
+      await saveFrontAdsStore(store);
+      writeAudit("VIDEO_REEL_DELETED", id, "Removed from homepage reels");
+      renderFrontLaunchManager();
+    }
+
+    function markBookingPublished(idx) {
+      const reqs = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
+      if (reqs[idx]) {
+        reqs[idx].status = "Published Live";
+        localStorage.setItem("sph_ad_booking_requests", JSON.stringify(reqs));
+        writeAudit("AD_BOOKING_PUBLISHED", reqs[idx].reqId, reqs[idx].packageName);
+        renderFrontLaunchManager();
+      }
+    }
+
+    function renderFrontLaunchManager() {
+      const store = getFrontAdsStore();
+      const clicks = getAdClicks();
+
+      // 1. Booking Requests from builder-plans.html
+      const reqs = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
+      const reqWrap = document.getElementById("adBookingRequestsWrap");
+      reqWrap.innerHTML = reqs.length
+        ? reqs.map((r, i) => `
+          <div style="border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px;">
+            <div>
+              <strong>${r.packageName}</strong> — <span style="color:var(--primary-dark);">${r.builderName}</span>
+              <div style="font-size:11.5px; color:var(--text-muted);">शीर्षक: ${r.adTitle} • लिंक/संपर्क: ${r.adAsset} • पावती: ${r.invoiceNo} (₹${r.amount})</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="pill-status ${r.status === 'Published Live' ? 'pill-approved' : 'pill-pending'}">${r.status}</span>
+              ${r.status !== 'Published Live' ? `<button class="btn-action btn-wa" style="padding:5px 10px; font-size:11.5px;" onclick="markBookingPublished(${i})">Live मार्क करा</button>` : ''}
+            </div>
+          </div>`).join("")
+        : `<p style="font-size:12px; color:var(--text-muted);">बिल्डरने 'builder-plans.html' मधून कोणतेही लॉन्च पॅकेज बुक करताच त्याची विनंती येथे दिसेल.</p>`;
+
+      // 2. Populate Flash Form
+      const fl = store.flashPopup || DEFAULT_ADMIN_FRONT_ADS.flashPopup;
+      document.getElementById("flActive").checked = !!fl.active;
+      document.getElementById("flBadge").value = fl.badge || "";
+      document.getElementById("flTitle").value = fl.title || "";
+      document.getElementById("flSub").value = fl.subtitle || "";
+      document.getElementById("flImgUrl").value = fl.img || "";
+      document.getElementById("flPhone").value = fl.phone || "";
+      document.getElementById("flCta").value = fl.ctaText || "";
+      document.getElementById("flLink").value = fl.link || "";
+      document.getElementById("flashClickStat").innerHTML = `<i class="fa-solid fa-computer-mouse"></i> ${clicks[fl.id] || 0} Clicks`;
+
+      // 3. Render Posters Table
+      document.getElementById("postersAdminBody").innerHTML = store.posters.map(p => `
+        <tr>
+          <td><img src="${p.img}" class="front-ad-thumb" alt="Poster" /></td>
+          <td><span class="badge badge-featured">${p.tag}</span> <strong>${p.title}</strong><br/><small style="color:var(--text-muted);">${p.sub}</small></td>
+          <td>${p.phone}<br/><small>${p.id}</small></td>
+          <td><span class="click-badge"><i class="fa-solid fa-computer-mouse"></i> ${clicks[p.id] || 0} Clicks</span></td>
+          <td><button class="btn-pill" style="color:var(--danger);" onclick="deletePosterSlide('${p.id}')">काढा</button></td>
+        </tr>`).join("");
+
+      // 4. Render Reels Table
+      document.getElementById("reelsAdminBody").innerHTML = store.reels.map(r => `
+        <tr>
+          <td><img src="${r.thumb}" class="front-ad-thumb" alt="Reel" /></td>
+          <td><strong>${r.builder}</strong> — ${r.title}<br/><small style="color:var(--text-muted);">${r.id} • ${r.phone}</small></td>
+          <td><strong>${r.price}</strong><br/><small><i class="fa-solid fa-video"></i> ${r.duration}</small></td>
+          <td><span class="click-badge"><i class="fa-solid fa-play"></i> ${clicks[r.id] || 0} Views/Clicks</span></td>
+          <td><button class="btn-pill" style="color:var(--danger);" onclick="deleteVideoReel('${r.id}')">काढा</button></td>
+        </tr>`).join("");
+    }
+
+    // --- 1. Local Business Banner Ads Manager ---
+    function getAds() {
+      let ads = JSON.parse(localStorage.getItem("sph_local_ads") || "null");
+      if (!ads) {
+        ads = [
+          { id: "AD-01", client: "सुवर्ण होम इंटेरिअर्स, सांगली", slot: "Home Page Top Banner", start: "2026-11-25", end: "2026-12-25", amount: 2499, active: true },
+          { id: "AD-02", client: "सांगली को-ऑप होम लोन ऑफर", slot: "Services Page Banner", start: "2026-11-20", end: "2026-12-20", amount: 1999, active: true }
+        ];
+        localStorage.setItem("sph_local_ads", JSON.stringify(ads));
+      }
+      return ads;
+    }
+
+    function addBannerAd(e) {
+      e.preventDefault();
+      const ads = getAds();
+      const item = {
+        id: "AD-" + Math.floor(10 + Math.random() * 89),
+        client: document.getElementById("adClient").value.trim(),
+        slot: document.getElementById("adSlot").value,
+        start: document.getElementById("adStart").value,
+        end: document.getElementById("adEnd").value,
+        amount: Number(document.getElementById("adAmount").value) || 0,
+        link: document.getElementById("adLink").value.trim(),
+        active: true
+      };
+      ads.unshift(item);
+      localStorage.setItem("sph_local_ads", JSON.stringify(ads));
+      writeAudit("AD_CREATED", item.client, `${item.slot} (₹${item.amount})`);
+      e.target.reset();
+      renderAds();
+      alert("नवीन जाहिरात यशस्वीरीत्या सक्रिय झाली आहे!");
+    }
+
+    function toggleAd(id) {
+      const ads = getAds();
+      const ad = ads.find(a => a.id === id);
+      if (ad) {
+        ad.active = !ad.active;
+        localStorage.setItem("sph_local_ads", JSON.stringify(ads));
+        renderAds();
+      }
+    }
+
+    function deleteAd(id) {
+      const ads = getAds().filter(a => a.id !== id);
+      localStorage.setItem("sph_local_ads", JSON.stringify(ads));
+      renderAds();
+    }
+
+    function renderAds() {
+      const ads = getAds();
+      document.getElementById("adsTableBody").innerHTML = ads.map(a => `
+        <tr>
+          <td><strong>${a.client}</strong><br/><small>${a.id}</small></td>
+          <td>${a.slot}</td>
+          <td><small>${a.start} ते ${a.end}</small></td>
+          <td><strong>₹${a.amount.toLocaleString("en-IN")}</strong></td>
+          <td><span class="pill-status ${a.active ? 'pill-approved' : 'pill-pending'}">${a.active ? 'Active' : 'Paused'}</span></td>
+          <td>
+            <div style="display:flex; gap:5px;">
+              <button class="btn-pill" onclick="toggleAd('${a.id}')">${a.active ? 'Pause' : 'Resume'}</button>
+              <button class="btn-pill" style="color:var(--danger);" onclick="deleteAd('${a.id}')">काढा</button>
+            </div>
+          </td>
+        </tr>`).join("");
+    }
+
+    // --- 2. Stamp Duty Dynamic Config ---
+    function loadStampForm() {
+      const saved = JSON.parse(localStorage.getItem("sph_stamp_config") || "null");
+      if (!saved) return;
+      document.getElementById("sdEffDate").value = saved.effectiveDate || "2026-04-01";
+      document.getElementById("sdSource").value = saved.sourceName || "";
+      document.getElementById("sdRegPct").value = saved.regPercent || 1;
+      document.getElementById("sdRegCap").value = saved.regCap || 30000;
+      if (saved.rates) {
+        document.getElementById("rCorpM").value = saved.rates.municipal_corp.male;
+        document.getElementById("rCorpF").value = saved.rates.municipal_corp.female;
+        document.getElementById("rCorpJ").value = saved.rates.municipal_corp.joint;
+        document.getElementById("rNagM").value = saved.rates.nagar_parishad.male;
+        document.getElementById("rNagF").value = saved.rates.nagar_parishad.female;
+        document.getElementById("rNagJ").value = saved.rates.nagar_parishad.joint;
+        document.getElementById("rGramM").value = saved.rates.gram_panchayat.male;
+        document.getElementById("rGramF").value = saved.rates.gram_panchayat.female;
+        document.getElementById("rGramJ").value = saved.rates.gram_panchayat.joint;
+      }
+    }
+
+    async function saveStampRates(e) {
+      e.preventDefault();
+      const cfg = {
+        effectiveDate: document.getElementById("sdEffDate").value,
+        sourceName: document.getElementById("sdSource").value.trim(),
+        lastUpdated: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+        regPercent: Number(document.getElementById("sdRegPct").value) || 1,
+        regCap: Number(document.getElementById("sdRegCap").value) || 30000,
+        rates: {
+          municipal_corp: {
+            label: "महापालिका (सांगली-मिरज-कुपवाड)",
+            male: Number(document.getElementById("rCorpM").value),
+            female: Number(document.getElementById("rCorpF").value),
+            joint: Number(document.getElementById("rCorpJ").value)
+          },
+          nagar_parishad: {
+            label: "नगरपरिषद (इस्लामपूर, विटा, तासगाव इ.)",
+            male: Number(document.getElementById("rNagM").value),
+            female: Number(document.getElementById("rNagF").value),
+            joint: Number(document.getElementById("rNagJ").value)
+          },
+          gram_panchayat: {
+            label: "ग्रामपंचायत / ग्रामीण भाग",
+            male: Number(document.getElementById("rGramM").value),
+            female: Number(document.getElementById("rGramF").value),
+            joint: Number(document.getElementById("rGramJ").value)
+          }
+        }
+      };
+
+      localStorage.setItem("sph_stamp_config", JSON.stringify(cfg));
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.firestore().collection("platform_settings").doc("stamp_duty_rates").set(cfg, { merge: true });
+      }
+      writeAudit("STAMP_DUTY_UPDATED", "platform_settings", `Effective: ${cfg.effectiveDate}`);
+      alert("स्टॅम्प ड्युटीचे नवीन दर सेव्ह झाले आहेत! आता कॅल्क्युलेटरमध्ये अद्ययावत दर दिसतील.");
+    }
+
+    // --- 3. Master Locations & Coupons ---
+    function getMasterLocs() {
+      let locs = JSON.parse(localStorage.getItem("sph_master_locations") || "null");
+      if (!locs) {
+        locs = ["सांगली - विश्रामबाग", "सांगली - धामणी रोड", "सांगली - विजयनगर", "मिरज", "कुपवाड MIDC", "इस्लामपूर", "विटा", "तासगाव", "पलूस", "कडेगाव", "कवठेमहांकाळ", "शिराळा", "आटपाडी", "जत"];
+        localStorage.setItem("sph_master_locations", JSON.stringify(locs));
+      }
+      return locs;
+    }
+
+    function addMasterLocation() {
+      const val = document.getElementById("newLocInput").value.trim();
+      if (!val) return;
+      const locs = getMasterLocs();
+      if (!locs.includes(val)) {
+        locs.push(val);
+        localStorage.setItem("sph_master_locations", JSON.stringify(locs));
+        document.getElementById("newLocInput").value = "";
+        renderLocationsAndCoupons();
+      }
+    }
+
+    function removeMasterLocation(idx) {
+      const locs = getMasterLocs();
+      locs.splice(idx, 1);
+      localStorage.setItem("sph_master_locations", JSON.stringify(locs));
+      renderLocationsAndCoupons();
+    }
+
+    function getCoupons() {
+      let list = JSON.parse(localStorage.getItem("sph_coupons") || "null");
+      if (!list) {
+        list = [{ code: "SANGLI20", pct: 20 }, { code: "LAUNCH50", pct: 50 }];
+        localStorage.setItem("sph_coupons", JSON.stringify(list));
+      }
+      return list;
+    }
+
+    function addCoupon() {
+      const code = document.getElementById("cpCode").value.trim().toUpperCase();
+      const pct = Number(document.getElementById("cpPct").value) || 0;
+      if (!code || pct <= 0 || pct > 90) { alert("योग्य कूपन कोड आणि 1 ते 90% सूट टाका."); return; }
+      const list = getCoupons();
+      list.unshift({ code, pct });
+      localStorage.setItem("sph_coupons", JSON.stringify(list));
+      document.getElementById("cpCode").value = "";
+      document.getElementById("cpPct").value = "";
+      renderLocationsAndCoupons();
+    }
+
+    function removeCoupon(idx) {
+      const list = getCoupons();
+      list.splice(idx, 1);
+      localStorage.setItem("sph_coupons", JSON.stringify(list));
+      renderLocationsAndCoupons();
+    }
+
+    function renderLocationsAndCoupons() {
+      const locs = getMasterLocs();
+      document.getElementById("masterLocList").innerHTML = locs.map((l, i) => `
+        <span class="loc-chip-admin">${l} <button onclick="removeMasterLocation(${i})">✕</button></span>
+      `).join("");
+
+      const coupons = getCoupons();
+      document.getElementById("couponsListWrap").innerHTML = coupons.map((c, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--bg-body); border-radius:8px; margin-bottom:6px; font-size:12.5px;">
+          <span><strong>${c.code}</strong> — ${c.pct}% सूट</span>
+          <button class="btn-pill" style="color:var(--danger);" onclick="removeCoupon(${i})">काढा</button>
+        </div>
+      `).join("");
+    }
+
+    // --- 4. Service Leads, Reports & Finance ---
+    function renderDisputesAndFinance() {
+      const srvLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
+      document.getElementById("serviceLeadsAdminWrap").innerHTML = srvLeads.length
+        ? srvLeads.map(s => `
+          <div style="padding:10px; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <strong style="color:var(--primary-dark);">${s.serviceType}</strong> — ${s.customerName} (<a href="tel:${s.phone}" style="color:var(--accent);">${s.phone}</a>)
+            ${s.loanAmount ? ` • कर्ज: ₹${Number(s.loanAmount).toLocaleString("en-IN")}` : ''}
+          </div>`).join("")
+        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणतीही होम लोन किंवा सर्व्हिस चौकशी प्रलंबित नाही.</p>`;
+
+      const reports = JSON.parse(localStorage.getItem("sph_reports") || "[]");
+      document.getElementById("reportsAdminWrap").innerHTML = reports.length
+        ? reports.map((r, i) => `
+          <div style="padding:10px; border-left:3px solid var(--danger); background:#FFF5F5; border-radius:6px; margin-bottom:8px; font-size:12.5px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>Property: ${r.propertyId}</strong> — ${r.reason}<br/><small>${r.notes || ''}</small></div>
+            <button class="btn-pill" onclick="resolveReport(${i})">निराकरण झाले</button>
+          </div>`).join("")
+        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणत्याही जाहिरातीबद्दल तक्रार नाही.</p>`;
+
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      const tbody = document.getElementById("adminFinanceBody");
+      tbody.innerHTML = invoices.length
+        ? invoices.map(inv => `
+          <tr>
+            <td><strong>${inv.invNo}</strong></td>
+            <td>${inv.item}</td>
+            <td>${inv.date}</td>
+            <td><strong>₹${inv.amount.toLocaleString("en-IN")}</strong></td>
+            <td><span class="pill-status pill-approved">${inv.status}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">अजून कोणतेही पेमेंट नोंदवलेले नाही.</td></tr>`;
+    }
+
+    function resolveReport(idx) {
+      const reports = JSON.parse(localStorage.getItem("sph_reports") || "[]");
+      const removed = reports.splice(idx, 1)[0];
+      localStorage.setItem("sph_reports", JSON.stringify(reports));
+      writeAudit("REPORT_RESOLVED", removed?.propertyId || "Listing", removed?.reason || "Resolved");
+      renderDisputesAndFinance();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFrontLaunchManager();
+      renderAds();
+      loadStampForm();
+      renderLocationsAndCoupons();
+      renderDisputesAndFinance();
+    });
+  </script>
+</body>
+</html>

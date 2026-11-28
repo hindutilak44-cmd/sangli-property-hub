@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिल्डर प्लॅन्स, साईट लॉन्च जाहिराती व पेमेंट्स | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .plan-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan-card.popular {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .plan-tag {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .plan-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+    .plan-price span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .plan-features {
+      list-style: none;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+      flex: 1;
+    }
+    .plan-features li {
+      margin-bottom: 7px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .plan-features i { color: var(--success); }
+
+    /* High-Revenue Launch Ad Packages Grid */
+    .launch-pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .launch-pkg-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .launch-pkg-card.vip {
+      background: linear-gradient(135deg, #FFFDF5, #FFF3E0);
+      border: 2px solid var(--accent);
+      border-top: 5px solid var(--accent);
+    }
+    .launch-pkg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .launch-pkg-head h4 {
+      font-size: 15px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .launch-pkg-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .launch-pkg-bullets {
+      list-style: none;
+      font-size: 12px;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    .launch-pkg-bullets li {
+      margin-bottom: 5px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .launch-pkg-bullets i {
+      color: var(--accent);
+      margin-top: 3px;
+    }
+    .pkg-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .boost-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .boost-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); }
+      .launch-pkg-grid { grid-template-columns: repeat(2, 1fr); }
+      .boost-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Builder Portal Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./builder-dashboard.html" class="pnav-link"><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड & KYC</a>
+      <a href="./builder-projects.html" class="pnav-link"><i class="fa-solid fa-building-circle-arrow-right"></i> प्रोजेक्ट्स & युनिट्स</a>
+      <a href="./builder-leads.html" class="pnav-link"><i class="fa-solid fa-users-viewfinder"></i> लीड्स & साईट व्हिजिट</a>
+      <a href="./builder-plans.html" class="pnav-link active"><i class="fa-solid fa-crown"></i> प्लॅन्स & जाहिराती</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Current Active Plan Status -->
+    <div class="expiry-banner">
+      <div>
+        <h4>सक्रिय सबस्क्रिप्शन: <span id="activePlanTitle">Free Launch Trial</span></h4>
+        <p id="activePlanMeta">कमाल 2 प्रोजेक्ट्स मोफत • कूपन कोड <strong>SANGLI20</strong> वापरून 20% सूट मिळवा.</p>
+      </div>
+      <span class="pill-status pill-approved">Active</span>
+    </div>
+
+    <!-- Section 1: 3 Core Builder Subscription Plans -->
+    <div class="section-header">
+      <h3 class="section-title"><i class="fa-solid fa-crown"></i> बिल्डर सबस्क्रिप्शन प्लॅन्स (Listing Plans)</h3>
+    </div>
+
+    <section class="plans-grid">
+      <div class="plan-card">
+        <h3 style="color:var(--primary-dark);">Basic Builder</h3>
+        <p style="font-size:12px; color:var(--text-muted);">लहान प्रोजेक्ट्स व NA प्लॉटिंगसाठी</p>
+        <div class="plan-price">₹1,499 <span>/ महिना (+GST)</span></div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> कमाल 5 Active प्रोजेक्ट्स</li>
+          <li><i class="fa-solid fa-check"></i> थेट Call + WhatsApp + Lead CRM</li>
+          <li><i class="fa-solid fa-check"></i> Builder Verified Badge (KYC नंतर)</li>
+          <li><i class="fa-solid fa-check"></i> युनिट इन्व्हेंटरी व्यवस्थापन</li>
+        </ul>
+        <button class="btn-action btn-call" style="padding:11px;" onclick="openCheckout('Basic Builder Plan', 1499, 30, 'subscription')">Basic निवडा</button>
+      </div>
+
+      <div class="plan-card popular">
+        <span class="plan-tag">सर्वाधिक लोकप्रिय</span>
+        <h3 style="color:var(--accent);">Growth Developer</h3>
+        <p style="font-size:12px; color:var(--text-muted);">सांगलीतील सक्रिय बिल्डर्ससाठी सर्वोत्तम</p>
+        <div class="plan-price">₹3,499 <span>/ 3 महिने (+GST)</span></div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> कमाल 15 Active प्रोजेक्ट्स</li>
+          <li><i class="fa-solid fa-check"></i> <strong>2 Featured Projects</strong> होमपेजवर</li>
+          <li><i class="fa-solid fa-check"></i> सर्चमध्ये वरचे स्थान (Priority Rank)</li>
+          <li><i class="fa-solid fa-check"></i> पूर्ण Lead CRM + साईट व्हिजिट अलर्ट्स</li>
+          <li><i class="fa-solid fa-check"></i> मासिक Analytics रिपोर्ट</li>
+        </ul>
+        <button class="btn-search-main" onclick="openCheckout('Growth Developer Plan', 3499, 90, 'subscription')">Growth अपग्रेड करा</button>
+      </div>
+
+      <div class="plan-card">
+        <h3 style="color:var(--primary-dark);">Premium Enterprise</h3>
+        <p style="font-size:12px; color:var(--text-muted);">मोठे डेव्हलपर्स व टाऊनशिपसाठी</p>
+        <div class="plan-price">₹9,999 <span>/ वर्ष (+GST)</span></div>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> अमर्याद (Unlimited) प्रोजेक्ट्स</li>
+          <li><i class="fa-solid fa-check"></i> <strong>5 Featured + Homepage Banner</strong></li>
+          <li><i class="fa-solid fa-check"></i> प्रीमियम ब्रँडेड बिल्डर प्रोफाइल</li>
+          <li><i class="fa-solid fa-check"></i> सोशल मीडिया रील प्रमोशन सहाय्य</li>
+          <li><i class="fa-solid fa-check"></i> प्राधान्य कस्टमर सपोर्ट</li>
+        </ul>
+        <button class="btn-action btn-enquire" style="padding:11px;" onclick="openCheckout('Premium Enterprise Plan', 9999, 365, 'subscription')">Premium निवडा</button>
+      </div>
+    </section>
+
+    <!-- Section 2: Dedicated Front-Page Launch & 10-Sec Video Reel Packages -->
+    <section class="dash-card" id="launchPackages">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-fire" style="color:var(--accent);"></i> नवीन साईट लॉन्च, फ्लॅश पॉपअप व 10-सेकंद रील पॅकेजेस</h3>
+        <span class="pill-status pill-correction">फ्रंट पेज हाय-व्हिजिबिलिटी</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+        तुमच्या नवीन साईट लॉन्च, सॅम्पल फ्लॅट टूर, NA प्लॉटिंग ऑफर किंवा फेस्टिव्हल स्कीमसाठी होमपेजवरील सर्वात जास्त व्ह्यूज मिळणारे स्वतंत्र जाहिरात पॅकेजेस निवडा:
+      </p>
+
+      <div class="launch-pkg-grid">
+        <!-- Package 1: Poster Slider Ad -->
+        <div class="launch-pkg-card">
+          <div class="launch-pkg-head">
+            <h4>1. होमपेज पोस्टर स्लायडर अ‍ॅड</h4>
+            <span class="badge badge-rera">Hero Slider</span>
+          </div>
+          <p class="launch-pkg-desc">सर्च बारच्या लगेच खाली ऑटो-स्लाईड होणारे फुल-विड्थ लॉन्च पोस्टर.</p>
+          <ul class="launch-pkg-bullets">
+            <li><i class="fa-solid fa-check-circle"></i> होमपेजच्या मुख्य स्लायडरमध्ये तुमचे एचडी लॉन्च पोस्टर</li>
+            <li><i class="fa-solid fa-check-circle"></i> पोस्टरवर थेट <strong>प्रोजेक्ट लिंक + WhatsApp</strong> बटण</li>
+            <li><i class="fa-solid fa-check-circle"></i> लाईव्ह क्लिक काऊंटर (Click Performance Report)</li>
+          </ul>
+          <div class="pkg-btn-row">
+            <button class="btn-action btn-call" onclick="openCheckout('Poster Slider Ad (15 Days)', 1499, 15, 'launch_ad')">15 दिवस — ₹1,499</button>
+            <button class="btn-action btn-enquire" onclick="openCheckout('Poster Slider Ad (30 Days)', 2499, 30, 'launch_ad')">30 दिवस — ₹2,499</button>
+          </div>
+        </div>
+
+        <!-- Package 2: 10-Sec Video Reel Spotlight -->
+        <div class="launch-pkg-card">
+          <div class="launch-pkg-head">
+            <h4>2. 10-सेकंद साईट रील स्पॉटलाईट</h4>
+            <span class="badge badge-featured"><i class="fa-solid fa-clapperboard"></i> Video Reel</span>
+          </div>
+          <p class="launch-pkg-desc">Instagram Reels सारख्या होमपेज व्हिडिओ विभागात तुमचा साईट/ड्रोन व्हिडिओ.</p>
+          <ul class="launch-pkg-bullets">
+            <li><i class="fa-solid fa-check-circle"></i> 10 ते 15 सेकंदाचा सॅम्पल फ्लॅट किंवा ड्रोन व्हिडिओ रील</li>
+            <li><i class="fa-solid fa-check-circle"></i> व्हिडिओ प्लेयरच्या खालीच <strong>प्रोजेक्ट पहा + WhatsApp</strong></li>
+            <li><i class="fa-solid fa-check-circle"></i> YouTube Shorts / MP4 फास्ट प्लेबॅक व क्लिक ट्रॅकिंग</li>
+          </ul>
+          <div class="pkg-btn-row">
+            <button class="btn-action btn-call" onclick="openCheckout('10-Sec Video Reel Ad (15 Days)', 1999, 15, 'launch_ad')">15 दिवस — ₹1,999</button>
+            <button class="btn-action btn-enquire" onclick="openCheckout('10-Sec Video Reel Ad (30 Days)', 3499, 30, 'launch_ad')">30 दिवस — ₹3,499</button>
+          </div>
+        </div>
+
+        <!-- Package 3: Mega Flash Popup -->
+        <div class="launch-pkg-card">
+          <div class="launch-pkg-head">
+            <h4>3. मेगा फ्लॅश पॉपअप (Splash Popup)</h4>
+            <span class="badge" style="background:#D84315; color:#fff;"><i class="fa-solid fa-bolt"></i> Max Views</span>
+          </div>
+          <p class="launch-pkg-desc">प्रत्येक ग्राहक वेबसाईट उघडताच पहिल्यांदा दिसणारी पूर्ण-स्क्रीन लॉन्च जाहिरात.</p>
+          <ul class="launch-pkg-bullets">
+            <li><i class="fa-solid fa-check-circle"></i> वेबसाईट ओपन होताच फुल-फोकस फ्लॅश पॉपअप पोस्टर</li>
+            <li><i class="fa-solid fa-check-circle"></i> वरच्या <strong>Breaking Launch Ticker</strong> मध्येही तुमचे नाव</li>
+            <li><i class="fa-solid fa-check-circle"></i> थेट ब्रोशर/ऑफर लिंक व WhatsApp लीड बटण</li>
+          </ul>
+          <div class="pkg-btn-row">
+            <button class="btn-action btn-call" onclick="openCheckout('Mega Flash Popup Ad (7 Days)', 2499, 7, 'launch_ad')">7 दिवस — ₹2,499</button>
+            <button class="btn-action btn-enquire" onclick="openCheckout('Mega Flash Popup Ad (15 Days)', 4499, 15, 'launch_ad')">15 दिवस — ₹4,499</button>
+          </div>
+        </div>
+
+        <!-- Package 4: VIP Site Launch Combo -->
+        <div class="launch-pkg-card vip">
+          <span class="plan-tag">सर्वाधिक नफा • VIP COMBO</span>
+          <div class="launch-pkg-head">
+            <h4 style="color:#BF360C;">4. VIP साईट लॉन्च कॉम्बो पॅक</h4>
+            <span class="badge badge-verified">All-in-One</span>
+          </div>
+          <p class="launch-pkg-desc">नवीन प्रोजेक्ट किंवा मेगा NA लेआउट लॉन्चसाठी संपूर्ण फ्रंट-पेज पॅकेज (30 दिवस).</p>
+          <ul class="launch-pkg-bullets">
+            <li><i class="fa-solid fa-star"></i> <strong>मेगा फ्लॅश पॉपअप</strong> (7 दिवस) + <strong>लॉन्च टिकर पट्टी</strong></li>
+            <li><i class="fa-solid fa-star"></i> <strong>होमपेज पोस्टर स्लायडर</strong> + <strong>10-सेकंद व्हिडिओ रील</strong> (30 दिवस)</li>
+            <li><i class="fa-solid fa-star"></i> होमपेज व सर्चमध्ये <strong>Featured Project</strong> प्राधान्य</li>
+          </ul>
+          <button class="btn-search-main" onclick="openCheckout('VIP Site Launch Combo Pack (30 Days)', 6999, 30, 'launch_ad')">
+            <i class="fa-solid fa-rocket"></i> VIP कॉम्बो बुक करा — ₹6,999 (30 दिवस)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Quick Add-on Boosts -->
+    <section class="dash-card">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-bullhorn"></i> अतिरिक्त लिस्टिंग बूस्ट (Quick Add-ons)</h3>
+      </div>
+      <div class="boost-grid">
+        <div class="boost-box">
+          <div>
+            <strong><i class="fa-solid fa-star" style="color:var(--accent);"></i> Featured Project Boost (15 दिवस)</strong>
+            <p style="font-size:12px; color:var(--text-muted);">होमपेजवर व सर्च रिझल्टमध्ये सर्वात वर 'Featured' बॅजसह झळका.</p>
+          </div>
+          <button class="btn-action btn-enquire" style="padding:8px 14px;" onclick="openCheckout('Featured Project Boost (15 Days)', 799, 15, 'addon')">₹799 बुक करा</button>
+        </div>
+        <div class="boost-box">
+          <div>
+            <strong><i class="fa-solid fa-rectangle-ad" style="color:var(--primary);"></i> Local Allied Business Banner (30 दिवस)</strong>
+            <p style="font-size:12px; color:var(--text-muted);">बँक, हार्डवेअर, टाईल्स, सिमेंट किंवा इंटेरिअर व्यवसायासाठी बॅनर.</p>
+          </div>
+          <button class="btn-action btn-enquire" style="padding:8px 14px;" onclick="openCheckout('Local Allied Business Banner (30 Days)', 1999, 30, 'addon')">₹1,999 बुक करा</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Payment History & Invoices -->
+    <section class="dash-card">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-file-invoice"></i> पेमेंट इतिहास व पावत्या (Invoices)</h3>
+      </div>
+      <div class="table-scroll">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Invoice क्र.</th>
+              <th>प्लॅन / जाहिरात सेवा</th>
+              <th>तारीख</th>
+              <th>रक्कम</th>
+              <th>स्थिती</th>
+              <th>पावती</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15.5px; color:var(--primary-dark);">पेमेंट व बुकिंग पुष्टी</h3>
+        <button class="modal-close" onclick="closeCheckout()">✕</button>
+      </div>
+      <div style="background:var(--bg-body); padding:10px; border-radius:8px; margin-bottom:10px; font-size:13px;">
+        <strong id="ckItemName"></strong>
+        <div style="display:flex; justify-content:space-between; margin-top:6px;">
+          <span>मूळ रक्कम:</span><strong id="ckBaseAmt">₹0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--success);">
+          <span>कूपन सूट:</span><strong id="ckDiscAmt">- ₹0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:6px; margin-top:6px; font-size:15px;">
+          <span>अंतिम देय रक्कम:</span><strong id="ckFinalAmt" style="color:var(--primary-dark);">₹0</strong>
+        </div>
+      </div>
+
+      <!-- Optional Ad Creative / Project Details (Shown for Launch Ads & Addons) -->
+      <div id="adBookingMetaBox" style="display:none; margin-bottom:10px;">
+        <div class="form-group">
+          <label>तुमच्या प्रोजेक्टचे नाव / ऑफर शीर्षक</label>
+          <input type="text" id="ckAdTitle" placeholder="उदा. सुवर्ण टॉवर्स 2 BHK — विश्रामबाग" />
+        </div>
+        <div class="form-group">
+          <label>व्हिडिओ रील / पोस्टर लिंक किंवा संपर्क नंबर</label>
+          <input type="text" id="ckAdAsset" placeholder="YouTube Shorts / Drive लिंक किंवा WhatsApp नंबर" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <input type="text" id="couponInput" placeholder="कूपन कोड (उदा. SANGLI20)" style="flex:1; padding:9px; border:1px solid var(--border); border-radius:8px; text-transform:uppercase;" />
+        <button type="button" class="btn-action btn-call" style="padding:9px 14px;" onclick="applyCoupon()">लागू करा</button>
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="autoRenewChk" />
+        <span>मुदत संपण्यापूर्वी रिमाइंडर व स्पष्ट संमतीने नूतनीकरण (Renewal Reminder) पाठवा.</span>
+      </label>
+
+      <button class="btn-search-main" onclick="completePayment()">
+        <i class="fa-solid fa-lock"></i> सुरक्षित पेमेंट करा (Razorpay / Demo)
+      </button>
+      <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:8px;">
+        Live मोडमध्ये सर्व्हर-साइड Razorpay Webhook द्वारे पेमेंट पडताळणी होईल.
+      </p>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    let checkoutItem = { name: "", base: 0, discount: 0, days: 30, kind: "subscription" };
+
+    function openCheckout(name, price, days, kind = "subscription") {
+      checkoutItem = { name, base: price, discount: 0, days, kind };
+      document.getElementById("couponInput").value = "";
+      document.getElementById("ckAdTitle").value = "";
+      document.getElementById("ckAdAsset").value = "";
+      document.getElementById("adBookingMetaBox").style.display = kind === "subscription" ? "none" : "block";
+      updateCheckoutSummary();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function getActiveCoupons() {
+      const saved = JSON.parse(localStorage.getItem("sph_coupons") || "null");
+      return saved && saved.length
+        ? saved
+        : [{ code: "SANGLI20", pct: 20 }, { code: "LAUNCH50", pct: 50 }];
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const match = getActiveCoupons().find(c => c.code === code);
+      if (match) {
+        checkoutItem.discount = Math.round((checkoutItem.base * match.pct) / 100);
+        alert(`${match.code} लागू झाले — ${match.pct}% सूट मिळाली!`);
+      } else {
+        checkoutItem.discount = 0;
+        alert("अवैध कूपन कोड. कृपया 'SANGLI20' वापरून पहा.");
+      }
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const finalAmt = Math.max(0, checkoutItem.base - checkoutItem.discount);
+      document.getElementById("ckItemName").textContent = checkoutItem.name;
+      document.getElementById("ckBaseAmt").textContent = "₹" + checkoutItem.base.toLocaleString("en-IN");
+      document.getElementById("ckDiscAmt").textContent = "- ₹" + checkoutItem.discount.toLocaleString("en-IN");
+      document.getElementById("ckFinalAmt").textContent = "₹" + finalAmt.toLocaleString("en-IN");
+    }
+
+    function completePayment() {
+      const finalAmt = Math.max(0, checkoutItem.base - checkoutItem.discount);
+      const exp = new Date();
+      exp.setDate(exp.getDate() + checkoutItem.days);
+      const expStr = exp.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      const inv = {
+        invNo: "SPH-INV-" + Math.floor(10000 + Math.random() * 89999),
+        item: checkoutItem.name,
+        date: new Date().toLocaleDateString("en-GB"),
+        amount: finalAmt,
+        status: "Paid"
+      };
+
+      const history = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      history.unshift(inv);
+      localStorage.setItem("sph_invoices", JSON.stringify(history));
+
+      if (checkoutItem.kind === "subscription") {
+        localStorage.setItem("sph_builder_plan", JSON.stringify({
+          name: checkoutItem.name,
+          expiryDate: expStr,
+          autoReminder: document.getElementById("autoRenewChk").checked
+        }));
+      } else {
+        // Send Launch Ad Booking Request directly to Admin Monetization Queue
+        const adReqs = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
+        const prof = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+        adReqs.unshift({
+          reqId: "ADR-" + Math.floor(1000 + Math.random() * 8999),
+          invoiceNo: inv.invNo,
+          packageName: checkoutItem.name,
+          builderName: prof.company || "बिल्डर (Demo)",
+          adTitle: document.getElementById("ckAdTitle").value.trim() || checkoutItem.name,
+          adAsset: document.getElementById("ckAdAsset").value.trim() || (prof.phone || "-"),
+          amount: finalAmt,
+          validTill: expStr,
+          status: "Pending Publish",
+          createdAt: new Date().toLocaleDateString("en-GB")
+        });
+        localStorage.setItem("sph_ad_booking_requests", JSON.stringify(adReqs));
+      }
+
+      alert(`पेमेंट यशस्वी! पावती क्र.: ${inv.invNo}\n${checkoutItem.kind !== 'subscription' ? 'तुमची जाहिरात विनंती Admin कडे पाठवली आहे — लवकरच फ्रंट पेजवर लाईव्ह होईल.' : ''}`);
+      closeCheckout();
+      renderPlanState();
+    }
+
+    function printInvoice(invNo) {
+      const history = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      const inv = history.find(x => x.invNo === invNo);
+      if (!inv) return;
+      const win = window.open("", "_blank", "width=650,height=500");
+      win.document.write(`
+        <html><head><title>${inv.invNo}</title></head>
+        <body style="font-family:sans-serif; padding:28px;">
+          <h2 style="color:#0D47A1; margin-bottom:2px;">SANGLI PROPERTY HUB (SPH)</h2>
+          <p style="margin-top:0; color:#F57C00; font-weight:bold;">सुवर्णनगरीतील सुवर्ण गुंतवणूक</p>
+          <hr/>
+          <h3>Payment Receipt / Tax Invoice</h3>
+          <p><strong>Invoice No:</strong> ${inv.invNo}<br/>
+          <strong>Date:</strong> ${inv.date}<br/>
+          <strong>Plan / Ad Service:</strong> ${inv.item}<br/>
+          <strong>Amount Paid:</strong> ₹${inv.amount.toLocaleString("en-IN")}<br/>
+          <strong>Status:</strong> ${inv.status}</p>
+          <hr/>
+          <small>ही संगणकीकृत पावती आहे. तक्रार व मदतीसाठी: legal.html#contact</small>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+    }
+
+    function renderPlanState() {
+      const plan = JSON.parse(localStorage.getItem("sph_builder_plan") || "null");
+      if (plan) {
+        document.getElementById("activePlanTitle").textContent = plan.name;
+        document.getElementById("activePlanMeta").innerHTML = `वैधता दिनांक: <strong>${plan.expiryDate}</strong>`;
+      }
+
+      const history = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      const tbody = document.getElementById("invoiceTableBody");
+      if (!history.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">अजून कोणतेही पेमेंट नोंदवलेले नाही.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = history.map(h => `
+        <tr>
+          <td><strong>${h.invNo}</strong></td>
+          <td>${h.item}</td>
+          <td>${h.date}</td>
+          <td><strong>₹${h.amount.toLocaleString("en-IN")}</strong></td>
+          <td><span class="pill-status pill-approved">${h.status}</span></td>
+          <td><button class="btn-pill" onclick="printInvoice('${h.invNo}')"><i class="fa-solid fa-print"></i> पावती</button></td>
+        </tr>`).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", renderPlanState);
+  </script>
+</body>
+</html>

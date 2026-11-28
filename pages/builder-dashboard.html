@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिल्डर डॅशबोर्ड | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Builder Portal Sub-Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./builder-dashboard.html" class="pnav-link active"><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड & KYC</a>
+      <a href="./builder-projects.html" class="pnav-link"><i class="fa-solid fa-building-circle-arrow-right"></i> प्रोजेक्ट्स & युनिट्स</a>
+      <a href="./builder-leads.html" class="pnav-link"><i class="fa-solid fa-users-viewfinder"></i> लीड्स & साईट व्हिजिट</a>
+      <a href="./builder-plans.html" class="pnav-link"><i class="fa-solid fa-crown"></i> प्लॅन्स & जाहिराती</a>
+      <a href="./auth.html" class="pnav-link"><i class="fa-solid fa-repeat"></i> खाते स्विच</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Subscription Expiry Countdown Alert -->
+    <div class="expiry-banner" id="subBanner">
+      <div>
+        <h4><i class="fa-solid fa-crown" style="color:var(--accent);"></i> सध्याचा प्लॅन: <span id="subPlanName">Free Launch Trial</span></h4>
+        <p id="subExpiryText">वैधता शिल्लक: <strong>24 दिवस</strong> • अमर्याद प्रोजेक्ट्स व Featured बूस्टसाठी Growth Plan निवडा.</p>
+      </div>
+      <a href="./builder-plans.html" class="btn-dark">प्लॅन अपग्रेड करा</a>
+    </div>
+
+    <!-- 6 Performance KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>Active Projects</span><i class="fa-solid fa-city"></i></div>
+        <div class="kpi-val" id="kpiProjects">0</div>
+        <div class="kpi-sub">मंजूर व लाईव्ह प्रोजेक्ट्स</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>एकूण Leads / चौकशा</span><i class="fa-solid fa-phone-volume"></i></div>
+        <div class="kpi-val" id="kpiLeads">0</div>
+        <div class="kpi-sub">संमतीने प्राप्त ग्राहक</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-head"><span>मासिक Project Views</span><i class="fa-solid fa-eye"></i></div>
+        <div class="kpi-val">2,480</div>
+        <div class="kpi-sub">मागील 30 दिवसांत</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>Site Visits</span><i class="fa-regular fa-calendar-check"></i></div>
+        <div class="kpi-val" id="kpiVisits">0</div>
+        <div class="kpi-sub">नियोजित प्रत्यक्ष भेटी</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-head"><span>Lead Conversion</span><i class="fa-solid fa-chart-pie"></i></div>
+        <div class="kpi-val">18.5%</div>
+        <div class="kpi-sub">चौकशी ते साईट व्हिजिट</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>Avg Response Time</span><i class="fa-solid fa-bolt"></i></div>
+        <div class="kpi-val">25 मिनिटे</div>
+        <div class="kpi-sub">वेगवान प्रतिसाद = जास्त विक्री</div>
+      </div>
+    </div>
+
+    <div class="dash-grid-2">
+      <!-- Left: Company Profile & Profile Completion % -->
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-building-user"></i> कंपनी प्रोफाइल (Company Profile)</h3>
+          <span class="pill-status pill-pending" id="kycTopBadge">KYC Pending</span>
+        </div>
+
+        <div class="completion-wrap">
+          <div class="completion-top">
+            <span>प्रोफाइल पूर्णता (Profile Completion)</span>
+            <span id="compPctText" style="color:var(--primary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="compBarFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <form onsubmit="saveBuilderProfile(event)">
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>कंपनी / डेव्हलपरचे नाव *</label>
+              <input type="text" id="bCompany" required placeholder="उदा. कृष्णा रिअॅल्टी ग्रुप" />
+            </div>
+            <div class="dash-field">
+              <label>अधिकृत संपर्क व्यक्ती *</label>
+              <input type="text" id="bOwner" required placeholder="उदा. विजय पाटील" />
+            </div>
+            <div class="dash-field">
+              <label>अधिकृत मोबाईल / WhatsApp *</label>
+              <input type="tel" id="bPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+            </div>
+            <div class="dash-field">
+              <label>व्यवसाय ईमेल *</label>
+              <input type="email" id="bEmail" required placeholder="sales@company.com" />
+            </div>
+            <div class="dash-field full">
+              <label>ऑफिस पत्ता (सांगली जिल्हा) *</label>
+              <input type="text" id="bAddress" required placeholder="विश्रामबाग चौक, सांगली — 416415" />
+            </div>
+            <div class="dash-field full">
+              <label>कंपनीबद्दल थोडक्यात माहिती (About Company)</label>
+              <textarea id="bAbout" rows="2" placeholder="अनुभव, पूर्ण केलेले प्रोजेक्ट्स व खासियत..."></textarea>
+            </div>
+            <div class="dash-field full">
+              <label>कंपनी लोगो अपलोड (ऑटो कॉम्प्रेस ~100KB)</label>
+              <input type="file" id="bLogoInput" accept="image/*" onchange="handleLogoUpload(this)" />
+              <small id="logoCompressInfo">JPG/PNG निवडा — आपोआप कॉम्प्रेस होईल.</small>
+              <img id="bLogoPreview" class="upload-thumb" style="display:none; margin-top:8px;" alt="Logo Preview" />
+            </div>
+          </div>
+          <button type="submit" class="btn-search-main" style="margin-top:12px;">कंपनी प्रोफाइल सेव्ह करा</button>
+        </form>
+      </section>
+
+      <!-- Right: Builder KYC Verification -->
+      <section class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-shield-halved"></i> बिल्डर KYC पडताळणी</h3>
+          <span style="font-size:11px; color:var(--text-muted);">फक्त Admin पडताळणीसाठी</span>
+        </div>
+
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+          <strong>Builder Verified Badge</strong> मिळवण्यासाठी खालील व्यावसायिक तपशील सादर करा. तुमची कागदपत्रे सार्वजनिकपणे दाखवली जात नाहीत.
+        </p>
+
+        <form onsubmit="submitBuilderKYC(event)">
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>कंपनी / व्यवसाय PAN नंबर *</label>
+              <input type="text" id="kPan" required maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;" />
+            </div>
+            <div class="dash-field">
+              <label>GSTIN क्रमांक (लागू असल्यास)</label>
+              <input type="text" id="kGst" maxlength="15" placeholder="27ABCDE1234F1Z5" style="text-transform:uppercase;" />
+            </div>
+            <div class="dash-field full">
+              <label>MahaRERA प्रमोटर / फर्म नोंदणी क्रमांक (पर्यायी)</label>
+              <input type="text" id="kRera" placeholder="उदा. P531000XXXXX" />
+            </div>
+            <div class="dash-field full">
+              <label>व्यवसाय नोंदणी पुरावा (Shop Act / Incorporation / GST प्रमाणपत्र)</label>
+              <input type="file" id="kDocFile" accept=".pdf,image/*" onchange="validateKycDoc(this)" />
+              <small id="kycDocMsg">PDF किंवा JPG/PNG (कमाल 3 MB) — सुरक्षित खाजगी स्टोरेजमध्ये सेव्ह होईल.</small>
+            </div>
+          </div>
+          <button type="submit" class="btn-action btn-enquire" style="width:100%; padding:11px; margin-top:12px;">
+            <i class="fa-solid fa-paper-plane"></i> KYC पडताळणीसाठी पाठवा
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Recent Project Approval Status -->
+    <section class="dash-card">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-list-check"></i> माझ्या प्रोजेक्ट्सची सद्यस्थिती (Approval Status)</h3>
+        <a href="./builder-projects.html" class="btn-action btn-enquire" style="padding:7px 12px;">+ नवीन प्रोजेक्ट टाका</a>
+      </div>
+      <div class="table-scroll">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Project ID</th>
+              <th>प्रोजेक्टचे नाव</th>
+              <th>ठिकाण</th>
+              <th>किंमत</th>
+              <th>मंजुरी स्थिती</th>
+              <th>कृती</th>
+            </tr>
+          </thead>
+          <tbody id="builderProjectsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/image-compress.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    let compressedLogoData = "";
+
+    async function handleLogoUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const res = await window.SPH_IMG.compressImage(file, { maxWidth: 400, maxSizeKB: 90 });
+        compressedLogoData = res.dataUrl;
+        const img = document.getElementById("bLogoPreview");
+        img.src = res.dataUrl;
+        img.style.display = "block";
+        document.getElementById("logoCompressInfo").textContent =
+          `कॉम्प्रेस यशस्वी: ${res.originalKB} KB → ${res.compressedKB} KB`;
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function validateKycDoc(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const check = window.SPH_IMG.validatePrivateDoc(file);
+      const msgEl = document.getElementById("kycDocMsg");
+      msgEl.textContent = check.msg;
+      msgEl.style.color = check.ok ? "#2E7D32" : "#C62828";
+      if (!check.ok) input.value = "";
+    }
+
+    function updateCompletionBar(prof, kyc) {
+      let score = 0;
+      if (prof.company) score += 20;
+      if (prof.owner) score += 15;
+      if (prof.phone) score += 15;
+      if (prof.address) score += 15;
+      if (prof.logo) score += 10;
+      if (kyc.pan) score += 15;
+      if (kyc.status === "Under Review" || kyc.status === "Verified") score += 10;
+
+      document.getElementById("compPctText").textContent = score + "%";
+      document.getElementById("compBarFill").style.width = score + "%";
+
+      const badge = document.getElementById("kycTopBadge");
+      if (kyc.status === "Verified") {
+        badge.className = "pill-status pill-verified";
+        badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> KYC Verified';
+      } else if (kyc.status === "Under Review") {
+        badge.className = "pill-status pill-correction";
+        badge.textContent = "KYC Under Review";
+      } else {
+        badge.className = "pill-status pill-pending";
+        badge.textContent = "KYC Pending";
+      }
+    }
+
+    function saveBuilderProfile(e) {
+      e.preventDefault();
+      const existing = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+      const prof = {
+        company: document.getElementById("bCompany").value.trim(),
+        owner: document.getElementById("bOwner").value.trim(),
+        phone: document.getElementById("bPhone").value.trim(),
+        email: document.getElementById("bEmail").value.trim(),
+        address: document.getElementById("bAddress").value.trim(),
+        about: document.getElementById("bAbout").value.trim(),
+        logo: compressedLogoData || existing.logo || ""
+      };
+      localStorage.setItem("sph_builder_profile", JSON.stringify(prof));
+      const kyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "{}");
+      updateCompletionBar(prof, kyc);
+      alert("तुमची बिल्डर कंपनी प्रोफाइल सेव्ह झाली आहे!");
+    }
+
+    function submitBuilderKYC(e) {
+      e.preventDefault();
+      const kyc = {
+        pan: document.getElementById("kPan").value.trim().toUpperCase(),
+        gst: document.getElementById("kGst").value.trim().toUpperCase(),
+        rera: document.getElementById("kRera").value.trim(),
+        docName: document.getElementById("kDocFile").files[0]?.name || "uploaded_proof.pdf",
+        status: "Under Review",
+        submittedAt: new Date().toISOString()
+      };
+      localStorage.setItem("sph_builder_kyc", JSON.stringify(kyc));
+      const prof = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+      updateCompletionBar(prof, kyc);
+      alert("तुमची KYC कागदपत्रे Admin पडताळणीसाठी पाठवली आहेत.");
+    }
+
+    async function initBuilderDashboard() {
+      const prof = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+      const kyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "{}");
+      const activePlan = JSON.parse(localStorage.getItem("sph_builder_plan") || "null");
+
+      if (prof.company) document.getElementById("bCompany").value = prof.company;
+      if (prof.owner) document.getElementById("bOwner").value = prof.owner;
+      if (prof.phone) document.getElementById("bPhone").value = prof.phone;
+      if (prof.email) document.getElementById("bEmail").value = prof.email;
+      if (prof.address) document.getElementById("bAddress").value = prof.address;
+      if (prof.about) document.getElementById("bAbout").value = prof.about;
+      if (prof.logo) {
+        const img = document.getElementById("bLogoPreview");
+        img.src = prof.logo;
+        img.style.display = "block";
+      }
+
+      if (kyc.pan) document.getElementById("kPan").value = kyc.pan;
+      if (kyc.gst) document.getElementById("kGst").value = kyc.gst;
+      if (kyc.rera) document.getElementById("kRera").value = kyc.rera;
+
+      if (activePlan) {
+        document.getElementById("subPlanName").textContent = activePlan.name;
+        document.getElementById("subExpiryText").innerHTML =
+          `वैधता दिनांक: <strong>${activePlan.expiryDate}</strong> • स्थिती: Active`;
+      }
+
+      updateCompletionBar(prof, kyc);
+
+      // Load Projects + Leads + Visits counts
+      const customProjects = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+      const demoProps = await window.SPH_DB.getProperties();
+      const myProjects = customProjects.length ? customProjects : demoProps.slice(0, 3).map(p => ({
+        ...p,
+        approvalStatus: "approved"
+      }));
+
+      const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
+      const visits = JSON.parse(localStorage.getItem("sph_visits") || "[]");
+
+      document.getElementById("kpiProjects").textContent = myProjects.length;
+      document.getElementById("kpiLeads").textContent = leads.length || 14;
+      document.getElementById("kpiVisits").textContent = visits.length || 5;
+
+      const tbody = document.getElementById("builderProjectsBody");
+      tbody.innerHTML = myProjects.map(p => {
+        const st = p.approvalStatus || "pending";
+        const cls = st === "approved" ? "pill-approved" : st === "correction" ? "pill-correction" : "pill-pending";
+        const label = st === "approved" ? "Approved (Live)" : st === "correction" ? "Correction Requested" : "Pending Review";
+        return `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.title}</td>
+            <td>${p.location}</td>
+            <td><strong>${p.priceText}</strong></td>
+            <td><span class="pill-status ${cls}">${label}</span></td>
+            <td><a href="./builder-projects.html" class="btn-pill">व्यवस्थापन</a></td>
+          </tr>`;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", initBuilderDashboard);
+  </script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अ‍ॅडमिन डॅशबोर्ड व कंट्रोल रूम | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .admin-role-bar {
+      background: #0F1E36;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .admin-role-bar select {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .export-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Admin Portal Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./admin-dashboard.html" class="pnav-link active"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन डॅशबोर्ड & KYC</a>
+      <a href="./admin-approvals.html" class="pnav-link"><i class="fa-solid fa-clipboard-check"></i> प्रोजेक्ट मंजुरी & Audit</a>
+      <a href="./admin-monetization.html" class="pnav-link"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती, प्लॅन्स & दर</a>
+      <a href="../index.html" class="pnav-link"><i class="fa-solid fa-globe"></i> लाईव्ह साईट पहा</a>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Role Switcher (Access Level Simulation + Server-side Rule Guide) -->
+    <div class="admin-role-bar">
+      <div>
+        <i class="fa-solid fa-user-shield" style="color:var(--gold);"></i>
+        <strong>सुपर अ‍ॅडमिन कंट्रोल रूम</strong> — भूमिका (Role Permissions):
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <select id="adminRoleView" onchange="applyAdminRoleView()">
+          <option value="super_admin">Super Admin (सर्व अधिकार)</option>
+          <option value="property_moderator">Property Moderator (फक्त प्रोजेक्ट मंजुरी)</option>
+          <option value="finance_admin">Finance Admin (फक्त पेमेंट्स व महसूल)</option>
+          <option value="support_admin">Support Admin (तक्रारी व युजर मदत)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Master KPI Overview -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>एकूण प्रोजेक्ट्स / प्लॉट्स</span><i class="fa-solid fa-building"></i></div>
+        <div class="kpi-val" id="adKpiProps">0</div>
+        <div class="kpi-sub" id="adKpiPending">0 मंजुरी प्रलंबित</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>नोंदणीकृत युजर्स (All Roles)</span><i class="fa-solid fa-users"></i></div>
+        <div class="kpi-val" id="adKpiUsers">0</div>
+        <div class="kpi-sub">Customer + Builder + Landowner</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-head"><span>एकूण लीड्स व चौकशा</span><i class="fa-solid fa-phone-volume"></i></div>
+        <div class="kpi-val" id="adKpiLeads">0</div>
+        <div class="kpi-sub">प्रॉपर्टी + होम लोन लीड्स</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>एकूण कमाई (Revenue)</span><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="kpi-val" id="adKpiRev">₹0</div>
+        <div class="kpi-sub">Subscriptions + Ads</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>KYC प्रलंबित</span><i class="fa-solid fa-id-card"></i></div>
+        <div class="kpi-val" id="adKpiKyc">0</div>
+        <div class="kpi-sub">Builder Verification</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-head"><span>तक्रारी / रिपोर्ट्स</span><i class="fa-solid fa-flag"></i></div>
+        <div class="kpi-val" id="adKpiReports">0</div>
+        <div class="kpi-sub">Reported Listings</div>
+      </div>
+    </div>
+
+    <!-- Data Export & Reports Toolbar -->
+    <section class="dash-card">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-file-csv"></i> डेटा एक्स्पोर्ट व रिपोर्ट्स (Excel / CSV Download)</h3>
+      </div>
+      <div class="export-row">
+        <button class="btn-action btn-call" style="padding:9px 14px;" onclick="exportCSV('properties')"><i class="fa-solid fa-download"></i> सर्व प्रॉपर्टीज CSV</button>
+        <button class="btn-action btn-wa" style="padding:9px 14px;" onclick="exportCSV('leads')"><i class="fa-solid fa-download"></i> ग्राहक लीड्स CSV</button>
+        <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="exportCSV('users')"><i class="fa-solid fa-download"></i> युजर्स व बिल्डर्स CSV</button>
+        <button class="btn-pill save-search" onclick="exportCSV('invoices')"><i class="fa-solid fa-download"></i> पेमेंट व महसूल CSV</button>
+      </div>
+    </section>
+
+    <!-- Builder KYC Verification Queue -->
+    <section class="dash-card" id="secKyc">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-certificate"></i> बिल्डर KYC पडताळणी (Verified Badge नियंत्रण)</h3>
+      </div>
+      <div class="table-scroll">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>कंपनी / बिल्डर</th>
+              <th>PAN / GSTIN</th>
+              <th>MahaRERA / पुरावा</th>
+              <th>स्थिती</th>
+              <th>मंजुरी कृती</th>
+            </tr>
+          </thead>
+          <tbody id="kycTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- User & Role Management -->
+    <section class="dash-card" id="secUsers">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-users-gear"></i> युजर व स्टाफ रोल व्यवस्थापन (User Management)</h3>
+      </div>
+      <div class="table-scroll">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>नाव व संपर्क</th>
+              <th>भूमिका (Roles)</th>
+              <th>स्थिती</th>
+              <th>अधिकार बदला / Block करा</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Local Service Partner Requests -->
+    <section class="dash-card" id="secPartners">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-handshake"></i> लोकल सर्व्हिस पार्टनर विनंत्या (Services Directory)</h3>
+      </div>
+      <div id="partnerRequestsList"></div>
+    </section>
+
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    function logAdminAudit(action, target, details) {
+      const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
+      const role = document.getElementById("adminRoleView")?.value || "super_admin";
+      logs.unshift({
+        time: new Date().toLocaleString("en-IN"),
+        adminRole: role,
+        action,
+        target,
+        details
+      });
+      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 100)));
+    }
+
+    function getAdminUsers() {
+      let users = JSON.parse(localStorage.getItem("sph_admin_users") || "null");
+      if (!users) {
+        users = [
+          { uid: "USR-01", name: "विजय पाटील (कृष्णा रिअॅल्टी)", phone: "9822000001", email: "krishna@builder.in", roles: ["customer", "builder"], status: "Active" },
+          { uid: "USR-02", name: "सुनील देशमुख", phone: "9822000004", email: "sunil@land.in", roles: ["customer", "landowner"], status: "Active" },
+          { uid: "USR-03", name: "अजित पाटील", phone: "9822112233", email: "ajit@gmail.com", roles: ["customer"], status: "Active" },
+          { uid: "USR-04", name: "सांगली स्टाफ मॉडरेटर", phone: "9822000099", email: "mod@sph.in", roles: ["property_moderator"], status: "Active" }
+        ];
+        localStorage.setItem("sph_admin_users", JSON.stringify(users));
+      }
+      return users;
+    }
+
+    function getKycRequests() {
+      let list = JSON.parse(localStorage.getItem("sph_admin_kyc_queue") || "null");
+      const submittedKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "null");
+      const prof = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+
+      if (!list) {
+        list = [
+          {
+            id: "KYC-101",
+            company: "कृष्णा रिअॅल्टी ग्रुप, सांगली",
+            pan: "AAKCK4521R",
+            gst: "27AAKCK4521R1Z2",
+            rera: "P53100048210",
+            doc: "gst_certificate.pdf",
+            status: "Verified"
+          },
+          {
+            id: "KYC-102",
+            company: "सह्याद्री कन्स्ट्रक्शन्स, मिरज",
+            pan: "ABFCS8820P",
+            gst: "27ABFCS8820P1Z8",
+            rera: "P53100051904",
+            doc: "shopact_proof.pdf",
+            status: "Under Review"
+          }
+        ];
+      }
+
+      if (submittedKyc && submittedKyc.pan && !list.some(x => x.pan === submittedKyc.pan)) {
+        list.unshift({
+          id: "KYC-" + Math.floor(200 + Math.random() * 700),
+          company: prof.company || "नवीन बिल्डर नोंदणी",
+          pan: submittedKyc.pan,
+          gst: submittedKyc.gst || "-",
+          rera: submittedKyc.rera || "-",
+          doc: submittedKyc.docName || "proof.pdf",
+          status: submittedKyc.status || "Under Review"
+        });
+      }
+      localStorage.setItem("sph_admin_kyc_queue", JSON.stringify(list));
+      return list;
+    }
+
+    function updateKycStatus(id, status) {
+      const list = getKycRequests();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.status = status;
+      localStorage.setItem("sph_admin_kyc_queue", JSON.stringify(list));
+
+      // Sync back if matching active demo builder KYC
+      const activeKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "null");
+      if (activeKyc && activeKyc.pan === item.pan) {
+        activeKyc.status = status;
+        localStorage.setItem("sph_builder_kyc", JSON.stringify(activeKyc));
+      }
+
+      logAdminAudit("KYC_" + status.toUpperCase(), item.company, `KYC ID ${id} marked ${status}`);
+      renderAdminDashboard();
+    }
+
+    function toggleUserBlock(uid) {
+      const users = getAdminUsers();
+      const u = users.find(x => x.uid === uid);
+      if (!u) return;
+      u.status = u.status === "Active" ? "Suspended" : "Active";
+      localStorage.setItem("sph_admin_users", JSON.stringify(users));
+      logAdminAudit("USER_STATUS", u.name, `Account changed to ${u.status}`);
+      renderAdminDashboard();
+    }
+
+    function assignStaffRole(uid, newRole) {
+      if (!newRole) return;
+      const users = getAdminUsers();
+      const u = users.find(x => x.uid === uid);
+      if (!u) return;
+      if (!u.roles.includes(newRole)) u.roles.push(newRole);
+      localStorage.setItem("sph_admin_users", JSON.stringify(users));
+      logAdminAudit("ROLE_ASSIGNED", u.name, `Added role: ${newRole}`);
+      renderAdminDashboard();
+    }
+
+    function applyAdminRoleView() {
+      const role = document.getElementById("adminRoleView").value;
+      document.getElementById("secKyc").style.display = (role === "super_admin" || role === "property_moderator") ? "block" : "none";
+      document.getElementById("secUsers").style.display = (role === "super_admin" || role === "support_admin") ? "block" : "none";
+    }
+
+    function exportCSV(dataset) {
+      let rows = [];
+      let filename = `sph_${dataset}.csv`;
+
+      if (dataset === "properties") {
+        const list = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+        const src = list.length ? list : SPH_DEMO_PROPERTIES;
+        rows = [["ID", "Title", "Taluka", "Location", "Type", "Price", "Status"]];
+        src.forEach(p => rows.push([p.id, p.title, p.taluka, p.location, p.type, p.price, p.approvalStatus || "approved"]));
+      } else if (dataset === "leads") {
+        const list = JSON.parse(localStorage.getItem("sph_leads") || "[]");
+        rows = [["LeadID", "Property", "Customer", "Phone", "Status", "Notes"]];
+        list.forEach(l => rows.push([l.id || "-", l.propertyTitle, l.customerName, l.customerPhone, l.status, l.notes || ""]));
+      } else if (dataset === "users") {
+        const list = getAdminUsers();
+        rows = [["UID", "Name", "Phone", "Email", "Roles", "Status"]];
+        list.forEach(u => rows.push([u.uid, u.name, u.phone, u.email, u.roles.join("|"), u.status]));
+      } else if (dataset === "invoices") {
+        const list = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+        rows = [["InvoiceNo", "Item", "Date", "Amount", "Status"]];
+        list.forEach(i => rows.push([i.invNo, i.item, i.date, i.amount, i.status]));
+      }
+
+      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      logAdminAudit("CSV_EXPORT", dataset, `Exported ${rows.length - 1} records`);
+    }
+
+    function renderAdminDashboard() {
+      const props = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+      const allProps = props.length ? props : SPH_DEMO_PROPERTIES;
+      const pendingProps = allProps.filter(p => p.approvalStatus === "pending").length;
+      const users = getAdminUsers();
+      const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
+      const srvLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      const reports = JSON.parse(localStorage.getItem("sph_reports") || "[]");
+      const kycList = getKycRequests();
+
+      const totalRev = invoices.reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+
+      document.getElementById("adKpiProps").textContent = allProps.length;
+      document.getElementById("adKpiPending").textContent = `${pendingProps} मंजुरी प्रलंबित`;
+      document.getElementById("adKpiUsers").textContent = users.length;
+      document.getElementById("adKpiLeads").textContent = leads.length + srvLeads.length;
+      document.getElementById("adKpiRev").textContent = "₹" + totalRev.toLocaleString("en-IN");
+      document.getElementById("adKpiKyc").textContent = kycList.filter(k => k.status !== "Verified").length;
+      document.getElementById("adKpiReports").textContent = reports.length;
+
+      // Render KYC Table
+      document.getElementById("kycTableBody").innerHTML = kycList.map(k => {
+        const cls = k.status === "Verified" ? "pill-verified" : k.status === "Rejected" ? "pill-rejected" : "pill-pending";
+        return `
+          <tr>
+            <td><strong>${k.company}</strong><br/><small>${k.id}</small></td>
+            <td>PAN: ${k.pan}<br/><small>GST: ${k.gst}</small></td>
+            <td>RERA: ${k.rera}<br/><small><i class="fa-solid fa-lock"></i> ${k.doc}</small></td>
+            <td><span class="pill-status ${cls}">${k.status}</span></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-action btn-wa" style="padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Verified')">Approve</button>
+                <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Rejected')">Reject</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      // Render Users Table
+      document.getElementById("usersTableBody").innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${u.name}</strong><br/><small>${u.phone} • ${u.email}</small></td>
+          <td>${u.roles.map(r => `<span class="badge badge-rera" style="margin:2px;">${r}</span>`).join("")}</td>
+          <td><span class="pill-status ${u.status === 'Active' ? 'pill-approved' : 'pill-rejected'}">${u.status}</span></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <select onchange="assignStaffRole('${u.uid}', this.value)" style="padding:5px; border-radius:6px; border:1px solid var(--border); font-size:11.5px;">
+                <option value="">+ रोल जोडा</option>
+                <option value="builder">Builder</option>
+                <option value="landowner">Landowner</option>
+                <option value="property_moderator">Property Moderator</option>
+                <option value="finance_admin">Finance Admin</option>
+                <option value="support_admin">Support Admin</option>
+              </select>
+              <button class="btn-pill" style="color:${u.status === 'Active' ? '#C62828' : '#2E7D32'};" onclick="toggleUserBlock('${u.uid}')">
+                ${u.status === 'Active' ? 'Suspend' : 'Activate'}
+              </button>
+            </div>
+          </td>
+        </tr>`).join("");
+
+      // Render Partner Requests
+      const partners = JSON.parse(localStorage.getItem("sph_partner_requests") || "[]");
+      const pWrap = document.getElementById("partnerRequestsList");
+      pWrap.innerHTML = partners.length
+        ? partners.map(p => `<div style="padding:10px; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <strong>${p.name}</strong> (${p.category}) — ${p.phone}, ${p.city}
+          </div>`).join("")
+        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणतीही नवीन सर्व्हिस पार्टनर विनंती प्रलंबित नाही.</p>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", renderAdminDashboard);
+  </script>
+</body>
+</html>

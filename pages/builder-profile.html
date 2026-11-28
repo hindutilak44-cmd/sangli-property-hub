@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिल्डर प्रोफाइल व प्रोजेक्ट्स | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .builder-hero {
+      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 70%, #1976D2 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 14px 0 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .bh-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .bh-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #FFF8E1;
+      border: 2.5px solid #FFA000;
+      color: #F57C00;
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .bh-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bh-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .bh-stats strong {
+      display: block;
+      font-size: 16px;
+      color: #FFD54F;
+    }
+    .bh-stats small {
+      font-size: 11px;
+      color: #E3F2FD;
+    }
+    .bh-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .builder-switcher {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-top: 12px;
+      scrollbar-width: none;
+    }
+    .builder-switcher::-webkit-scrollbar { display: none; }
+    .bsw-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--text-dark);
+    }
+    .bsw-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    @media (min-width: 768px) {
+      .bh-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <main class="container">
+    <!-- Directory Switcher Strip -->
+    <div class="builder-switcher" id="builderSwitcherBar"></div>
+
+    <!-- Builder Branded Mini-Site Hero -->
+    <section class="builder-hero" id="builderHeroBox"></section>
+
+    <!-- Builder Info & Verification Box -->
+    <section class="info-box" id="builderAboutBox"></section>
+
+    <!-- Only This Builder's Projects -->
+    <section class="section-block">
+      <div class="section-header">
+        <h3 class="section-title"><i class="fa-solid fa-city"></i> <span id="builderProjHeading">या बिल्डरचे उपलब्ध प्रोजेक्ट्स</span></h3>
+        <a href="./search.html" class="view-all-link">इतर प्रोजेक्ट्स पहा →</a>
+      </div>
+      <div class="property-grid" id="builderProjectsGrid"></div>
+    </section>
+
+    <!-- Claim / Create Your Own Mini-Site CTA -->
+    <section class="promo-banner" style="margin-bottom:20px;">
+      <div>
+        <span class="badge badge-featured" style="margin-bottom:5px;">BUILDER MINI-SITE</span>
+        <h3>तुम्हालाही अशीच स्वतःची ब्रँडेड बिल्डर लिंक हवी आहे का?</h3>
+        <p>सांगली प्रॉपर्टी हब वर तुमचे कंपनी प्रोफाइल व KYC पूर्ण करा आणि WhatsApp वर शेअर करता येणारी स्वतःची प्रोजेक्ट मिनी-साईट मिळवा.</p>
+      </div>
+      <a href="./auth.html?role=builder" class="btn-dark">बिल्डर नोंदणी करा</a>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    const DIRECTORY_BUILDERS = [
+      {
+        id: "KR",
+        code: "KR",
+        name: "कृष्णा रिअॅल्टी ग्रुप, सांगली",
+        matchKey: "कृष्णा रिअॅल्टी",
+        tagline: "विश्रामबाग व कुपवाडमधील विश्वासार्ह निवासी व कमर्शियल प्रोजेक्ट्स",
+        address: "विश्रामबाग चौक, कॉलेज कॉर्नर रोड, सांगली — 416415",
+        phone: "9822000001",
+        reraPromoter: "P53100048210",
+        experience: "12+ वर्षे",
+        completed: "9 प्रोजेक्ट्स",
+        happyFamilies: "450+",
+        kycVerified: true,
+        about: "कृष्णा रिअॅल्टी ग्रुप मागील 12 वर्षांपासून सांगली, विश्रामबाग व कुपवाड परिसरात वेळेत ताबा, मजबूत बांधकाम दर्जा आणि पूर्ण MahaRERA पारदर्शकतेसह फ्लॅट्स व कमर्शियल संकुले साकारत आहे."
+      },
+      {
+        id: "SV",
+        code: "SV",
+        name: "सुवर्णभूमी डेव्हलपर्स",
+        matchKey: "सुवर्णभूमी",
+        tagline: "कलेक्टर NA प्लॉटिंग लेआउट्स व क्लिअर टायटल गुंतवणूक",
+        address: "धामणी रोड, विजयनगर जवळ, सांगली — 416416",
+        phone: "9822000002",
+        reraPromoter: "Collector NA Layouts",
+        experience: "10+ वर्षे",
+        completed: "6 NA लेआउट्स",
+        happyFamilies: "600+ प्लॉटधारक",
+        kycVerified: true,
+        about: "सांगली जिल्ह्यातील धामणी रोड, विजयनगर आणि तासगाव रोडवर 30 फूट डांबरी रस्ते, वीज, पाणी व स्वतंत्र 7/12 उताऱ्यासह मंजूर कलेक्टर NA प्लॉटिंग प्रकल्प."
+      },
+      {
+        id: "SD",
+        code: "SD",
+        name: "सह्याद्री कन्स्ट्रक्शन्स",
+        matchKey: "सह्याद्री",
+        tagline: "मिरज व सांगलीतील प्रीमियम रो-हाऊस आणि डुप्लेक्स बंगले",
+        address: "मिरज-कुपवाड रोड, मिरज — 416410",
+        phone: "9822000003",
+        reraPromoter: "P53100051904",
+        experience: "8+ वर्षे",
+        completed: "5 प्रोजेक्ट्स",
+        happyFamilies: "220+",
+        kycVerified: true,
+        about: "मिरज मेडिकल हब व सांगली परिसरात आधुनिक डिझाईन, स्वतंत्र पार्किंग आणि वास्तुशास्त्रानुसार रो-हाऊस व अपार्टमेंट्स निर्माण करणारा विश्वासार्ह ग्रुप."
+      }
+    ];
+
+    let activeBuilder = DIRECTORY_BUILDERS[0];
+
+    function getBuildersList() {
+      const list = [...DIRECTORY_BUILDERS];
+      const customProf = JSON.parse(localStorage.getItem("sph_builder_profile") || "null");
+      const customKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "{}");
+      if (customProf && customProf.company) {
+        list.unshift({
+          id: "MY",
+          code: customProf.company.slice(0, 2).toUpperCase(),
+          logo: customProf.logo || "",
+          name: customProf.company,
+          matchKey: customProf.company,
+          tagline: "सांगली प्रॉपर्टी हब नोंदणीकृत डेव्हलपर",
+          address: customProf.address || "सांगली, महाराष्ट्र",
+          phone: customProf.phone || "9423151668",
+          reraPromoter: customKyc.rera || "KYC प्रक्रियेत",
+          experience: "Active Builder",
+          completed: "Verified Portal",
+          happyFamilies: "Sangli",
+          kycVerified: customKyc.status === "Verified",
+          about: customProf.about || "सांगली जिल्ह्यातील विश्वासार्ह रिअल इस्टेट डेव्हलपर."
+        });
+      }
+      return list;
+    }
+
+    function shareBuilderMiniSite() {
+      const b = activeBuilder;
+      const msg = encodeURIComponent(
+        `🏗️ *${b.name}*\n` +
+        `${b.kycVerified ? '✅ KYC Verified Builder — Sangli Property Hub\n' : ''}` +
+        `📍 ${b.address}\n` +
+        `आमचे सर्व प्रोजेक्ट्स, किंमती व लोकेशन मॅप येथे पहा:\n${window.location.href}`
+      );
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+
+    function copyBuilderLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert("बिल्डर मिनी-साईट लिंक कॉपी झाली आहे! आता तुम्ही WhatsApp स्टेटस किंवा ग्रुपवर पेस्ट करू शकता.");
+        });
+      } else {
+        prompt("ही लिंक कॉपी करा:", window.location.href);
+      }
+    }
+
+    async function initBuilderProfilePage() {
+      const builders = getBuildersList();
+      const params = new URLSearchParams(window.location.search);
+      const reqId = params.get("id") || builders[0].id;
+      activeBuilder = builders.find((b) => b.id === reqId) || builders[0];
+      const b = activeBuilder;
+
+      document.title = `${b.name} | सांगली प्रॉपर्टी हब`;
+
+      // 1. Switcher Strip
+      document.getElementById("builderSwitcherBar").innerHTML = builders.map((item) => `
+        <a href="./builder-profile.html?id=${item.id}" class="bsw-pill ${item.id === b.id ? 'active' : ''}">
+          ${item.kycVerified ? '<i class="fa-solid fa-circle-check" style="color:#4CAF50;"></i> ' : ''}${item.name}
+        </a>
+      `).join("");
+
+      // 2. Hero Card
+      const waDirect = encodeURIComponent(`नमस्कार ${b.name}, मी Sangli Property Hub वर तुमचे बिल्डर प्रोफाइल पाहिले. मला तुमच्या प्रोजेक्ट्सबद्दल माहिती हवी आहे.`);
+      document.getElementById("builderHeroBox").innerHTML = `
+        <div class="bh-top">
+          <div class="bh-logo">
+            ${b.logo ? `<img src="${b.logo}" alt="${b.name}" />` : b.code}
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+              ${b.kycVerified
+                ? '<span class="badge badge-verified"><i class="fa-solid fa-shield-check"></i> KYC Verified Builder</span>'
+                : '<span class="badge badge-featured">Registered Developer</span>'}
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">RERA: ${b.reraPromoter}</span>
+            </div>
+            <h1 style="font-size:20px; font-weight:800; line-height:1.25;">${b.name}</h1>
+            <p style="font-size:12.5px; color:#E3F2FD; margin-top:3px;">${b.tagline}</p>
+          </div>
+        </div>
+
+        <div class="bh-stats">
+          <div><strong>${b.experience}</strong><small>अनुभव</small></div>
+          <div><strong>${b.completed}</strong><small>प्रोजेक्ट्स</small></div>
+          <div><strong>${b.happyFamilies}</strong><small>समाधानी ग्राहक</small></div>
+        </div>
+
+        <div class="bh-actions">
+          <a href="tel:${b.phone}" class="btn-action btn-call" style="padding:10px;"><i class="fa-solid fa-phone"></i> थेट कॉल करा</a>
+          <a href="https://wa.me/91${b.phone}?text=${waDirect}" target="_blank" class="btn-action btn-wa" style="padding:10px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <button class="btn-action" style="background:#FFF8E1; color:#794500; padding:10px;" onclick="shareBuilderMiniSite()">
+            <i class="fa-solid fa-share-nodes"></i> प्रोफाइल शेअर
+          </button>
+          <button class="btn-action" style="background:rgba(255,255,255,0.2); color:#fff; padding:10px;" onclick="copyBuilderLink()">
+            <i class="fa-regular fa-copy"></i> लिंक कॉपी
+          </button>
+        </div>
+      `;
+
+      // 3. About & Office Box
+      document.getElementById("builderAboutBox").innerHTML = `
+        <h3><i class="fa-solid fa-building-user"></i> कंपनीची माहिती व ऑफिस पत्ता</h3>
+        <p style="font-size:13.5px; margin-bottom:10px;">${b.about}</p>
+        <div style="font-size:12.5px; color:var(--text-muted); background:var(--bg-body); padding:10px; border-radius:8px;">
+          <i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> <strong>ऑफिस:</strong> ${b.address}
+        </div>
+      `;
+
+      // 4. Filter Builder's Projects
+      const allDb = await window.SPH_DB.getProperties();
+      const customProjs = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+      const merged = [...customProjs, ...allDb].filter((p, idx, arr) => arr.findIndex(x => x.id === p.id) === idx);
+
+      let builderProps = merged.filter((p) =>
+        (p.builderName || "").includes(b.matchKey) ||
+        (b.id === "MY" && customProjs.some(cp => cp.id === p.id))
+      );
+      if (!builderProps.length) builderProps = allDb.slice(0, 2);
+
+      document.getElementById("builderProjHeading").textContent = `${b.name} — उपलब्ध प्रोजेक्ट्स (${builderProps.length})`;
+      document.getElementById("builderProjectsGrid").innerHTML = builderProps.map((p) => `
+        <article class="prop-card">
+          <div class="prop-img-wrap" style="height:175px;">
+            <a href="./property.html?id=${p.id}">
+              <img src="${(p.images && p.images[0]) || p.img}" alt="${p.title}" loading="lazy" />
+            </a>
+            <div class="prop-badges-top">
+              ${p.verified ? '<span class="badge badge-verified">Verified</span>' : ''}
+              <span class="badge badge-rera">${p.availability || 'Available'}</span>
+            </div>
+            <div class="prop-price-tag">${p.priceText}</div>
+          </div>
+          <div class="prop-body">
+            <div class="prop-id-row"><span>ID: ${p.id}</span><span>${p.updatedDate || ''}</span></div>
+            <a href="./property.html?id=${p.id}" class="prop-title">${p.title}</a>
+            <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
+            <div class="prop-specs">
+              <span>${p.areaText || p.area || '-'}</span><span>•</span><span>${p.possession || p.zone || ''}</span>
+            </div>
+            <div class="prop-actions" style="grid-template-columns:1fr 1.2fr;">
+              <a href="./property.html?id=${p.id}" class="btn-action btn-call">तपशील पहा</a>
+              <a href="./property.html?id=${p.id}#visit" class="btn-action btn-enquire">साईट व्हिजिट</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", initBuilderProfilePage);
+  </script>
+</body>
+</html>

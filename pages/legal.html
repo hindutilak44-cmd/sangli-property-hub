@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कायदेशीर माहिती, नियम व संपर्क | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .legal-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .legal-tabs::-webkit-scrollbar { display: none; }
+    .legal-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .legal-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .legal-section {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .legal-section.active { display: block; }
+    .legal-section h3 {
+      font-size: 17px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .legal-section p, .legal-section li {
+      font-size: 13.5px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .legal-section ul { padding-left: 18px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .legal-callout {
+      background: #FFF8E1;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #5D4037;
+      margin: 10px 0;
+    }
+    .legal-filter-box {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .legal-filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .legal-filter-grid select,
+    .legal-filter-grid input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 13px;
+    }
+    .about-stakeholder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .about-stakeholder-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .about-stakeholder-card.gold-top {
+      border-top-color: var(--accent);
+    }
+    .about-stakeholder-card.green-top {
+      border-top-color: var(--success);
+    }
+    .about-stakeholder-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .about-feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .about-feature-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .about-trust-banner {
+      background: linear-gradient(135deg, #E8F5E9 0%, #E3F2FD 100%);
+      border: 1px solid #A5D6A7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #1A2332;
+      margin-top: 12px;
+    }
+    @media (min-width: 768px) {
+      .legal-filter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .about-stakeholder-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .about-feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <section class="page-banner">
+    <div class="container">
+      <h2><i class="fa-solid fa-scale-balanced"></i> सांगली प्रॉपर्टी हब — कायदेशीर माहिती व धोरणे</h2>
+      <p>आमच्याबद्दल, अस्वीकरण, प्रॉपर्टी व जमीन शोध, Privacy Policy, नियम व अटी आणि तक्रार निवारण</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="legal-tabs">
+      <button class="legal-tab active" data-sec="about" onclick="openLegal('about', this)">आमच्याबद्दल (About)</button>
+      <button class="legal-tab" data-sec="disclaimer" onclick="openLegal('disclaimer', this)">अस्वीकरण (Disclaimer)</button>
+      <button class="legal-tab" data-sec="land-search" onclick="openLegal('land-search', this)">फिल्टर व जमीन शोध</button>
+      <button class="legal-tab" data-sec="faq" onclick="openLegal('faq', this)">नेहमीचे प्रश्न (FAQ)</button>
+      <button class="legal-tab" data-sec="privacy" onclick="openLegal('privacy', this)">Privacy Policy</button>
+      <button class="legal-tab" data-sec="terms" onclick="openLegal('terms', this)">Terms & Conditions</button>
+      <button class="legal-tab" data-sec="refund" onclick="openLegal('refund', this)">Refund Policy</button>
+      <button class="legal-tab" data-sec="contact" onclick="openLegal('contact', this)">संपर्क व तक्रार (Grievance)</button>
+    </div>
+
+    <!-- 1. About Us (Trust, Pride & Complete Features Overview) -->
+    <section id="sec-about" class="legal-section active">
+      <h3>सांगली प्रॉपर्टी हब (Sangli Property Hub) — सुवर्णनगरीचा विश्वासार्ह डिजिटल प्रॉपर्टी मंच</h3>
+      <p><strong>"सुवर्णनगरीतील सुवर्ण गुंतवणूक"</strong> या ध्येयाने उभारलेले <strong>सांगली प्रॉपर्टी हब (SPH)</strong> हे सांगली जिल्ह्यासाठी समर्पित पारदर्शक, प्रामाणिक आणि आधुनिक डिजिटल रिअल इस्टेट व्यासपीठ आहे. आयुष्यभराची कमाई किंवा कष्टाने उभा केलेला प्रकल्प चुकीच्या हातात जाऊ नये, खोटी माहिती किंवा लपलेल्या अटींमुळे कोणाचीही फसवणूक होऊ नये—याच शुद्ध हेतूने हे व्यासपीठ निर्माण केले आहे.</p>
+      <p>आम्ही कोणतीही लपलेली दलाली, बनावट आश्वासने किंवा दिशाभूल करणारी जाहिरातबाजी करत नाही. प्रत्येक माहिती, पडताळणी मर्यादा आणि संपर्क प्रक्रिया स्पष्ट ठेवून सामान्य नागरिक, कष्टाळू बिल्डर्स आणि भूमिपुत्र शेतकरी/जमीन मालक यांना थेट व सन्मानाने जोडण्याचे काम आम्ही करतो.</p>
+
+      <div class="about-stakeholder-grid">
+        <div class="about-stakeholder-card">
+          <h4><i class="fa-solid fa-house-user"></i> सामान्य ग्राहकांसाठी (Home & Plot Buyers)</h4>
+          <p style="font-size:12.5px; margin-bottom:0;">स्वतःचे घर किंवा गुंतवणुकीचा प्लॉट घेताना घाबरून जाण्याची गरज नाही. स्पष्ट माहिती, संमतीशिवाय नंबर शेअर न करण्याची हमी, तुलना सुविधा आणि 15 कॅल्क्युलेटर्समुळे तुम्ही आत्मविश्वासाने योग्य निर्णय घेऊ शकता.</p>
+        </div>
+        <div class="about-stakeholder-card gold-top">
+          <h4><i class="fa-solid fa-city"></i> बिल्डर्स व डेव्हलपर्ससाठी</h4>
+          <p style="font-size:12.5px; margin-bottom:0;">सांगली जिल्ह्यातील प्रामाणिक बिल्डर्सना आपले प्रकल्प, युनिट उपलब्धता, KYC बॅज, स्वतःची मिनी-साईट आणि गंभीर ग्राहकांच्या चौकशा थेट व पारदर्शक पद्धतीने मिळवण्याचा हा आधुनिक डिजिटल मंच आहे.</p>
+        </div>
+        <div class="about-stakeholder-card green-top">
+          <h4><i class="fa-solid fa-tractor"></i> शेतकरी व जमीन मालकांसाठी</h4>
+          <p style="font-size:12.5px; margin-bottom:0;">आपल्या वडिलोपार्जित शेतजमिनीचा, फार्म प्लॉटचा किंवा NA प्लॉटचा योग्य मोबदला थेट संभाव्य खरेदीदारांपर्यंत पोहोचवा. तुमचे 7/12, 8A व कागदपत्रे सार्वजनिकरीत्या न दाखवता पूर्णपणे खाजगी व सुरक्षित ठेवली जातात.</p>
+        </div>
+      </div>
+
+      <h4 style="font-size:14.5px; font-weight:800; color:var(--primary-dark); margin-top:14px; margin-bottom:6px;">
+        <i class="fa-solid fa-sparkles" style="color:var(--accent);"></i> सांगली प्रॉपर्टी हबमध्ये आम्ही कोणकोणती फीचर्स देतो?
+      </h4>
+      <div class="about-feature-grid">
+        <div class="about-feature-item">
+          <strong>१. तालुका, बजेट, प्रकार व RERA नुसार स्मार्ट शोध:</strong> सांगली जिल्ह्यातील सर्व तालुक्यांमध्ये फ्लॅट्स, रो-हाऊस, NA प्लॉट्स, फार्म प्लॉट्स, शेतजमीन व कमर्शियल जागा सहज शोधा.
+        </div>
+        <div class="about-feature-item">
+          <strong>२. "मला घर / प्रॉपर्टी हवी आहे" गरज नोंदणी:</strong> तुमचा परिसर व बजेट सांगा—तुमच्या गरजेनुसार योग्य पर्यायांची माहिती मिळवा.
+        </div>
+        <div class="about-feature-item">
+          <strong>३. सांगली परिसर निहाय सरासरी दर व ट्रेंड्स:</strong> विश्रामबाग, धामणी रोड, विजयनगर, कुपवाड, मिरज, इस्लामपूर व इतर भागातील मार्गदर्शक बाजारभावाची माहिती.
+        </div>
+        <div class="about-feature-item">
+          <strong>४. 15 फायनान्शियल कॅल्क्युलेटर्स:</strong> होम लोन EMI, महाराष्ट्र स्टॅम्प ड्युटी व रजिस्ट्रेशन, गुंठे/एकर/चौ.फूट कन्व्हर्टर, कर्ज पात्रता आणि बांधकाम खर्चाचा सोपा अंदाज.
+        </div>
+        <div class="about-feature-item">
+          <strong>५. प्रॉपर्टी तुलना (Compare) व सेव्ह यादी:</strong> आवडलेल्या प्रॉपर्टीज सेव्ह करा आणि त्यांची वैशिष्ट्ये समोरासमोर तपासा.
+        </div>
+        <div class="about-feature-item">
+          <strong>६. बिल्डर मिनी-साईट, लॉन्च रील्स व पोस्टर्स:</strong> बिल्डर्ससाठी स्वतंत्र प्रोफाइल पेज, साईट व्हिजिट बुकिंग, फ्रंट-पेज लॉन्च जाहिराती आणि लीड व्यवस्थापन.
+        </div>
+        <div class="about-feature-item">
+          <strong>७. जमीन मालक व शेतकरी पोर्टल:</strong> शेतजमीन व प्लॉट नोंदणी, खाजगी कागदपत्र संरक्षण आणि थेट ग्राहक चौकशा पाहण्याची सोय.
+        </div>
+        <div class="about-feature-item">
+          <strong>८. मराठी व इंग्लिश द्विभाषिक सुविधा + मदत केंद्र:</strong> सोप्या मराठीत आणि इंग्लिशमध्ये संपूर्ण माहिती तसेच थेट WhatsApp सहाय्य.
+        </div>
+      </div>
+
+      <div class="about-trust-banner">
+        <strong><i class="fa-solid fa-shield-halved" style="color:var(--success);"></i> आमची प्रामाणिक बांधिलकी:</strong> सांगली प्रॉपर्टी हब कोणत्याही प्रकारची फसवणूक खपवून घेत नाही. चुकीची किंवा दिशाभूल करणारी जाहिरात आढळल्यास ती त्वरित हटवली जाते आणि ग्राहकांना व्यवहार करण्यापूर्वी अधिकृत कागदपत्रे व वकिलाकडून कायदेशीर तपासणी करण्याचा नेहमीच सल्ला दिला जातो.
+      </div>
+    </section>
+
+    <!-- 2. Legal Disclaimer & Verification Scope -->
+    <section id="sec-disclaimer" class="legal-section">
+      <h3>कायदेशीर अस्वीकरण व पडताळणी मर्यादा (Disclaimer)</h3>
+      <div class="legal-callout">
+        <strong><i class="fa-solid fa-triangle-exclamation"></i> महत्त्वाची सूचना:</strong> सांगली प्रॉपर्टी हब हे केवळ माहिती व जाहिरात प्रसिद्ध करणारे डिजिटल माध्यम आहे. पोर्टलवरील कोणतीही लिस्टिंग, 'Verified' बॅज किंवा अपलोड केलेली कागदपत्रे म्हणजे मालकी हक्क किंवा कायदेशीर निर्दोषपणाची हमी नव्हे.
+      </div>
+      <ul>
+        <li><strong>कागदपत्रे व 7/12 / NA तपासणी:</strong> कोणत्याही फ्लॅट, NA प्लॉट किंवा शेतजमिनीचा व्यवहार करण्यापूर्वी ग्राहकाने स्वतःच्या कायदेशीर सल्लागाराकडून / वकिलाकडून 30 वर्षांचा टायटल सर्च, अद्ययावत 7/12, 8A, फेरफार व कलेक्टर NA/MahaRERA आदेशांची अधिकृत खात्री करून घ्यावी.</li>
+        <li><strong>दर व कॅल्क्युलेटर अंदाज:</strong> होम लोन EMI, स्टॅम्प ड्युटी, गुंठे/एकर रूपांतरण आणि परिसर निहाय सरासरी दर हे केवळ प्राथमिक मार्गदर्शनासाठी आहेत. अधिकृत शासन दर व बँक अटी लागू राहतील.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Property Filters & Land / Plot Search (User-Focused) -->
+    <section id="sec-land-search" class="legal-section">
+      <h3>प्रॉपर्टी फिल्टर व जमीन / NA प्लॉट शोध</h3>
+      <p>सांगली जिल्ह्यातील फ्लॅट्स, कलेक्टर NA प्लॉट्स, फार्म प्लॉट्स आणि शेतजमीन थेट फिल्टर करून पहा किंवा स्वतःची जमीन/प्लॉट नोंदवा.</p>
+
+      <div class="legal-filter-box">
+        <div class="legal-filter-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>तालुका निवडा</label>
+            <select id="legTaluka">
+              <option value="all">संपूर्ण सांगली जिल्हा</option>
+              <option value="Sangli">सांगली शहर</option>
+              <option value="Miraj">मिरज</option>
+              <option value="Kupwad">कुपवाड</option>
+              <option value="Islampur">इस्लामपूर</option>
+              <option value="Vita">विटा</option>
+              <option value="Tasgaon">तासगाव</option>
+              <option value="Palus">पलूस</option>
+              <option value="Kadegaon">कडेगाव</option>
+              <option value="KavatheMahankal">कवठेमहांकाळ</option>
+              <option value="Shirala">शिराळा</option>
+              <option value="Atpadi">आटपाडी</option>
+              <option value="Jat">जत</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>प्रकार (जमीन / प्लॉट / फ्लॅट)</label>
+            <select id="legType">
+              <option value="plot">NA प्लॉट्स (NA Plots)</option>
+              <option value="land">शेतजमीन (Agricultural Land)</option>
+              <option value="farmplot">फार्म प्लॉट्स (Farm Plots)</option>
+              <option value="flat">फ्लॅट्स (Flats)</option>
+              <option value="commercial">कमर्शियल जागा</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>परिसर / गाव (Keyword)</label>
+            <input type="text" id="legKeyword" placeholder="उदा. धामणी, विश्रामबाग, इस्लामपूर..." />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" class="btn-search-main" style="max-width:220px;" onclick="runLegalPropertyFilter()">
+            <i class="fa-solid fa-magnifying-glass"></i> फिल्टरनुसार शोधा
+          </button>
+          <a href="./landowner-dashboard.html?action=add" class="btn-action btn-enquire" style="padding:10px 16px;">
+            <i class="fa-solid fa-map-location-dot"></i> जमीन / प्लॉट टाका
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ -->
+    <section id="sec-faq" class="legal-section">
+      <h3>नेहमी विचारले जाणारे प्रश्न (FAQ)</h3>
+      <div class="faq-item">
+        <strong>१. सांगली प्रॉपर्टी हब ब्रोकरेज किंवा कमिशन घेते का?</strong>
+        <p>नाही. प्रॉपर्टी खरेदीदारांकडून आम्ही कोणतेही ब्रोकरेज घेत नाही. ग्राहक थेट संबंधित बिल्डर किंवा जमीन मालकाशी संपर्क साधू शकतात.</p>
+      </div>
+      <div class="faq-item">
+        <strong>२. 'Verified' बॅज म्हणजे कायदेशीर टायटलची हमी असते का?</strong>
+        <p>नाही. 'Verified' म्हणजे संबंधित बिल्डरचे KYC किंवा प्राथमिक कागदपत्रे पोर्टलवर तपासलेली आहेत. कोणताही आर्थिक व्यवहार करण्यापूर्वी ग्राहकांनी स्वतःच्या वकिलाकडून 30 वर्षांचा टायटल सर्च व अधिकृत MahaRERA तपासणी करून घेणे आवश्यक आहे.</p>
+      </div>
+      <div class="faq-item">
+        <strong>३. जमीन मालकाचे 7/12 किंवा कागदपत्रे इतरांना दिसतात का?</strong>
+        <p>नाही. अपलोड केलेले 7/12, 8A किंवा KYC पुरावे खाजगी स्टोरेजमध्ये सुरक्षित ठेवले जातात आणि ते फक्त अधिकृत Admin तपासणीसाठीच असतात.</p>
+      </div>
+    </section>
+
+    <!-- 5. Privacy Policy -->
+    <section id="sec-privacy" class="legal-section">
+      <h3>गोपनीयता धोरण (Privacy Policy)</h3>
+      <p>तुमच्या वैयक्तिक माहितीची सुरक्षा ही आमची सर्वोच्च प्राथमिकता आहे:</p>
+      <ul>
+        <li><strong>संमती-आधारित लीड शेअरिंग:</strong> ग्राहक ज्या विशिष्ट प्रॉपर्टी, "मला घर / प्रॉपर्टी हवी आहे" विनंती किंवा सेवेसाठी स्वतःच्या संमतीने (Explicit Consent) चौकशी पाठवतील, फक्त त्याच संबंधित बिल्डर, जमीन मालक किंवा सेवा पुरवठादाराला त्यांचा संपर्क तपशील दिला जाईल.</li>
+        <li><strong>डेटा विक्री नाही:</strong> आम्ही कोणत्याही ग्राहकाचे मोबाईल नंबर किंवा वैयक्तिक माहिती अनधिकृत तृतीय पक्षाला विकत नाही.</li>
+        <li><strong>कागदपत्र सुरक्षा:</strong> KYC, PAN, GST व 7/12 कागदपत्रे सार्वजनिकरीत्या प्रदर्शित केली जात नाहीत.</li>
+        <li><strong>डेटा काढून टाकण्याचा अधिकार:</strong> तुमचे खाते किंवा माहिती काढून टाकण्यासाठी तुम्ही आमच्या Grievance ईमेलवर किंवा तक्रार फॉर्मद्वारे विनंती पाठवू शकता.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Terms & Conditions -->
+    <section id="sec-terms" class="legal-section">
+      <h3>वापराचे नियम व अटी (Terms & Conditions)</h3>
+      <ul>
+        <li>सांगली प्रॉपर्टी हब हे केवळ रिअल इस्टेट माहिती व जाहिरात व्यासपीठ (Intermediary Digital Marketplace) आहे.</li>
+        <li>प्रोजेक्ट किंमत, ताबा तारीख, क्षेत्रफळ, ऑफर आणि MahaRERA / NA तपशिलाची संपूर्ण कायदेशीर जबाबदारी संबंधित बिल्डर किंवा जमीन मालकाची राहील.</li>
+        <li>प्लॅटफॉर्मवरील सर्व 15 Financial Calculators (EMI, स्टॅम्प ड्युटी इ.) हे केवळ अंदाजे मार्गदर्शनासाठी आहेत; त्यांचा वापर कायदेशीर किंवा बँक हमी म्हणून करता येणार नाही.</li>
+        <li>चुकीची, दिशाभूल करणारी, बेकायदेशीर किंवा डुप्लिकेट जाहिरात आढळल्यास Admin ला ती जाहिरात तात्काळ रद्द (Suspend) करण्याचा किंवा खाते ब्लॉक करण्याचा अधिकार राहील.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Refund & Cancellation Policy -->
+    <section id="sec-refund" class="legal-section">
+      <h3>रद्दीकरण व परतावा धोरण (Refund & Cancellation Policy)</h3>
+      <ul>
+        <li>बिल्डर सबस्क्रिप्शन प्लॅन, Featured Listing, फ्लॅश पॉपअप, पोस्टर स्लायडर, 10-सेकंद रील किंवा Banner Ad एकदा सक्रिय (Activate) झाल्यानंतर डिजिटल सेवा वापरली गेल्याने शुल्क परत (Non-refundable) केले जाणार नाही.</li>
+        <li>तांत्रिक बिघाडामुळे एकाच पेमेंटचे पैसे दोनदा कापले गेल्यास (Duplicate Payment) किंवा सेवा सक्रिय न झाल्यास, व्यवहाराच्या पुराव्यासह 7 दिवसांच्या आत तक्रार केल्यास 5 ते 7 कामकाजाच्या दिवसांत मूळ पेमेंट पद्धतीने परतावा दिला जाईल.</li>
+        <li>सबस्क्रिप्शन पुढील कालावधीसाठी रद्द करण्यासाठी मुदत संपण्यापूर्वी किमान 48 तास आधी डॅशबोर्ड किंवा सपोर्ट ईमेलद्वारे कळवावे.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Contact & Grievance Redressal -->
+    <section id="sec-contact" class="legal-section">
+      <h3>संपर्क व तक्रार निवारण (Contact & Grievance Redressal)</h3>
+      <p>तुम्हाला कोणतीही तांत्रिक अडचण, पेमेंट शंका, डेटा हटवण्याची विनंती किंवा चुकीच्या जाहिरातीबद्दल तक्रार असल्यास खालील फॉर्म भरा किंवा थेट संपर्क साधा:</p>
+      <div style="background:var(--bg-body); padding:12px; border-radius:8px; margin-bottom:14px; font-size:13px;">
+        <strong>Grievance Officer:</strong> Sangli Property Hub Support Desk<br/>
+        <strong>ठिकाण:</strong> सांगली, महाराष्ट्र — 416416<br/>
+        <strong>ईमेल:</strong> support@sanglipropertyhub.com (अधिकृत डोमेन सेटअपनुसार अपडेट करा)<br/>
+        <strong>कामकाजाची वेळ:</strong> सोमवार ते शनिवार, सकाळी 10:00 ते सायंकाळी 06:30
+      </div>
+
+      <form onsubmit="submitGrievance(event)">
+        <div class="filter-grid" style="margin-bottom:10px;">
+          <div class="form-group"><label>तुमचे नाव *</label><input type="text" id="gName" required /></div>
+          <div class="form-group"><label>मोबाईल नंबर *</label><input type="tel" id="gPhone" pattern="[0-9]{10}" required /></div>
+        </div>
+        <div class="form-group">
+          <label>विषय / तक्रारीचा तपशील *</label>
+          <input type="text" id="gMsg" required placeholder="तुमचा प्रश्न किंवा तक्रार थोडक्यात लिहा..." />
+        </div>
+        <button type="submit" class="btn-search-main" style="max-width:240px;">संदेश पाठवा</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="../js/lang.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    function openLegal(key, btn) {
+      document.querySelectorAll(".legal-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".legal-section").forEach(s => s.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const sec = document.getElementById(`sec-${key}`);
+      if (sec) sec.classList.add("active");
+    }
+
+    function runLegalPropertyFilter() {
+      const taluka = document.getElementById("legTaluka").value;
+      const type = document.getElementById("legType").value;
+      const q = encodeURIComponent(document.getElementById("legKeyword").value.trim());
+      window.location.href = `./search.html?type=${type}&taluka=${taluka}&q=${q}`;
+    }
+
+    function submitGrievance(e) {
+      e.preventDefault();
+      const tickets = JSON.parse(localStorage.getItem("sph_reports") || "[]");
+      tickets.unshift({
+        propertyId: "SUPPORT-TICKET",
+        reason: document.getElementById("gName").value.trim() + " (" + document.getElementById("gPhone").value.trim() + ")",
+        notes: document.getElementById("gMsg").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem("sph_reports", JSON.stringify(tickets));
+      alert("तुमचा संदेश / तक्रार नोंदवली गेली आहे. 48 कामकाजाच्या तासांत प्रतिसाद दिला जाईल.");
+      e.target.reset();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        const btn = document.querySelector(`.legal-tab[data-sec="${hash}"]`);
+        if (btn) openLegal(hash, btn);
+      }
+    });
+  </script>
+</body>
+</html>

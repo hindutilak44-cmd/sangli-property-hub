@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>प्रोजेक्ट्स व युनिट इन्व्हेंटरी | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .sub-tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 22px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; }
+    .type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .type-opt {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg-body);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .type-opt.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .correction-box {
+      background: #E3F2FD;
+      border-left: 4px solid var(--primary);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: var(--primary-dark);
+      margin-top: 6px;
+    }
+    .unit-status-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Builder Portal Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./builder-dashboard.html" class="pnav-link"><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड & KYC</a>
+      <a href="./builder-projects.html" class="pnav-link active"><i class="fa-solid fa-building-circle-arrow-right"></i> प्रोजेक्ट्स & युनिट्स</a>
+      <a href="./builder-leads.html" class="pnav-link"><i class="fa-solid fa-users-viewfinder"></i> लीड्स & साईट व्हिजिट</a>
+      <a href="./builder-plans.html" class="pnav-link"><i class="fa-solid fa-crown"></i> प्लॅन्स & जाहिराती</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="sub-tabs">
+      <button class="sub-tab-btn active" id="tabBtnMyProj" onclick="openSubTab('my-projects', this)">
+        <i class="fa-solid fa-list"></i> माझे प्रोजेक्ट्स (<span id="projCountBadge">0</span>)
+      </button>
+      <button class="sub-tab-btn" id="tabBtnAddProj" onclick="openSubTab('add-project', this)">
+        <i class="fa-solid fa-circle-plus"></i> नवीन प्रोजेक्ट जोडा
+      </button>
+      <button class="sub-tab-btn" id="tabBtnUnits" onclick="openSubTab('unit-inventory', this)">
+        <i class="fa-solid fa-table-cells"></i> युनिट इन्व्हेंटरी (Flats/Plots)
+      </button>
+    </div>
+
+    <!-- Pane 1: My Projects List -->
+    <section id="pane-my-projects" class="sub-pane active">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-city"></i> तुमचे सर्व प्रोजेक्ट्स</h3>
+          <button class="btn-action btn-enquire" style="padding:8px 14px;" onclick="startNewProject()">+ नवीन प्रोजेक्ट</button>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Project ID</th>
+                <th>प्रोजेक्ट तपशील</th>
+                <th>प्रकार व किंमत</th>
+                <th>मंजुरी स्थिती</th>
+                <th>उपलब्धता</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="myProjectsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pane 2: Add / Edit Project (Separate Flat vs Plot Forms) -->
+    <section id="pane-add-project" class="sub-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3 id="formHeading"><i class="fa-solid fa-plus-circle"></i> नवीन प्रोजेक्ट नोंदणी</h3>
+          <button class="btn-pill" onclick="resetProjectForm()">फॉर्म रिकामा करा</button>
+        </div>
+
+        <label style="font-size:12px; font-weight:800; display:block; margin-bottom:6px;">१. प्रोजेक्ट प्रकार निवडा (त्यानुसार फॉर्म बदलेल):</label>
+        <div class="type-switch">
+          <div class="type-opt active" id="optFlat" onclick="setFormType('flat_project')">
+            <i class="fa-solid fa-building"></i><br/>फ्लॅट / रो-हाऊस / कमर्शियल
+          </div>
+          <div class="type-opt" id="optPlot" onclick="setFormType('plot_land')">
+            <i class="fa-solid fa-map-location-dot"></i><br/>NA प्लॉटिंग लेआउट / जमीन
+          </div>
+        </div>
+
+        <form id="projectForm" onsubmit="saveProject(event)">
+          <input type="hidden" id="editProjectId" />
+
+          <!-- Section A: Basic Information -->
+          <h4 style="font-size:13.5px; color:var(--primary-dark); margin:10px 0 8px;">अ) मूलभूत व लोकेशन माहिती</h4>
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>प्रोजेक्टचे नाव *</label>
+              <input type="text" id="pTitle" required placeholder="उदा. कृष्णा हाइट्स 2 BHK / सुवर्णनगरी NA लेआउट" />
+            </div>
+            <div class="dash-field">
+              <label>उप-प्रकार (Category) *</label>
+              <select id="pType" required>
+                <option value="flat">Residential Flats (फ्लॅट्स)</option>
+                <option value="rowhouse">Row Houses / Bungalows</option>
+                <option value="commercial">Commercial Shops / Offices</option>
+                <option value="plot">Collector NA Plots</option>
+                <option value="farmplot">Farm Plots</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>तालुका (सांगली जिल्हा) *</label>
+              <select id="pTaluka" required>
+                <option value="Sangli">सांगली शहर</option>
+                <option value="Miraj">मिरज</option>
+                <option value="Kupwad">कुपवाड</option>
+                <option value="Islampur">इस्लामपूर / वाळवा</option>
+                <option value="Vita">विटा / खानापूर</option>
+                <option value="Tasgaon">तासगाव</option>
+                <option value="Palus">पलूस</option>
+                <option value="Kadegaon">कडेगाव</option>
+                <option value="KavatheMahankal">कवठेमहांकाळ</option>
+                <option value="Shirala">शिराळा</option>
+                <option value="Atpadi">आटपाडी</option>
+                <option value="Jat">जत</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>परिसर / गावाचे नाव *</label>
+              <input type="text" id="pLocation" required placeholder="उदा. विश्रामबाग / धामणी रोड, सांगली" />
+            </div>
+            <div class="dash-field">
+              <label>सुरुवातीची किंमत (₹ पूर्ण अंकांत) *</label>
+              <input type="number" id="pPrice" required placeholder="उदा. 4200000" />
+            </div>
+            <div class="dash-field">
+              <label>किंमत प्रकार व क्षेत्रफळ *</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <select id="pNegotiable">
+                  <option value="Negotiable">Negotiable</option>
+                  <option value="Fixed Price">Fixed Price</option>
+                </select>
+                <input type="text" id="pAreaText" required placeholder="उदा. 980 Sq.Ft. / 2 गुंठे" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B1: Flat / Commercial Specific Fields -->
+          <div id="flatFieldsWrap">
+            <h4 style="font-size:13.5px; color:var(--primary-dark); margin:14px 0 8px;">ब) फ्लॅट / बिल्डिंग तपशील</h4>
+            <div class="dash-form-grid">
+              <div class="dash-field">
+                <label>BHK / कॉन्फिगरेशन</label>
+                <input type="text" id="pBhk" placeholder="उदा. 1 & 2 BHK / Shops" />
+              </div>
+              <div class="dash-field">
+                <label>ताबा स्थिती (Possession)</label>
+                <select id="pPossession">
+                  <option>Ready Possession</option>
+                  <option>Under Construction (6 महिने)</option>
+                  <option>Under Construction (1 वर्ष)</option>
+                  <option>New Launch / Upcoming</option>
+                </select>
+              </div>
+              <div class="dash-field">
+                <label>MahaRERA क्रमांक (लागू असल्यास)</label>
+                <input type="text" id="pRera" placeholder="उदा. P531000XXXXX किंवा लागू नाही" />
+              </div>
+              <div class="dash-field">
+                <label>पार्किंग व मजले</label>
+                <input type="text" id="pParking" placeholder="उदा. कव्हर पार्किंग • G+5 मजले" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section B2: NA Plot / Land Specific Fields -->
+          <div id="plotFieldsWrap" style="display:none;">
+            <h4 style="font-size:13.5px; color:var(--accent); margin:14px 0 8px;">ब) NA प्लॉट / लेआउट तपशील</h4>
+            <div class="dash-form-grid">
+              <div class="dash-field">
+                <label>झोन व NA मंजुरी *</label>
+                <select id="pZone">
+                  <option>Collector NA (Final Sanctioned)</option>
+                  <option>Town Planning (TP) NA Layout</option>
+                  <option>R-Zone (Residential Zone)</option>
+                  <option>Farm Plot / Gunthewari</option>
+                </select>
+              </div>
+              <div class="dash-field">
+                <label>अंतर्गत रस्ता व रुंदी *</label>
+                <input type="text" id="pRoad" placeholder="उदा. 30 फूट डांबरी रस्ता" />
+              </div>
+              <div class="dash-field">
+                <label>पाणी व वीज उपलब्धता</label>
+                <input type="text" id="pUtility" placeholder="उदा. महावितरण ट्रान्सफॉर्मर व नळ पाणी" />
+              </div>
+              <div class="dash-field">
+                <label>कागदपत्रे स्थिती (7/12, NA Order)</label>
+                <input type="text" id="pDocStatus" placeholder="उदा. स्वतंत्र 7/12 व कलेक्टर NA ऑर्डर उपलब्ध" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section C: Media & Map -->
+          <h4 style="font-size:13.5px; color:var(--primary-dark); margin:14px 0 8px;">क) फोटो (ऑटो कॉम्प्रेस), नकाशा व माहिती</h4>
+          <div class="dash-form-grid">
+            <div class="dash-field">
+              <label>प्रोजेक्ट फोटो अपलोड (कमाल 5 फोटो — आपोआप ~120KB)</label>
+              <input type="file" id="pImagesInput" accept="image/*" multiple onchange="handleProjectPhotos(this)" />
+              <small id="photoCompStatus">मोबाईलमधील मोठे फोटो आपोआप कॉम्प्रेस होतील.</small>
+              <div class="upload-preview-row" id="projImgPreviews"></div>
+            </div>
+            <div class="dash-field">
+              <label>YouTube व्हिडिओ / ब्रोशर लिंक (पर्यायी)</label>
+              <input type="url" id="pVideoUrl" placeholder="https://youtube.com/... किंवा PDF लिंक" />
+              <small>Google Maps अक्षांश/रेखांश (पर्यायी): <input type="text" id="pCoords" placeholder="16.8524, 74.5815" style="margin-top:4px;" /></small>
+            </div>
+            <div class="dash-field full">
+              <label>प्रोजेक्टचे सविस्तर वर्णन व मुख्य सुविधा (Amenities)</label>
+              <textarea id="pDesc" rows="3" required placeholder="प्रोजेक्टची वैशिष्ट्ये, जवळचे कॉलेज/हॉस्पिटल, बँक लोन सुविधा लिहा..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-search-main" style="margin-top:14px;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> प्रोजेक्ट Admin मंजुरीसाठी पाठवा
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Pane 3: Independent Unit Inventory (property_units) -->
+    <section id="pane-unit-inventory" class="sub-pane">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-table-cells"></i> स्वतंत्र युनिट इन्व्हेंटरी (Flats / Plots Status)</h3>
+          <span style="font-size:11.5px; color:var(--text-muted);">Firestore: <code>property_units</code></span>
+        </div>
+
+        <div class="dash-form-grid" style="margin-bottom:14px; background:var(--bg-body); padding:12px; border-radius:10px;">
+          <div class="dash-field">
+            <label>प्रोजेक्ट निवडा</label>
+            <select id="unitProjSelect" onchange="renderUnitTable()"></select>
+          </div>
+          <div class="dash-field">
+            <label>युनिट / प्लॉट नंबर *</label>
+            <input type="text" id="uNo" placeholder="उदा. F-204 किंवा Plot-12" />
+          </div>
+          <div class="dash-field">
+            <label>प्रकार (BHK / झोन) व मजला</label>
+            <input type="text" id="uType" placeholder="उदा. 2 BHK (3रा मजला) किंवा कॉर्नर प्लॉट" />
+          </div>
+          <div class="dash-field">
+            <label>क्षेत्रफळ व किंमत</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <input type="text" id="uArea" placeholder="980 Sq.Ft." />
+              <input type="text" id="uPrice" placeholder="₹42 लाख" />
+            </div>
+          </div>
+          <div class="dash-field full">
+            <button type="button" class="btn-action btn-enquire" style="padding:10px 18px;" onclick="addUnitRecord()">
+              <i class="fa-solid fa-plus"></i> नवीन युनिट जोडा
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>युनिट क्र.</th>
+                <th>प्रकार / तपशील</th>
+                <th>क्षेत्रफळ</th>
+                <th>किंमत</th>
+                <th>तात्काळ स्थिती (Available / Booked / Sold)</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="unitsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/image-compress.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    let currentFormType = "flat_project";
+    let uploadedImages = [];
+
+    function openSubTab(name, btn) {
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".sub-pane").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById(`pane-${name}`).classList.add("active");
+      if (name === "unit-inventory") populateUnitProjectSelect();
+    }
+
+    function setFormType(type) {
+      currentFormType = type;
+      document.getElementById("optFlat").classList.toggle("active", type === "flat_project");
+      document.getElementById("optPlot").classList.toggle("active", type === "plot_land");
+      document.getElementById("flatFieldsWrap").style.display = type === "flat_project" ? "block" : "none";
+      document.getElementById("plotFieldsWrap").style.display = type === "plot_land" ? "block" : "none";
+      document.getElementById("pType").value = type === "plot_land" ? "plot" : "flat";
+    }
+
+    async function handleProjectPhotos(input) {
+      const files = [...input.files].slice(0, 5);
+      uploadedImages = [];
+      const wrap = document.getElementById("projImgPreviews");
+      wrap.innerHTML = "";
+      let totalOrig = 0, totalComp = 0;
+
+      for (const file of files) {
+        try {
+          const res = await window.SPH_IMG.compressImage(file, { maxWidth: 1100, maxSizeKB: 140 });
+          uploadedImages.push(res.dataUrl);
+          totalOrig += res.originalKB;
+          totalComp += res.compressedKB;
+          const img = document.createElement("img");
+          img.src = res.dataUrl;
+          img.className = "upload-thumb";
+          wrap.appendChild(img);
+        } catch (err) {
+          alert(err.message);
+        }
+      }
+
+      if (uploadedImages.length) {
+        document.getElementById("photoCompStatus").textContent =
+          `${uploadedImages.length} फोटो कॉम्प्रेस झाले: ${totalOrig} KB → ${totalComp} KB`;
+      }
+    }
+
+    function getBuilderProjects() {
+      let list = JSON.parse(localStorage.getItem("sph_builder_projects") || "null");
+      if (!list) {
+        list = SPH_DEMO_PROPERTIES.slice(0, 3).map((p, i) => ({
+          ...p,
+          approvalStatus: i === 2 ? "correction" : "approved",
+          correctionNote: i === 2 ? "कृपया MahaRERA प्रमाणपत्र क्रमांक आणि लेटेस्ट ताबा तारीख अपडेट करा." : ""
+        }));
+        localStorage.setItem("sph_builder_projects", JSON.stringify(list));
+      }
+      return list;
+    }
+
+    function saveBuilderProjects(list) {
+      localStorage.setItem("sph_builder_projects", JSON.stringify(list));
+    }
+
+    function renderMyProjects() {
+      const list = getBuilderProjects();
+      document.getElementById("projCountBadge").textContent = list.length;
+      const tbody = document.getElementById("myProjectsTableBody");
+
+      tbody.innerHTML = list.map(p => {
+        const st = p.approvalStatus || "pending";
+        const cls = st === "approved" ? "pill-approved" : st === "correction" ? "pill-correction" : st === "rejected" ? "pill-rejected" : "pill-pending";
+        const stText = st === "approved" ? "Approved (Live)" : st === "correction" ? "Correction Req" : st === "rejected" ? "Rejected" : "Pending Review";
+
+        return `
+          <tr>
+            <td><strong>${p.id}</strong><br/><small>${p.updatedDate || ''}</small></td>
+            <td>
+              <strong>${p.title}</strong><br/>
+              <small style="color:var(--text-muted);">${p.location}</small>
+              ${p.correctionNote ? `<div class="correction-box"><i class="fa-solid fa-circle-exclamation"></i> Admin सूचना: ${p.correctionNote}</div>` : ''}
+            </td>
+            <td>${p.type}<br/><strong>${p.priceText}</strong></td>
+            <td><span class="pill-status ${cls}">${stText}</span></td>
+            <td>
+              <select class="unit-status-select" onchange="updateProjAvailability('${p.id}', this.value)">
+                <option ${p.availability === 'Available' ? 'selected' : ''}>Available</option>
+                <option ${p.availability === 'Few Units Left' ? 'selected' : ''}>Few Units Left</option>
+                <option ${p.availability === 'Sold Out' ? 'selected' : ''}>Sold Out</option>
+              </select>
+            </td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-pill" onclick="editProject('${p.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button class="btn-pill" onclick="openUnitsFor('${p.id}')"><i class="fa-solid fa-table-cells"></i> Units</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function updateProjAvailability(id, val) {
+      const list = getBuilderProjects();
+      const idx = list.findIndex(p => p.id === id);
+      if (idx > -1) {
+        list[idx].availability = val;
+        list[idx].updatedDate = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        saveBuilderProjects(list);
+      }
+    }
+
+    function startNewProject() {
+      resetProjectForm();
+      openSubTab("add-project", document.getElementById("tabBtnAddProj"));
+    }
+
+    function resetProjectForm() {
+      document.getElementById("projectForm").reset();
+      document.getElementById("editProjectId").value = "";
+      document.getElementById("formHeading").innerHTML = '<i class="fa-solid fa-plus-circle"></i> नवीन प्रोजेक्ट नोंदणी';
+      document.getElementById("projImgPreviews").innerHTML = "";
+      uploadedImages = [];
+      setFormType("flat_project");
+    }
+
+    function editProject(id) {
+      const p = getBuilderProjects().find(x => x.id === id);
+      if (!p) return;
+      openSubTab("add-project", document.getElementById("tabBtnAddProj"));
+      setFormType(p.formType || "flat_project");
+      document.getElementById("editProjectId").value = p.id;
+      document.getElementById("formHeading").innerHTML = `<i class="fa-solid fa-pen"></i> प्रोजेक्ट एडिट करा (${p.id})`;
+      document.getElementById("pTitle").value = p.title || "";
+      document.getElementById("pType").value = p.type || "flat";
+      document.getElementById("pTaluka").value = p.taluka || "Sangli";
+      document.getElementById("pLocation").value = p.location || "";
+      document.getElementById("pPrice").value = p.price || "";
+      document.getElementById("pAreaText").value = p.areaText || "";
+      document.getElementById("pBhk").value = p.bhk || "";
+      document.getElementById("pRera").value = p.reraNo || "";
+      document.getElementById("pParking").value = p.parking || "";
+      document.getElementById("pRoad").value = p.roadWidth || "";
+      document.getElementById("pUtility").value = p.waterElectricity || "";
+      document.getElementById("pDocStatus").value = p.docStatus || "";
+      document.getElementById("pDesc").value = p.description || "";
+    }
+
+    async function saveProject(e) {
+      e.preventDefault();
+      const list = getBuilderProjects();
+      const editId = document.getElementById("editProjectId").value;
+      const priceNum = Number(document.getElementById("pPrice").value) || 0;
+      const priceText = priceNum >= 10000000
+        ? `₹${(priceNum / 10000000).toFixed(2)} कोटी`
+        : `₹${(priceNum / 100000).toFixed(1)} लाख`;
+
+      const coords = (document.getElementById("pCoords").value || "16.8524, 74.5815").split(",");
+      const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+      const payload = {
+        id: editId || `SPH-SGL-${Math.floor(200 + Math.random() * 799)}`,
+        formType: currentFormType,
+        title: document.getElementById("pTitle").value.trim(),
+        type: document.getElementById("pType").value,
+        taluka: document.getElementById("pTaluka").value,
+        location: document.getElementById("pLocation").value.trim(),
+        price: priceNum,
+        priceText,
+        negotiable: document.getElementById("pNegotiable").value,
+        areaText: document.getElementById("pAreaText").value.trim(),
+        bhk: document.getElementById("pBhk").value.trim(),
+        possession: document.getElementById("pPossession").value,
+        reraNo: document.getElementById("pRera").value.trim() || "लागू नाही",
+        parking: document.getElementById("pParking").value.trim(),
+        zone: document.getElementById("pZone").value,
+        roadWidth: document.getElementById("pRoad").value.trim(),
+        waterElectricity: document.getElementById("pUtility").value.trim(),
+        docStatus: document.getElementById("pDocStatus").value.trim(),
+        description: document.getElementById("pDesc").value.trim(),
+        lat: parseFloat(coords[0]) || 16.8524,
+        lng: parseFloat(coords[1]) || 74.5815,
+        images: uploadedImages.length ? uploadedImages : ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70"],
+        approvalStatus: "pending",
+        correctionNote: "",
+        availability: "Available",
+        updatedDate: today
+      };
+
+      if (editId) {
+        const idx = list.findIndex(x => x.id === editId);
+        if (idx > -1) list[idx] = { ...list[idx], ...payload };
+      } else {
+        list.unshift(payload);
+      }
+
+      saveBuilderProjects(list);
+
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.firestore().collection("properties").doc(payload.id).set(payload, { merge: true });
+      }
+
+      alert(`प्रोजेक्ट (${payload.id}) सेव्ह झाला असून Admin पडताळणीसाठी पाठवला आहे!`);
+      resetProjectForm();
+      renderMyProjects();
+      openSubTab("my-projects", document.getElementById("tabBtnMyProj"));
+    }
+
+    // --- Independent Unit Inventory (property_units) ---
+    function getUnitsStore() {
+      let units = JSON.parse(localStorage.getItem("sph_property_units") || "null");
+      if (!units) {
+        units = [
+          { uid: "U-1", propertyId: "SPH-SGL-101", unitNo: "F-201", type: "2 BHK • 2रा मजला", area: "960 Sq.Ft.", price: "₹41 लाख", status: "Available" },
+          { uid: "U-2", propertyId: "SPH-SGL-101", unitNo: "F-302", type: "2 BHK • 3रा मजला", area: "980 Sq.Ft.", price: "₹42 लाख", status: "Booked" },
+          { uid: "U-3", propertyId: "SPH-SGL-102", unitNo: "Plot-07", type: "NA कॉर्नर प्लॉट", area: "2 गुंठे", price: "₹18.5 लाख", status: "Available" }
+        ];
+        localStorage.setItem("sph_property_units", JSON.stringify(units));
+      }
+      return units;
+    }
+
+    function populateUnitProjectSelect(selectedId) {
+      const list = getBuilderProjects();
+      const sel = document.getElementById("unitProjSelect");
+      sel.innerHTML = list.map(p => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${p.id} — ${p.title}</option>`).join("");
+      renderUnitTable();
+    }
+
+    function openUnitsFor(projId) {
+      openSubTab("unit-inventory", document.getElementById("tabBtnUnits"));
+      populateUnitProjectSelect(projId);
+    }
+
+    function renderUnitTable() {
+      const projId = document.getElementById("unitProjSelect").value;
+      const units = getUnitsStore().filter(u => u.propertyId === projId);
+      const tbody = document.getElementById("unitsTableBody");
+
+      if (!units.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">या प्रोजेक्टसाठी अजून युनिट्स जोडलेले नाहीत. वरील फॉर्ममधून जोडा.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = units.map(u => `
+        <tr>
+          <td><strong>${u.unitNo}</strong></td>
+          <td>${u.type}</td>
+          <td>${u.area}</td>
+          <td><strong>${u.price}</strong></td>
+          <td>
+            <select class="unit-status-select" onchange="changeUnitStatus('${u.uid}', this.value)">
+              <option value="Available" ${u.status === 'Available' ? 'selected' : ''}>Available</option>
+              <option value="Booked" ${u.status === 'Booked' ? 'selected' : ''}>Booked</option>
+              <option value="Sold" ${u.status === 'Sold' ? 'selected' : ''}>Sold</option>
+            </select>
+          </td>
+          <td><button class="btn-pill" style="color:var(--danger);" onclick="deleteUnit('${u.uid}')">काढा</button></td>
+        </tr>`).join("");
+    }
+
+    function addUnitRecord() {
+      const propertyId = document.getElementById("unitProjSelect").value;
+      const unitNo = document.getElementById("uNo").value.trim();
+      if (!unitNo) { alert("कृपया युनिट किंवा प्लॉट नंबर टाका."); return; }
+
+      const units = getUnitsStore();
+      units.unshift({
+        uid: "U-" + Date.now(),
+        propertyId,
+        unitNo,
+        type: document.getElementById("uType").value.trim() || "Standard",
+        area: document.getElementById("uArea").value.trim() || "-",
+        price: document.getElementById("uPrice").value.trim() || "-",
+        status: "Available"
+      });
+      localStorage.setItem("sph_property_units", JSON.stringify(units));
+      document.getElementById("uNo").value = "";
+      document.getElementById("uType").value = "";
+      document.getElementById("uArea").value = "";
+      document.getElementById("uPrice").value = "";
+      renderUnitTable();
+    }
+
+    function changeUnitStatus(uid, status) {
+      const units = getUnitsStore();
+      const item = units.find(u => u.uid === uid);
+      if (item) {
+        item.status = status;
+        localStorage.setItem("sph_property_units", JSON.stringify(units));
+      }
+    }
+
+    function deleteUnit(uid) {
+      const units = getUnitsStore().filter(u => u.uid !== uid);
+      localStorage.setItem("sph_property_units", JSON.stringify(units));
+      renderUnitTable();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderMyProjects);
+  </script>
+</body>
+</html>

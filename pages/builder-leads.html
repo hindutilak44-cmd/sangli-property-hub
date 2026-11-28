@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>लीड्स CRM व साईट व्हिजिट | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .lead-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .lead-card.converted { border-left-color: var(--success); }
+    .lead-card.lost { border-left-color: var(--danger); }
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .lead-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      background: var(--bg-body);
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .lead-controls select,
+    .lead-controls input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+    @media (min-width: 768px) {
+      .lead-controls { grid-template-columns: 1.1fr 1fr 1.5fr auto; align-items: end; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-header"></div>
+
+  <!-- Builder Portal Navigation -->
+  <div class="portal-nav">
+    <div class="container portal-nav-inner">
+      <a href="./builder-dashboard.html" class="pnav-link"><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड & KYC</a>
+      <a href="./builder-projects.html" class="pnav-link"><i class="fa-solid fa-building-circle-arrow-right"></i> प्रोजेक्ट्स & युनिट्स</a>
+      <a href="./builder-leads.html" class="pnav-link active"><i class="fa-solid fa-users-viewfinder"></i> लीड्स & साईट व्हिजिट</a>
+      <a href="./builder-plans.html" class="pnav-link"><i class="fa-solid fa-crown"></i> प्लॅन्स & जाहिराती</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Top Section Switch -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn-pill active" id="btnTabLeads" onclick="switchCrmView('leads')">
+          <i class="fa-solid fa-phone-volume"></i> ग्राहक लीड्स (<span id="cntLeads">0</span>)
+        </button>
+        <button class="btn-pill" id="btnTabVisits" onclick="switchCrmView('visits')">
+          <i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट्स (<span id="cntVisits">0</span>)
+        </button>
+      </div>
+
+      <select id="leadStatusFilter" class="btn-pill" onchange="renderLeads()">
+        <option value="all">सर्व स्टेटस (All Leads)</option>
+        <option value="New">New Lead (नवीन)</option>
+        <option value="Contacted">Contacted (संपर्क झाला)</option>
+        <option value="Follow-up">Follow-up (पुन्हा संपर्क)</option>
+        <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+        <option value="Negotiation">Negotiation (चर्चा सुरू)</option>
+        <option value="Converted">Converted (बुक झाले)</option>
+        <option value="Closed Lost">Closed Lost (बंद)</option>
+      </select>
+    </div>
+
+    <!-- Section 1: Lead CRM -->
+    <section id="view-leads"></section>
+
+    <!-- Section 2: Site Visit Management -->
+    <section id="view-visits" style="display:none;"></section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    const LEAD_STATUSES = [
+      "New",
+      "Contacted",
+      "Follow-up",
+      "Site Visit Scheduled",
+      "Negotiation",
+      "Converted",
+      "Closed Lost"
+    ];
+
+    function getLeads() {
+      let list = JSON.parse(localStorage.getItem("sph_leads") || "null");
+      if (!list || !list.length) {
+        list = [
+          {
+            id: "LD-101",
+            propertyId: "SPH-SGL-101",
+            propertyTitle: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
+            customerName: "अजित पाटील",
+            customerPhone: "9822112233",
+            status: "New",
+            followUpDate: "2026-12-01",
+            notes: "बजेट 40–42 लाख, बँक लोन हवे आहे.",
+            customerConsent: true,
+            createdAt: new Date().toISOString()
+          },
+          {
+            id: "LD-102",
+            propertyId: "SPH-SGL-102",
+            propertyTitle: "सुवर्णनगरी कलेक्टर NA प्लॉटिंग लेआउट",
+            customerName: "स्नेहल कुलकर्णी",
+            customerPhone: "9850445566",
+            status: "Negotiation",
+            followUpDate: "2026-12-02",
+            notes: "Plot-07 पसंत आला आहे; रविवारी कुटुंबासोबत अंतिम चर्चा.",
+            customerConsent: true,
+            createdAt: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem("sph_leads", JSON.stringify(list));
+      }
+      return list;
+    }
+
+    function getVisits() {
+      let list = JSON.parse(localStorage.getItem("sph_visits") || "null");
+      if (!list || !list.length) {
+        list = [
+          {
+            id: "SV-201",
+            propertyId: "SPH-SGL-101",
+            propertyTitle: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
+            customerName: "संदीप जाधव",
+            customerPhone: "9765001122",
+            visitDate: "2026-12-01",
+            visitSlot: "सकाळी 10:00 ते 12:00",
+            status: "Requested"
+          }
+        ];
+        localStorage.setItem("sph_visits", JSON.stringify(list));
+      }
+      return list;
+    }
+
+    function switchCrmView(tab) {
+      document.getElementById("view-leads").style.display = tab === "leads" ? "block" : "none";
+      document.getElementById("view-visits").style.display = tab === "visits" ? "block" : "none";
+      document.getElementById("btnTabLeads").classList.toggle("active", tab === "leads");
+      document.getElementById("btnTabVisits").classList.toggle("active", tab === "visits");
+      document.getElementById("leadStatusFilter").style.display = tab === "leads" ? "inline-flex" : "none";
+    }
+
+    function renderLeads() {
+      const all = getLeads();
+      const filter = document.getElementById("leadStatusFilter").value;
+      const list = filter === "all" ? all : all.filter(l => l.status === filter);
+      document.getElementById("cntLeads").textContent = all.length;
+
+      const wrap = document.getElementById("view-leads");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="dash-card" style="text-align:center;">या स्टेटसमध्ये सध्या कोणताही लीड नाही.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((l, idx) => {
+        const waMsg = encodeURIComponent(`नमस्कार ${l.customerName}, सांगली प्रॉपर्टी हब वर तुम्ही '${l.propertyTitle}' बद्दल चौकशी केली होती. कधी साईट व्हिजिट करायला सोयीचे होईल?`);
+        const cls = l.status === "Converted" ? "converted" : l.status === "Closed Lost" ? "lost" : "";
+        return `
+          <div class="lead-card ${cls}">
+            <div class="lead-top">
+              <div>
+                <span class="badge badge-verified" style="margin-bottom:4px;"><i class="fa-solid fa-check"></i> Consent Verified</span>
+                <h4 style="font-size:15px; color:var(--primary-dark);">${l.customerName} — <a href="tel:${l.customerPhone}" style="color:var(--accent);">${l.customerPhone}</a></h4>
+                <p style="font-size:12px; color:var(--text-muted);">${l.propertyTitle} (${l.propertyId || 'SPH'})</p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="tel:${l.customerPhone}" class="btn-action btn-call" style="padding:7px 12px;"><i class="fa-solid fa-phone"></i> कॉल</a>
+                <a href="https://wa.me/91${l.customerPhone}?text=${waMsg}" target="_blank" class="btn-action btn-wa" style="padding:7px 12px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="lead-controls">
+              <div>
+                <label style="font-size:11px; font-weight:700;">लीड स्टेटस (CRM Stage)</label>
+                <select id="st-${idx}">
+                  ${LEAD_STATUSES.map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:11px; font-weight:700;">पुढील Follow-up तारीख</label>
+                <input type="date" id="dt-${idx}" value="${l.followUpDate || ''}" />
+              </div>
+              <div>
+                <label style="font-size:11px; font-weight:700;">लीड नोट्स (चर्चेचा तपशील)</label>
+                <input type="text" id="nt-${idx}" value="${l.notes || ''}" placeholder="ग्राहकाची गरज / ऑफर लिहा..." />
+              </div>
+              <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="updateLead('${l.id || idx}', ${idx})">अपडेट करा</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function updateLead(idOrIdx, idx) {
+      const all = getLeads();
+      const target = all.find(x => x.id === idOrIdx) || all[idx];
+      if (!target) return;
+      target.status = document.getElementById(`st-${idx}`).value;
+      target.followUpDate = document.getElementById(`dt-${idx}`).value;
+      target.notes = document.getElementById(`nt-${idx}`).value.trim();
+      localStorage.setItem("sph_leads", JSON.stringify(all));
+      alert("लीड स्टेटस व नोट्स सेव्ह झाल्या आहेत!");
+      renderLeads();
+    }
+
+    function renderVisits() {
+      const visits = getVisits();
+      document.getElementById("cntVisits").textContent = visits.length;
+      const wrap = document.getElementById("view-visits");
+
+      wrap.innerHTML = visits.map((v, idx) => `
+        <div class="lead-card">
+          <div class="lead-top">
+            <div>
+              <h4 style="font-size:15px; color:var(--primary-dark);">${v.customerName} (${v.customerPhone})</h4>
+              <p style="font-size:12.5px; font-weight:700; color:var(--accent);">${v.propertyTitle}</p>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+                <i class="fa-regular fa-calendar"></i> ${v.visitDate} • <i class="fa-regular fa-clock"></i> ${v.visitSlot}
+              </p>
+            </div>
+            <span class="pill-status ${v.status === 'Confirmed' ? 'pill-approved' : v.status === 'Rejected' ? 'pill-rejected' : 'pill-pending'}">${v.status}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn-action btn-wa" style="padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Confirmed')"><i class="fa-solid fa-check"></i> स्वीकार करा (Confirm)</button>
+            <button class="btn-action btn-call" style="padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Completed')"><i class="fa-solid fa-flag-checkered"></i> भेट पूर्ण झाली</button>
+            <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Rejected')">नाकारा / वेळ बदला</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setVisitStatus(idx, status) {
+      const visits = getVisits();
+      if (visits[idx]) {
+        visits[idx].status = status;
+        localStorage.setItem("sph_visits", JSON.stringify(visits));
+        renderVisits();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderLeads();
+      renderVisits();
+    });
+  </script>
+</body>
+</html>

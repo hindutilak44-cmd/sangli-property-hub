@@ -1,1 +1,500 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>लॉगिन व नोंदणी | सांगली प्रॉपर्टी हब</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/customer.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .auth-notice-banner {
+      background: #FFF8E1;
+      border: 1px solid #FFD54F;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #5D4037;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .btn-google {
+      width: 100%;
+      background: #FFFFFF;
+      color: #1A2332;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-google:hover {
+      background: #F8FAFC;
+      border-color: var(--primary);
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .pass-wrap {
+      position: relative;
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
 
+  <div id="app-header"></div>
+
+  <main class="container">
+    <div class="auth-wrapper">
+
+      <!-- Redirect / Role Permission Notice -->
+      <div id="authNoticeBanner" class="auth-notice-banner"></div>
+
+      <!-- Active Session View (Shown if user is already logged in) -->
+      <div class="auth-card" id="loggedInView" style="display:none;">
+        <div style="text-align:center; margin-bottom:14px;">
+          <div class="brand-logo-fallback" style="margin:0 auto 10px; width:56px; height:56px; font-size:20px;">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h2 id="sessName" style="font-size:18px; color:var(--primary-dark);">स्वागत आहे</h2>
+          <p id="sessEmail" style="font-size:12.5px; color:var(--text-muted);"></p>
+          <div id="sessRoleBadges" style="margin-top:8px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+
+        <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">तुमचे डॅशबोर्ड निवडा:</h4>
+        <div style="display:grid; gap:8px; margin-bottom:14px;" id="portalLinksBox"></div>
+
+        <!-- Upgrade / Add Extra Role to Same Account -->
+        <div style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
+          <strong style="font-size:12.5px; display:block; margin-bottom:8px;">याच खात्यामध्ये नवीन भूमिका (Role) जोडा:</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-pill" onclick="addRoleToCurrentUser('builder')"><i class="fa-solid fa-building"></i> + Builder बना</button>
+            <button type="button" class="btn-pill" onclick="addRoleToCurrentUser('landowner')"><i class="fa-solid fa-map"></i> + Landowner बना</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-action" style="width:100%; background:#FFEBEE; color:#C62828; padding:11px;" onclick="logoutUser()">
+          <i class="fa-solid fa-right-from-bracket"></i> लॉगआउट करा (दुसऱ्या खात्याने लॉगिन करा)
+        </button>
+      </div>
+
+      <!-- Auth Forms View (Login / Register / Password Reset) -->
+      <div class="auth-card" id="authFormsView">
+        <div style="text-align:center; margin-bottom:14px;">
+          <h2 style="font-size:19px; color:var(--primary-dark); font-weight:800;">सांगली प्रॉपर्टी हब लॉगिन</h2>
+          <p style="font-size:12px; color:var(--text-muted);">एकच खाते — ग्राहक, बिल्डर व जमीन मालक सर्व सुविधांसाठी</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabBtnLogin" onclick="switchAuthTab('login')">लॉगिन</button>
+          <button type="button" class="auth-tab" id="tabBtnReg" onclick="switchAuthTab('register')">नवीन नोंदणी</button>
+          <button type="button" class="auth-tab" id="tabBtnReset" onclick="switchAuthTab('reset')">पासवर्ड रीसेट</button>
+        </div>
+
+        <!-- 1. Login Form -->
+        <form id="form-login" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label>ईमेल किंवा मोबाईल नंबर *</label>
+            <input type="text" id="loginId" required placeholder="name@example.com किंवा 98XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>पासवर्ड *</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPass" required placeholder="••••••••" />
+              <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)" aria-label="Show Password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn-search-main" style="margin-top:6px;">
+            <i class="fa-solid fa-right-to-bracket"></i> लॉगिन करा
+          </button>
+
+          <button type="button" class="btn-google" onclick="handleGoogleLogin()">
+            <i class="fa-brands fa-google" style="color:#DB4437; font-size:16px;"></i> Google ने झटपट लॉगिन करा
+          </button>
+
+          <div class="auth-divider">किंवा डेमो टेस्टिंगसाठी निवडा</div>
+
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer'])">ग्राहक डेमो</button>
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer','builder'])">बिल्डर डेमो</button>
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer','landowner'])">जमीन मालक डेमो</button>
+            <button type="button" class="btn-pill save-search" style="justify-content:center;" onclick="quickDemoLogin(['customer','builder','landowner','super_admin'])">सुपर अ‍ॅडमिन डेमो</button>
+          </div>
+        </form>
+
+        <!-- 2. Multi-Role Registration Form -->
+        <form id="form-register" style="display:none;" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>तुमचे पूर्ण नाव *</label>
+            <input type="text" id="regName" required placeholder="उदा. अमोल पाटील" />
+          </div>
+          <div class="form-group">
+            <label>मोबाईल नंबर (10 अंकी) *</label>
+            <input type="tel" id="regPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>ईमेल पत्ता *</label>
+            <input type="email" id="regEmail" required placeholder="amol@example.com" />
+          </div>
+          <div class="form-group">
+            <label>पासवर्ड तयार करा (किमान 6 अक्षरे) *</label>
+            <div class="pass-wrap">
+              <input type="password" id="regPass" minlength="6" required placeholder="किमान 6 अक्षरे" />
+              <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)" aria-label="Show Password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <label style="font-size:12px; font-weight:800; color:var(--primary-dark);">तुमच्या भूमिका निवडा (एकापेक्षा जास्त निवडू शकता):</label>
+          <div class="role-check-grid">
+            <label class="role-option">
+              <input type="checkbox" name="regRoles" value="customer" checked />
+              <div><strong>ग्राहक (Property Buyer)</strong><span>फ्लॅट, प्लॉट व जमीन शोधण्यासाठी व सेव्ह करण्यासाठी</span></div>
+            </label>
+            <label class="role-option">
+              <input type="checkbox" name="regRoles" value="builder" id="chkRoleBuilder" />
+              <div><strong>बिल्डर / डेव्हलपर (Builder Portal)</strong><span>प्रोजेक्ट्स, युनिट इन्व्हेंटरी व ग्राहक लीड्ससाठी</span></div>
+            </label>
+            <label class="role-option">
+              <input type="checkbox" name="regRoles" value="landowner" id="chkRoleOwner" />
+              <div><strong>जमीन मालक (Landowner Portal)</strong><span>स्वतःचा NA प्लॉट किंवा शेतजमीन विक्रीसाठी टाकण्यास</span></div>
+            </label>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" required checked />
+            <span>मी सांगली प्रॉपर्टी हबच्या <a href="./legal.html#terms" style="color:var(--primary); text-decoration:underline;">नियम व अटी</a> आणि Privacy Policy शी सहमत आहे.</span>
+          </label>
+          <button type="submit" class="btn-search-main">खाते तयार करा (Register)</button>
+        </form>
+
+        <!-- 3. Password Reset Form -->
+        <form id="form-reset" style="display:none;" onsubmit="handleReset(event)">
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+            तुमचा नोंदणीकृत ईमेल पत्ता टाका. पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली जाईल.
+          </p>
+          <div class="form-group">
+            <label>नोंदणीकृत ईमेल पत्ता *</label>
+            <input type="email" id="resetEmail" required placeholder="name@example.com" />
+          </div>
+          <button type="submit" class="btn-search-main">रीसेट लिंक पाठवा</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="app-bottom-nav"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/lang.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    const PENDING_REDIRECT = URL_PARAMS.get("redirect") || "";
+    const NEED_ROLE = URL_PARAMS.get("needRole") || "";
+
+    function togglePass(inputId, btn) {
+      const el = document.getElementById(inputId);
+      const isHidden = el.type === "password";
+      el.type = isHidden ? "text" : "password";
+      btn.innerHTML = isHidden ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+    }
+
+    function switchAuthTab(tab) {
+      ["login", "register", "reset"].forEach(t => {
+        document.getElementById(`form-${t}`).style.display = t === tab ? "block" : "none";
+      });
+      document.getElementById("tabBtnLogin").classList.toggle("active", tab === "login");
+      document.getElementById("tabBtnReg").classList.toggle("active", tab === "register");
+      document.getElementById("tabBtnReset").classList.toggle("active", tab === "reset");
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem("sph_current_user") || "null");
+    }
+
+    function saveCurrentUser(user) {
+      localStorage.setItem("sph_current_user", JSON.stringify(user));
+    }
+
+    function getSafeLocalRedirect() {
+      if (!PENDING_REDIRECT) return "";
+      // फक्त आपल्याच pages फोल्डरमधील सुरक्षित .html फाईल्सना परवानगी (Open Redirect संरक्षण)
+      if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9=&_-]+)?$/.test(PENDING_REDIRECT)) {
+        return "./" + PENDING_REDIRECT;
+      }
+      return "";
+    }
+
+    function showNotice(msg) {
+      const box = document.getElementById("authNoticeBanner");
+      box.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${msg}`;
+      box.style.display = "block";
+    }
+
+    function redirectAfterAuth(roles) {
+      const safeTarget = getSafeLocalRedirect();
+      if (safeTarget) {
+        window.location.href = safeTarget;
+        return;
+      }
+      if (roles.includes("super_admin") || roles.includes("admin")) {
+        window.location.href = "./admin-dashboard.html";
+      } else if (roles.includes("builder")) {
+        window.location.href = "./builder-dashboard.html";
+      } else if (roles.includes("landowner")) {
+        window.location.href = "./landowner-dashboard.html";
+      } else {
+        window.location.href = "./customer-dashboard.html";
+      }
+    }
+
+    function renderSessionView() {
+      const user = getCurrentUser();
+      if (!user) {
+        document.getElementById("loggedInView").style.display = "none";
+        document.getElementById("authFormsView").style.display = "block";
+        return;
+      }
+
+      document.getElementById("loggedInView").style.display = "block";
+      document.getElementById("authFormsView").style.display = "none";
+      document.getElementById("sessName").textContent = user.name || "वापरकर्ता";
+      document.getElementById("sessEmail").textContent = `${user.email || ''} ${user.phone ? '• ' + user.phone : ''}`;
+
+      const roles = user.roles || ["customer"];
+      document.getElementById("sessRoleBadges").innerHTML = roles
+        .map(r => `<span class="badge badge-rera">${r.toUpperCase()}</span>`)
+        .join("");
+
+      const links = [];
+      links.push(`<a href="./customer-dashboard.html" class="btn-action btn-call" style="padding:11px;"><i class="fa-solid fa-user"></i> ग्राहक डॅशबोर्ड (Customer)</a>`);
+      if (roles.includes("builder")) {
+        links.push(`<a href="./builder-dashboard.html" class="btn-action btn-enquire" style="padding:11px;"><i class="fa-solid fa-building"></i> बिल्डर पोर्टल (Builder Dashboard)</a>`);
+      }
+      if (roles.includes("landowner")) {
+        links.push(`<a href="./landowner-dashboard.html" class="btn-action btn-wa" style="padding:11px;"><i class="fa-solid fa-map-location-dot"></i> जमीन मालक पोर्टल (Landowner)</a>`);
+      }
+      if (roles.includes("admin") || roles.includes("super_admin") || roles.includes("property_moderator") || roles.includes("finance_admin")) {
+        links.push(`<a href="./admin-dashboard.html" class="btn-search-main" style="padding:11px;"><i class="fa-solid fa-shield-halved"></i> सुपर अ‍ॅडमिन कंट्रोल रूम (Admin)</a>`);
+      }
+      document.getElementById("portalLinksBox").innerHTML = links.join("");
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const roles = [...document.querySelectorAll('input[name="regRoles"]:checked')].map(c => c.value);
+      if (!roles.length) roles.push("customer");
+
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        try {
+          const cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
+          const profile = { uid: cred.user.uid, name, phone, email, roles, createdAt: new Date().toISOString() };
+          await firebase.firestore().collection("users").doc(cred.user.uid).set(profile);
+          saveCurrentUser(profile);
+        } catch (err) {
+          alert("नोंदणी त्रुटी: " + err.message);
+          return;
+        }
+      } else {
+        const profile = { uid: "demo-" + Date.now(), name, phone, email, roles, createdAt: new Date().toISOString() };
+        saveCurrentUser(profile);
+      }
+
+      alert("तुमचे सांगली प्रॉपर्टी हब खाते यशस्वीरीत्या तयार झाले आहे!");
+      redirectAfterAuth(roles);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById("loginId").value.trim();
+      const pass = document.getElementById("loginPass").value;
+
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        try {
+          const cred = await firebase.auth().signInWithEmailAndPassword(id, pass);
+          const doc = await firebase.firestore().collection("users").doc(cred.user.uid).get();
+          const data = doc.exists ? doc.data() : { uid: cred.user.uid, email: id, roles: ["customer"] };
+          saveCurrentUser(data);
+          redirectAfterAuth(data.roles || ["customer"]);
+          return;
+        } catch (err) {
+          alert("लॉगिन अयशस्वी: " + err.message);
+          return;
+        }
+      }
+
+      // Demo Mode Login (Email किंवा Mobile नुसार खाते तयार होते)
+      const isPhone = /^[0-9]{10}$/.test(id);
+      const defaultRoles = URL_PARAMS.get("role") === "landowner"
+        ? ["customer", "landowner"]
+        : ["customer", "builder"];
+
+      const demoUser = {
+        uid: "demo-user-" + Date.now(),
+        name: "सांगली वापरकर्ता",
+        email: isPhone ? "user@sanglipropertyhub.demo" : id,
+        phone: isPhone ? id : "9822000000",
+        roles: defaultRoles
+      };
+      saveCurrentUser(demoUser);
+      redirectAfterAuth(demoUser.roles);
+    }
+
+    async function handleGoogleLogin() {
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const result = await firebase.auth().signInWithPopup(provider);
+          const u = result.user;
+          const docRef = firebase.firestore().collection("users").doc(u.uid);
+          const doc = await docRef.get();
+          let profile;
+          if (doc.exists) {
+            profile = doc.data();
+          } else {
+            profile = {
+              uid: u.uid,
+              name: u.displayName || "Google User",
+              email: u.email || "",
+              phone: u.phoneNumber || "",
+              roles: ["customer"],
+              createdAt: new Date().toISOString()
+            };
+            await docRef.set(profile);
+          }
+          saveCurrentUser(profile);
+          redirectAfterAuth(profile.roles || ["customer"]);
+        } catch (err) {
+          alert("Google लॉगिन त्रुटी: " + err.message);
+        }
+      } else {
+        quickDemoLogin(["customer", "builder"]);
+      }
+    }
+
+    function quickDemoLogin(roles) {
+      const labelMap = {
+        super_admin: "सुपर अ‍ॅडमिन (Demo)",
+        builder: "कृष्णा रिअॅल्टी बिल्डर (Demo)",
+        landowner: "सुनील देशमुख — जमीन मालक (Demo)",
+        customer: "सांगली ग्राहक (Demo)"
+      };
+      const topRole = roles[roles.length - 1];
+      saveCurrentUser({
+        uid: "demo-" + topRole,
+        name: labelMap[topRole] || "डेमो युजर",
+        email: topRole + "@sanglipropertyhub.demo",
+        phone: "9822000001",
+        roles
+      });
+      redirectAfterAuth(roles);
+    }
+
+    async function addRoleToCurrentUser(newRole) {
+      const user = getCurrentUser();
+      if (!user) return;
+      user.roles = Array.from(new Set([...(user.roles || ["customer"]), newRole]));
+      saveCurrentUser(user);
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined" && user.uid) {
+        await firebase.firestore().collection("users").doc(user.uid).update({ roles: user.roles });
+      }
+      alert(`तुमच्या खात्यात '${newRole}' भूमिका यशस्वीरीत्या जोडली गेली आहे!`);
+      if (PENDING_REDIRECT && (NEED_ROLE === newRole || !NEED_ROLE)) {
+        redirectAfterAuth(user.roles);
+      } else {
+        renderSessionView();
+      }
+    }
+
+    async function handleReset(e) {
+      e.preventDefault();
+      const email = document.getElementById("resetEmail").value.trim();
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        try {
+          await firebase.auth().sendPasswordResetEmail(email);
+          alert("पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली आहे.");
+        } catch (err) {
+          alert("त्रुटी: " + err.message);
+        }
+      } else {
+        alert(`डेमो मोड: ${email} साठी पासवर्ड रीसेट प्रक्रिया पूर्ण झाली.`);
+      }
+      e.target.reset();
+    }
+
+    async function logoutUser() {
+      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        await firebase.auth().signOut();
+      }
+      localStorage.removeItem("sph_current_user");
+      renderSessionView();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = URL_PARAMS.get("role");
+      const user = getCurrentUser();
+
+      if (NEED_ROLE && user) {
+        const label = NEED_ROLE === "admin" ? "अ‍ॅडमिन (Admin)" : NEED_ROLE === "builder" ? "बिल्डर (Builder)" : "जमीन मालक (Landowner)";
+        showNotice(`ते पेज उघडण्यासाठी तुमच्या खात्यात <strong>${label}</strong> भूमिका असणे आवश्यक आहे. खालील बटणावरून भूमिका जोडा किंवा योग्य खात्याने लॉगिन करा.`);
+      } else if (PENDING_REDIRECT && !user) {
+        showNotice("हे डॅशबोर्ड उघडण्यासाठी कृपया आधी लॉगिन किंवा नोंदणी करा. लॉगिन होताच तुम्ही थेट त्या पेजवर पोहोचाल.");
+      }
+
+      if (!user && (role === "builder" || role === "landowner") && !PENDING_REDIRECT) {
+        switchAuthTab("register");
+        if (role === "builder") document.getElementById("chkRoleBuilder").checked = true;
+        if (role === "landowner") document.getElementById("chkRoleOwner").checked = true;
+      }
+
+      renderSessionView();
+    });
+  </script>
+</body>
+</html>
