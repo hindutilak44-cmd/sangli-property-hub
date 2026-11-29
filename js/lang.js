@@ -61,7 +61,7 @@
     },
     en: {
       brandName: "Sangli Property Hub",
-      tagline: "Golden City • Golden Investment",
+      tagline: "Golden City • Real Estate",
       postProp: "+ Post",
       navHome: "Home",
       navSearch: "Search",
@@ -194,7 +194,7 @@
     "लाख": "Lakh",
     "गुंठे": "Guntha",
 
-    // Reverse Lead Form & Price Trends (growth-features.js)
+    // Reverse Lead Form & Price Trends
     "मोफत प्रॉपर्टी शोध मदत": "Free Property Search Assistance",
     "मला प्रॉपर्टी हवी आहे! तुमची गरज सांगा, आम्ही योग्य पर्याय देऊ": "Looking for Property? Share Your Requirement & Get Matched",
     "वेगवेगळ्या साईट्सवर शोधण्यात वेळ घालवू नका. तुमचा परिसर आणि बजेट सांगा — सांगलीतील व्हेरिफाईड बिल्डर्स व थेट मालकांचे सर्वोत्तम पर्याय मिळवा.": "Save time searching multiple sites. Share your area & budget to get verified options directly from builders & owners.",
@@ -271,7 +271,7 @@
     "सबस्क्रिप्शन प्लॅन्स": "Subscription Plans",
     "संपर्क व तक्रार निवारण": "Contact & Grievance",
     "लॉगिन / प्रोफाइल": "Login / Profile",
-    "सुवर्णनगरीतील सुवर्ण गुंतवणूक": "Golden City • Golden Investment",
+    "सुवर्णनगरीतील सुवर्ण गुंतवणूक": "Golden City • Real Estate",
 
     // Builder Dashboard & Admin
     "सध्याचा प्लॅन:": "Current Plan:",
