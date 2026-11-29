@@ -1,6 +1,7 @@
 /* =========================================================
-   Sangli Property Hub - Firebase Config & Hybrid Data Layer
-   Works in Demo Mode automatically until Firebase keys are added
+   Sangli Property Hub - Master Firebase Config & Hybrid Data Engine
+   - Central Data Bridge for ALL 18+ Pages (Demo localStorage -> Live Firestore)
+   - Powers Plan Limits, Dynamic Rates, Approvals, Leads, Ads & Site Settings
    ========================================================= */
 const SPH_FIREBASE_CONFIG = {
   apiKey: "YOUR_API_KEY",
@@ -10,6 +11,9 @@ const SPH_FIREBASE_CONFIG = {
   messagingSenderId: "YOUR_SENDER_ID",
   appId: "YOUR_APP_ID"
 };
+
+// लाईव्ह गेल्यावर खऱ्या प्रॉपर्टीज आल्या की डेमो प्रॉपर्टीज बंद करण्यासाठी खाली false करा
+const SPH_SHOW_DEMO_FALLBACK = true;
 
 let sphAuth = null;
 let sphDb = null;
@@ -34,12 +38,124 @@ let sphIsLive = false;
   }
 })();
 
-// सांगली जिल्ह्याचा नमुना डेटा (Live Firestore सुरू झाल्यावर आपोआप तिथून डेटा येईल)
+/* =========================================================
+   1. MASTER DEFAULT CATALOGS (Editable via Super Admin)
+   ========================================================= */
+
+// ग्लोबल साईट सेटिंग्ज
+const SPH_DEFAULT_SITE_SETTINGS = {
+  waPhone: "9423151668",
+  email: "support@sanglipropertyhub.com",
+  announcement: "सांगली जिल्ह्यातील खात्रीशीर फ्लॅट्स व कलेक्टर NA प्लॉट्सवर खास लॉन्च ऑफर्स!",
+  stampDuty: { male: 6, female: 5, joint: 5.5, regFee: 1 }
+};
+
+// बिल्डर / कन्सल्टंट प्लॅन्स व होमपेज जाहिरात दरपत्रक (Admin मधून बदलता येते)
+const SPH_DEFAULT_PLAN_CATALOG = {
+  subscriptions: [
+    {
+      id: "free_trial",
+      name: "Free Launch Trial",
+      badge: "मोफत सुरुवात",
+      price: 0,
+      days: 30,
+      maxProjects: 2,
+      featuredSlots: 0,
+      verifiedBadge: false,
+      directLeads: true,
+      reelsIncluded: 0,
+      desc: "नवीन बिल्डर व कन्सल्टंटसाठी मोफत चाचणी प्लॅन (कमाल 2 प्रोजेक्ट्स)"
+    },
+    {
+      id: "starter",
+      name: "Starter Builder Plan",
+      badge: "लोकप्रिय सुरुवात",
+      price: 999,
+      days: 30,
+      maxProjects: 5,
+      featuredSlots: 1,
+      verifiedBadge: true,
+      directLeads: true,
+      reelsIncluded: 0,
+      desc: "5 प्रोजेक्ट्स, Verified Builder Badge आणि थेट WhatsApp बायर लीड्स"
+    },
+    {
+      id: "growth",
+      name: "Growth Builder Plan",
+      badge: "बेस्ट सेलर",
+      price: 2499,
+      days: 90,
+      maxProjects: 15,
+      featuredSlots: 3,
+      verifiedBadge: true,
+      directLeads: true,
+      reelsIncluded: 1,
+      desc: "90 दिवस वैधता, 15 प्रोजेक्ट्स, 3 Featured टॅग्स आणि 1 साईट लॉन्च रील"
+    },
+    {
+      id: "pro_vip",
+      name: "Pro VIP Builder Plan",
+      badge: "VIP बिल्डर",
+      price: 4999,
+      days: 180,
+      maxProjects: 50,
+      featuredSlots: 10,
+      verifiedBadge: true,
+      directLeads: true,
+      reelsIncluded: 3,
+      desc: "6 महिने वैधता, 50 प्रोजेक्ट्स, Builder Mini-Site, प्रायोरिटी Hot Leads व 3 रील्स"
+    },
+    {
+      id: "annual_partner",
+      name: "Annual Partner Plan",
+      badge: "वार्षिक पार्टनर",
+      price: 8999,
+      days: 365,
+      maxProjects: 999,
+      featuredSlots: 25,
+      verifiedBadge: true,
+      directLeads: true,
+      reelsIncluded: 6,
+      desc: "संपूर्ण वर्ष अमर्याद प्रोजेक्ट्स, टॉप रँकिंग, 6 रील्स व VIP अ‍ॅडमिन सपोर्ट"
+    }
+  ],
+  adPackages: [
+    {
+      id: "ad_flash",
+      slot: "flashPopup",
+      name: "होमपेज मेगा फ्लॅश पॉपअप + टिकर",
+      price: 2999,
+      days: 15,
+      desc: "वेबसाईट उघडताच पहिल्या स्क्रीनवर तुमच्या नवीन साईटचा लॉन्च पॉपअप आणि टॉप टिकर"
+    },
+    {
+      id: "ad_poster",
+      slot: "posters",
+      name: "होमपेज हिरो पोस्टर स्लायडर बॅनर",
+      price: 1499,
+      days: 15,
+      desc: "होमपेजवरील मोठ्या HD स्लायडरवर थेट WhatsApp व प्रोजेक्ट लिंकसह जाहिरात"
+    },
+    {
+      id: "ad_reel",
+      slot: "reels",
+      name: "10-सेकंद साईट लॉन्च व्हिडिओ रील",
+      price: 1999,
+      days: 30,
+      desc: "सॅम्पल फ्लॅट किंवा NA लेआउटचा 10-सेकंद ड्रोन/साईट व्हिडिओ थेट होमपेजवर"
+    }
+  ]
+};
+
+// सांगली जिल्ह्याचा नमुना डेटा
 const SPH_DEMO_PROPERTIES = [
   {
     id: "SPH-SGL-101",
     formType: "flat_project",
     type: "flat",
+    ownerRole: "builder",
+    approvalStatus: "approved",
+    views: 248,
     title: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
     location: "विश्रामबाग, सांगली",
     taluka: "Sangli",
@@ -70,9 +186,9 @@ const SPH_DEMO_PROPERTIES = [
     builderName: "कृष्णा रिअॅल्टी ग्रुप, सांगली",
     phone: "9822000001",
     images: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=75",
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=75",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=85"
     ],
     amenities: ["लिफ्ट (बॅकअपसह)", "कव्हर पार्किंग", "सोलर वॉटर", "24x7 पाणी", "CCTV सुरक्षा", "रेन वॉटर हार्वेस्टिंग"],
     nearby: [
@@ -93,6 +209,9 @@ const SPH_DEMO_PROPERTIES = [
     id: "SPH-SGL-102",
     formType: "plot_land",
     type: "plot",
+    ownerRole: "builder",
+    approvalStatus: "approved",
+    views: 194,
     title: "सुवर्णनगरी कलेक्टर NA प्लॉटिंग लेआउट",
     location: "धामणी रोड, सांगली",
     taluka: "Sangli",
@@ -122,8 +241,8 @@ const SPH_DEMO_PROPERTIES = [
     builderName: "सुवर्णभूमी डेव्हलपर्स",
     phone: "9822000002",
     images: [
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=75",
-      "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=900&q=85"
     ],
     amenities: ["30 फूट रस्ता", "डीमार्केशन खांब", "स्ट्रीट लाईट", "ड्रेनेज लाईन", "ओपन गार्डन स्पेस", "बँक लोन उपलब्ध"],
     nearby: [
@@ -139,6 +258,9 @@ const SPH_DEMO_PROPERTIES = [
     id: "SPH-MRJ-103",
     formType: "flat_project",
     type: "rowhouse",
+    ownerRole: "builder",
+    approvalStatus: "approved",
+    views: 162,
     title: "शांतीवन 3 BHK डुप्लेक्स रो-हाऊस",
     location: "मिरज-कुपवाड रोड, मिरज",
     taluka: "Miraj",
@@ -169,8 +291,8 @@ const SPH_DEMO_PROPERTIES = [
     builderName: "सह्याद्री कन्स्ट्रक्शन्स",
     phone: "9822000003",
     images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=75",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85"
     ],
     amenities: ["स्वतंत्र टेरेस", "मॉड्युलर किचन सेटअप", "सुरक्षा भिंत", "बोअरवेल व नळ पाणी", "कार पार्किंग"],
     nearby: [
@@ -188,6 +310,9 @@ const SPH_DEMO_PROPERTIES = [
     id: "SPH-KPD-104",
     formType: "flat_project",
     type: "commercial",
+    ownerRole: "builder",
+    approvalStatus: "approved",
+    views: 138,
     title: "गोल्डन प्लाझा — रोड टच कमर्शियल शॉप्स",
     location: "कुपवाड फाटा, कुपवाड",
     taluka: "Kupwad",
@@ -218,7 +343,7 @@ const SPH_DEMO_PROPERTIES = [
     builderName: "कृष्णा रिअॅल्टी ग्रुप, सांगली",
     phone: "9822000001",
     images: [
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"
     ],
     amenities: ["मेन रोड फ्रंट", "रोलिंग शटर", "थ्री-फेज वीज कनेक्शन", "पार्किंग झोन", "CCTV"],
     nearby: [
@@ -232,6 +357,9 @@ const SPH_DEMO_PROPERTIES = [
     id: "SPH-ISL-105",
     formType: "plot_land",
     type: "land",
+    ownerRole: "landowner",
+    approvalStatus: "approved",
+    views: 115,
     title: "हायवे टच बागायती शेतजमीन (2 एकर)",
     location: "पुणे-बेंगळुरू हायवे जवळ, इस्लामपूर",
     taluka: "Islampur",
@@ -261,7 +389,7 @@ const SPH_DEMO_PROPERTIES = [
     builderName: "सुनील देशमुख (जमीन मालक)",
     phone: "9822000004",
     images: [
-      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=85"
     ],
     amenities: ["विहीर व बोरवेल", "कृषी वीज पंप", "20 फूट रस्ता", "सपाट काळी कसदार जमीन"],
     nearby: [
@@ -273,9 +401,93 @@ const SPH_DEMO_PROPERTIES = [
   }
 ];
 
+window.SPH_DEMO_PROPERTIES = SPH_DEMO_PROPERTIES;
+window.SPH_DEFAULT_PLAN_CATALOG = SPH_DEFAULT_PLAN_CATALOG;
+window.SPH_DEFAULT_SITE_SETTINGS = SPH_DEFAULT_SITE_SETTINGS;
+
+/* =========================================================
+   2. SAFE LOCAL STORAGE HELPERS & NORMALIZERS
+   ========================================================= */
+function sphReadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function sphWriteJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {
+    console.warn("Storage write warning:", key, e);
+  }
+}
+
+function sphFormatPriceINR(num) {
+  const n = Number(num) || 0;
+  if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2).replace(/\.00$/, "") + " कोटी";
+  if (n >= 100000) return "₹" + (n / 100000).toFixed(2).replace(/\.00$/, "").replace(/\.0$/, "") + " लाख";
+  return "₹" + n.toLocaleString("en-IN");
+}
+
+function sphNormalizeProperty(p) {
+  const priceNum = Number(p.price) || 0;
+  const imgs = Array.isArray(p.images) && p.images.length
+    ? p.images
+    : [p.img || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85"];
+  const todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  return {
+    ...p,
+    id: p.id || ("SPH-" + Math.floor(1000 + Math.random() * 8999)),
+    type: p.type || "flat",
+    taluka: p.taluka || "Sangli",
+    price: priceNum,
+    priceText: p.priceText || sphFormatPriceINR(priceNum),
+    img: imgs[0],
+    images: imgs,
+    areaText: p.areaText || p.area || "तपशील पहा",
+    approvalStatus: p.approvalStatus || "approved",
+    verified: Boolean(p.verified),
+    featured: Boolean(p.featured),
+    sold: Boolean(p.sold),
+    views: Number(p.views) || 0,
+    updatedDate: p.updatedDate || p.updated || todayStr,
+    updated: p.updated || p.updatedDate || todayStr,
+    phone: p.phone || SPH_DEFAULT_SITE_SETTINGS.waPhone,
+    amenities: Array.isArray(p.amenities) ? p.amenities : [],
+    nearby: Array.isArray(p.nearby) ? p.nearby : [],
+    units: Array.isArray(p.units) ? p.units : []
+  };
+}
+
+function getAllLocalPropertiesRaw() {
+  const builderProps = sphReadJSON("sph_builder_projects", []);
+  const ownerProps = sphReadJSON("sph_landowner_listings", []);
+  const adminProps = sphReadJSON("sph_all_properties", []);
+  const map = new Map();
+
+  // डेमो प्रॉपर्टीज आधी टाका (जेणेकरून युजर/अ‍ॅडमिन अपडेट्स त्यांना ओव्हरराईट करू शकतील)
+  if (SPH_SHOW_DEMO_FALLBACK) {
+    SPH_DEMO_PROPERTIES.forEach(p => map.set(p.id, sphNormalizeProperty(p)));
+  }
+  [...builderProps, ...ownerProps, ...adminProps].forEach(p => {
+    if (p && p.id) {
+      map.set(p.id, sphNormalizeProperty(p));
+    }
+  });
+  return Array.from(map.values());
+}
+
+/* =========================================================
+   3. CENTRAL HYBRID API (window.SPH_DB)
+   ========================================================= */
 window.SPH_DB = {
   isLive: () => sphIsLive,
+  formatPrice: sphFormatPriceINR,
 
+  /* --- A. PROPERTIES (Public Approved + Admin All + Save/Update) --- */
   async getProperties() {
     if (sphIsLive && sphDb) {
       try {
@@ -284,61 +496,302 @@ window.SPH_DB = {
           .where("approvalStatus", "==", "approved")
           .get();
         if (!snap.empty) {
-          return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          return snap.docs.map(doc => sphNormalizeProperty({ id: doc.id, ...doc.data() }));
         }
       } catch (e) {
-        console.warn("Firestore read fallback:", e);
+        console.warn("Firestore getProperties fallback:", e);
       }
     }
-    return SPH_DEMO_PROPERTIES;
+    const all = getAllLocalPropertiesRaw();
+    return all.filter(p => p.approvalStatus === "approved" && !p.deleted);
+  },
+
+  async getAllPropertiesForAdmin() {
+    if (sphIsLive && sphDb) {
+      try {
+        const snap = await sphDb.collection("properties").get();
+        if (!snap.empty) {
+          return snap.docs.map(doc => sphNormalizeProperty({ id: doc.id, ...doc.data() }));
+        }
+      } catch (e) {
+        console.warn("Firestore getAllPropertiesForAdmin fallback:", e);
+      }
+    }
+    return getAllLocalPropertiesRaw().filter(p => !p.deleted);
   },
 
   async getPropertyById(id) {
-    const all = await this.getProperties();
-    return all.find(p => p.id === id) || all[0];
+    const all = await this.getAllPropertiesForAdmin();
+    return all.find(p => p.id === id) || all[0] || sphNormalizeProperty(SPH_DEMO_PROPERTIES[0]);
   },
 
-  async saveLead(payload) {
-    const record = {
-      ...payload,
-      status: "New",
-      createdAt: new Date().toISOString()
-    };
+  async saveProperty(propData) {
+    const record = sphNormalizeProperty({
+      ...propData,
+      updatedAt: new Date().toISOString()
+    });
+
     if (sphIsLive && sphDb) {
-      await sphDb.collection("leads").add(record);
-    } else {
-      const list = JSON.parse(localStorage.getItem("sph_leads") || "[]");
-      list.unshift(record);
-      localStorage.setItem("sph_leads", JSON.stringify(list));
+      await sphDb.collection("properties").doc(record.id).set(record, { merge: true });
+    }
+
+    // लोकल स्टोरेजमध्येही त्वरित सिंक ठेवा
+    const master = sphReadJSON("sph_all_properties", []);
+    const idx = master.findIndex(x => x.id === record.id);
+    if (idx >= 0) master[idx] = record;
+    else master.unshift(record);
+    sphWriteJSON("sph_all_properties", master);
+
+    // बिल्डर/कन्सल्टंट किंवा जमीन मालकाच्या यादीतही सिंक करा
+    const targetKey = record.ownerRole === "landowner" ? "sph_landowner_listings" : "sph_builder_projects";
+    const subList = sphReadJSON(targetKey, []);
+    const sIdx = subList.findIndex(x => x.id === record.id);
+    if (sIdx >= 0) subList[sIdx] = record;
+    else subList.unshift(record);
+    sphWriteJSON(targetKey, subList);
+
+    return record;
+  },
+
+  async updatePropertyFields(id, patch) {
+    const all = await this.getAllPropertiesForAdmin();
+    const existing = all.find(p => p.id === id);
+    if (!existing) return null;
+    const updated = { ...existing, ...patch, updatedAt: new Date().toISOString() };
+    return this.saveProperty(updated);
+  },
+
+  async incrementPropertyViews(id) {
+    if (!id) return;
+    const key = "sph_viewed_" + id;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+
+    const all = getAllLocalPropertiesRaw();
+    const item = all.find(p => p.id === id);
+    if (item) {
+      await this.updatePropertyFields(id, { views: (Number(item.views) || 0) + 1 });
+    }
+  },
+
+  /* --- B. DYNAMIC PLAN CATALOG & ACTUAL FEATURE LIMIT CHECK --- */
+  getPlanCatalog() {
+    const saved = sphReadJSON("sph_plan_catalog", null);
+    if (saved && Array.isArray(saved.subscriptions) && Array.isArray(saved.adPackages)) {
+      return saved;
+    }
+    sphWriteJSON("sph_plan_catalog", SPH_DEFAULT_PLAN_CATALOG);
+    return JSON.parse(JSON.stringify(SPH_DEFAULT_PLAN_CATALOG));
+  },
+
+  async savePlanCatalog(catalog) {
+    sphWriteJSON("sph_plan_catalog", catalog);
+    if (sphIsLive && sphDb) {
+      try {
+        await sphDb.collection("site_config").doc("plan_catalog").set(catalog, { merge: true });
+      } catch (e) {
+        console.warn("Firestore plan_catalog save warning:", e);
+      }
     }
     return true;
   },
 
+  getActiveBuilderPlan() {
+    const catalog = this.getPlanCatalog();
+    const saved = sphReadJSON("sph_builder_plan", null);
+    if (saved && saved.name) {
+      const matched = catalog.subscriptions.find(s => s.id === saved.planId || s.name === saved.name);
+      return {
+        planId: saved.planId || matched?.id || "growth",
+        name: saved.name,
+        maxProjects: Number(saved.maxProjects ?? matched?.maxProjects ?? 15),
+        featuredSlots: Number(saved.featuredSlots ?? matched?.featuredSlots ?? 3),
+        verifiedBadge: Boolean(saved.verifiedBadge ?? matched?.verifiedBadge ?? true),
+        reelsIncluded: Number(saved.reelsIncluded ?? matched?.reelsIncluded ?? 0),
+        days: Number(saved.days) || 30,
+        expiryISO: saved.expiryISO || null,
+        expiryDate: saved.expiryDate || "-",
+        status: saved.status || "Active"
+      };
+    }
+    // नवीन युजरसाठी डिफॉल्ट Free Launch Trial
+    const freePlan = catalog.subscriptions[0];
+    const defaultExp = new Date();
+    defaultExp.setDate(defaultExp.getDate() + (freePlan.days || 30));
+    return {
+      planId: freePlan.id,
+      name: freePlan.name,
+      maxProjects: freePlan.maxProjects,
+      featuredSlots: freePlan.featuredSlots,
+      verifiedBadge: freePlan.verifiedBadge,
+      reelsIncluded: freePlan.reelsIncluded,
+      days: freePlan.days,
+      expiryISO: defaultExp.toISOString(),
+      expiryDate: defaultExp.toLocaleDateString("en-IN"),
+      status: "Active"
+    };
+  },
+
+  // बिल्डर/कन्सल्टंटला नवीन प्रोजेक्ट टाकण्याची परवानगी आहे का ते तपासणे
+  checkUploadEligibility(currentProjectCount) {
+    const plan = this.getActiveBuilderPlan();
+    let isExpired = false;
+    let daysLeft = plan.days || 30;
+
+    if (plan.expiryISO) {
+      const diffMs = new Date(plan.expiryISO).getTime() - Date.now();
+      daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      if (daysLeft <= 0) {
+        isExpired = true;
+        daysLeft = 0;
+      }
+    }
+
+    if (isExpired) {
+      return {
+        allowed: false,
+        isExpired: true,
+        daysLeft: 0,
+        plan,
+        reason: `तुमचा '${plan.name}' प्लॅन संपला आहे. नवीन प्रोजेक्ट टाकण्यासाठी कृपया प्लॅन रिन्यू करा.`
+      };
+    }
+
+    if (currentProjectCount >= plan.maxProjects) {
+      return {
+        allowed: false,
+        isExpired: false,
+        daysLeft,
+        plan,
+        reason: `तुमच्या '${plan.name}' ची कमाल मर्यादा (${plan.maxProjects} प्रोजेक्ट्स) पूर्ण झाली आहे. अधिक प्रोजेक्ट्ससाठी प्लॅन अपग्रेड करा.`
+      };
+    }
+
+    return {
+      allowed: true,
+      isExpired: false,
+      daysLeft,
+      plan,
+      remainingSlots: plan.maxProjects - currentProjectCount,
+      reason: ""
+    };
+  },
+
+  /* --- C. LEADS, REVERSE LEADS, VISITS, REPORTS & AD BOOKINGS --- */
+  async saveLead(payload) {
+    const record = {
+      id: payload.id || ("LD-" + Math.floor(1000 + Math.random() * 8999)),
+      ...payload,
+      status: payload.status || "New",
+      createdAt: new Date().toISOString()
+    };
+    if (sphIsLive && sphDb) {
+      await sphDb.collection("leads").add(record);
+    }
+    const list = sphReadJSON("sph_leads", []);
+    list.unshift(record);
+    sphWriteJSON("sph_leads", list);
+    return record;
+  },
+
+  async saveReverseLead(payload) {
+    const record = {
+      id: payload.id || ("REQ-" + Math.floor(1000 + Math.random() * 8999)),
+      ...payload,
+      status: payload.status || "Hot Buyer Lead",
+      createdAt: new Date().toISOString()
+    };
+    if (sphIsLive && sphDb) {
+      await sphDb.collection("reverse_leads").add(record);
+    }
+    const list = sphReadJSON("sph_reverse_leads", []);
+    list.unshift(record);
+    sphWriteJSON("sph_reverse_leads", list);
+    return record;
+  },
+
   async saveSiteVisit(payload) {
     const record = {
+      id: "SV-" + Math.floor(1000 + Math.random() * 8999),
       ...payload,
       status: "Requested",
       createdAt: new Date().toISOString()
     };
     if (sphIsLive && sphDb) {
       await sphDb.collection("site_visits").add(record);
-    } else {
-      const list = JSON.parse(localStorage.getItem("sph_visits") || "[]");
-      list.unshift(record);
-      localStorage.setItem("sph_visits", JSON.stringify(list));
     }
-    return true;
+    const list = sphReadJSON("sph_visits", []);
+    list.unshift(record);
+    sphWriteJSON("sph_visits", list);
+    return record;
   },
 
   async saveReport(payload) {
-    const record = { ...payload, createdAt: new Date().toISOString() };
+    const record = {
+      id: "RP-" + Math.floor(1000 + Math.random() * 8999),
+      ...payload,
+      status: "Open",
+      createdAt: new Date().toISOString()
+    };
     if (sphIsLive && sphDb) {
       await sphDb.collection("reports").add(record);
-    } else {
-      const list = JSON.parse(localStorage.getItem("sph_reports") || "[]");
-      list.unshift(record);
-      localStorage.setItem("sph_reports", JSON.stringify(list));
     }
-    return true;
+    const list = sphReadJSON("sph_reports", []);
+    list.unshift(record);
+    sphWriteJSON("sph_reports", list);
+    return record;
+  },
+
+  async saveAdBooking(payload) {
+    const record = {
+      id: "ADBK-" + Math.floor(1000 + Math.random() * 8999),
+      ...payload,
+      status: "Pending Verification",
+      createdAt: new Date().toISOString()
+    };
+    if (sphIsLive && sphDb) {
+      await sphDb.collection("ad_bookings").add(record);
+    }
+    const list = sphReadJSON("sph_ad_bookings", []);
+    list.unshift(record);
+    sphWriteJSON("sph_ad_bookings", list);
+    return record;
+  },
+
+  /* --- D. GLOBAL SITE SETTINGS & APPROVED SERVICE PARTNERS --- */
+  getSiteSettings() {
+    const saved = sphReadJSON("sph_site_settings", null);
+    return { ...SPH_DEFAULT_SITE_SETTINGS, ...(saved || {}) };
+  },
+
+  async saveSiteSettings(patch) {
+    const merged = { ...this.getSiteSettings(), ...patch, updatedAt: new Date().toISOString() };
+    sphWriteJSON("sph_site_settings", merged);
+    if (sphIsLive && sphDb) {
+      try {
+        await sphDb.collection("site_config").doc("global_settings").set(merged, { merge: true });
+      } catch (e) {
+        console.warn("Firestore site_settings save warning:", e);
+      }
+    }
+    return merged;
+  },
+
+  getApprovedPartners() {
+    const list = sphReadJSON("sph_partner_requests", []);
+    return list.filter(p => p.status === "Approved");
+  },
+
+  /* --- E. AUDIT LOGS --- */
+  logAudit(action, target, details, adminRole) {
+    const logs = sphReadJSON("sph_audit_logs", []);
+    logs.unshift({
+      time: new Date().toLocaleString("en-IN"),
+      adminRole: adminRole || "super_admin",
+      action,
+      target,
+      details
+    });
+    sphWriteJSON("sph_audit_logs", logs.slice(0, 150));
   }
 };
