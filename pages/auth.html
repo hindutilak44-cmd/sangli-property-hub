@@ -9,52 +9,235 @@
   <link rel="stylesheet" href="../css/customer.css" />
   <link rel="stylesheet" href="../css/dashboard.css" />
   <style>
+    .auth-wrapper {
+      max-width: 560px;
+      margin: 18px auto 28px;
+    }
     .auth-notice-banner {
-      background: #FFF8E1;
-      border: 1px solid #FFD54F;
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: #5D4037;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #78350F;
       margin-bottom: 14px;
       display: none;
     }
-    .btn-google {
+
+    /* --- Step 1: 4 Broad 3D Role Selector Cards --- */
+    .role-hub-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .role-hub-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #090D16;
+      margin-bottom: 4px;
+    }
+    .role-hub-head p {
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .multi-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .broad-role-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .broad-role-btn {
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05), 0 8px 18px rgba(15, 23, 42, 0.06);
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .broad-role-btn:hover {
+      border-color: #F59E0B;
+      transform: translateY(-1px);
+    }
+    .broad-role-btn.selected {
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 68%, #2E1F07 100%);
+      border-color: #F59E0B;
+      box-shadow: 0 6px 0 rgba(180, 83, 9, 0.35), 0 12px 26px rgba(9, 13, 22, 0.25);
+    }
+    .broad-role-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #F1F5F9, #E2E8F0);
+      font-size: 23px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .broad-role-btn.selected .broad-role-icon {
+      background: linear-gradient(145deg, #FDE047, #D97706);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .broad-role-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .broad-role-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #090D16;
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+    .broad-role-text span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.35;
+    }
+    .broad-role-btn.selected .broad-role-text strong {
+      color: #FCD34D;
+    }
+    .broad-role-btn.selected .broad-role-text span {
+      color: #E2E8F0;
+    }
+    .broad-role-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .broad-role-btn.selected .broad-role-check {
+      background: #F59E0B;
+      border-color: #FDE047;
+      color: #090D16;
+    }
+
+    /* --- Step 2: Login Screen --- */
+    .step-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-back-roles {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .selected-roles-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #090D16;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .selected-role-tag {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      color: #FDE68A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-google-hero {
       width: 100%;
       background: #FFFFFF;
-      color: #1A2332;
-      border: 1.5px solid #CBD5E1;
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
+      color: #090D16;
+      border: 2px solid #0F172A;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14), 0 8px 18px rgba(15, 23, 42, 0.08);
+      transition: transform 0.15s ease, background 0.2s;
     }
-    .btn-google:hover {
-      background: #F8FAFC;
-      border-color: var(--primary);
+    .btn-google-hero:hover {
+      background: #FFFBEB;
+      border-color: #D97706;
     }
+    .btn-google-hero:active {
+      transform: translateY(2px);
+    }
+    .google-sub-note {
+      text-align: center;
+      font-size: 11px;
+      color: #475569;
+      margin-top: 7px;
+      font-weight: 600;
+    }
+
     .auth-divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 14px 0;
+      margin: 16px 0 14px;
       font-size: 11.5px;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: #64748B;
     }
     .auth-divider::before,
     .auth-divider::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--border);
+      background: #E2E8F0;
     }
+
     .pass-wrap {
       position: relative;
     }
@@ -65,9 +248,45 @@
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: #64748B;
       cursor: pointer;
       font-size: 14px;
+    }
+
+    /* Logged-in Portal Switcher Broad Buttons */
+    .portal-btn-broad {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #090D16;
+      transition: all 0.2s ease;
+    }
+    .portal-btn-broad.dark-gold {
+      background: linear-gradient(135deg, #090D16, #1E293B);
+      color: #FCD34D;
+      border-color: #D97706;
+    }
+    .portal-btn-broad.emerald {
+      background: #DCFCE7;
+      color: #14532D;
+      border-color: #86EFAC;
+    }
+    .portal-btn-broad.amber {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+    .portal-btn-broad.admin-vip {
+      background: linear-gradient(135deg, #FDE047, #EA580C);
+      color: #090D16;
+      border-color: #B45309;
     }
   </style>
 </head>
@@ -81,52 +300,144 @@
       <!-- Redirect / Role Permission Notice -->
       <div id="authNoticeBanner" class="auth-notice-banner"></div>
 
-      <!-- Active Session View (Shown if user is already logged in) -->
+      <!-- ====================================================
+           VIEW A: ACTIVE LOGGED-IN DASHBOARD SWITCHER
+           ==================================================== -->
       <div class="auth-card" id="loggedInView" style="display:none;">
-        <div style="text-align:center; margin-bottom:14px;">
-          <div class="brand-logo-fallback" style="margin:0 auto 10px; width:56px; height:56px; font-size:20px;">
+        <div style="text-align:center; margin-bottom:16px;">
+          <div class="brand-logo-fallback" style="margin:0 auto 10px; width:56px; height:56px; font-size:22px;">
             <i class="fa-solid fa-user-check"></i>
           </div>
-          <h2 id="sessName" style="font-size:18px; color:var(--primary-dark);">स्वागत आहे</h2>
-          <p id="sessEmail" style="font-size:12.5px; color:var(--text-muted);"></p>
-          <div id="sessRoleBadges" style="margin-top:8px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;"></div>
+          <h2 id="sessName" style="font-size:19px; color:#090D16; font-weight:800;">स्वागत आहे</h2>
+          <p id="sessEmail" style="font-size:12.5px; color:#475569; margin-top:2px;"></p>
+          <div id="sessRoleBadges" style="margin-top:9px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;"></div>
         </div>
 
-        <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">तुमचे डॅशबोर्ड निवडा:</h4>
-        <div style="display:grid; gap:8px; margin-bottom:14px;" id="portalLinksBox"></div>
+        <h4 style="font-size:13px; font-weight:800; color:#475569; margin-bottom:9px;">तुमचे डॅशबोर्ड निवडा:</h4>
+        <div style="display:grid; gap:9px; margin-bottom:16px;" id="portalLinksBox"></div>
 
-        <!-- Upgrade / Add Extra Role to Same Account -->
-        <div style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
-          <strong style="font-size:12.5px; display:block; margin-bottom:8px;">याच खात्यामध्ये नवीन भूमिका (Role) जोडा:</strong>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-pill" onclick="addRoleToCurrentUser('builder')"><i class="fa-solid fa-building"></i> + Builder बना</button>
-            <button type="button" class="btn-pill" onclick="addRoleToCurrentUser('landowner')"><i class="fa-solid fa-map"></i> + Landowner बना</button>
+        <!-- Add Extra Roles to Same Account (Multi-Role Upgrade) -->
+        <div style="background:#FFFBEB; border:1px solid #FDE68A; padding:13px; border-radius:14px; margin-bottom:15px;">
+          <strong style="font-size:12.5px; color:#78350F; display:block; margin-bottom:9px;">
+            <i class="fa-solid fa-layer-group" style="color:#D97706;"></i> याच खात्यात आणखी भूमिका जोडा (Multi-Login):
+          </strong>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;" id="addRoleButtonsBox">
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="addRoleToCurrentUser('builder')">🏗️ + बिल्डर बना</button>
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="addRoleToCurrentUser('landowner')">🌾 + जमीन मालक</button>
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="addRoleToCurrentUser('consultant')">🤝 + कन्सल्टंट बना</button>
+            <button type="button" class="btn-pill" style="justify-content:center;" onclick="addRoleToCurrentUser('customer')">🏠 + ग्राहक बना</button>
           </div>
         </div>
 
-        <button type="button" class="btn-action" style="width:100%; background:#FFEBEE; color:#C62828; padding:11px;" onclick="logoutUser()">
+        <button type="button" class="btn-action" style="width:100%; background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; padding:12px;" onclick="logoutUser()">
           <i class="fa-solid fa-right-from-bracket"></i> लॉगआउट करा (दुसऱ्या खात्याने लॉगिन करा)
         </button>
       </div>
 
-      <!-- Auth Forms View (Login / Register / Password Reset) -->
-      <div class="auth-card" id="authFormsView">
-        <div style="text-align:center; margin-bottom:14px;">
-          <h2 style="font-size:19px; color:var(--primary-dark); font-weight:800;">सांगली प्रॉपर्टी हब लॉगिन</h2>
-          <p style="font-size:12px; color:var(--text-muted);">एकच खाते — ग्राहक, बिल्डर व जमीन मालक सर्व सुविधांसाठी</p>
+      <!-- ====================================================
+           VIEW B (STEP 1): 4 BROAD 3D ROLE SELECTION CARDS
+           ==================================================== -->
+      <div class="auth-card" id="stepRoleSelect">
+        <div class="role-hub-head">
+          <h2>तुम्ही कोण आहात? तुमची भूमिका निवडा</h2>
+          <p>तुमच्या गरजेनुसार खालीलपैकी एक किंवा एकापेक्षा जास्त पर्याय निवडा</p>
+          <span class="multi-hint-pill"><i class="fa-solid fa-circle-check"></i> एकाच लॉगिनने मल्टिपल डॅशबोर्ड वापरता येतात</span>
         </div>
+
+        <div class="broad-role-grid">
+          <!-- 1. Customer / Buyer -->
+          <button type="button" class="broad-role-btn" data-role="customer" onclick="toggleBroadRole('customer', this)">
+            <div class="broad-role-icon">🏠</div>
+            <div class="broad-role-text">
+              <strong>मला घर / प्लॉट घ्यायचा आहे</strong>
+              <span>ग्राहक / Buyer — प्रॉपर्टी सेव्ह करा, तुलना करा व थेट चौकशी करा</span>
+            </div>
+            <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
+          </button>
+
+          <!-- 2. Builder / Developer -->
+          <button type="button" class="broad-role-btn" data-role="builder" onclick="toggleBroadRole('builder', this)">
+            <div class="broad-role-icon">🏗️</div>
+            <div class="broad-role-text">
+              <strong>मी बिल्डर / डेव्हलपर आहे</strong>
+              <span>फ्लॅट स्कीम, रो-हाऊस, NA लेआउट टाका व थेट ग्राहक लीड्स मिळवा</span>
+            </div>
+            <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
+          </button>
+
+          <!-- 3. Landowner / Plot Owner -->
+          <button type="button" class="broad-role-btn" data-role="landowner" onclick="toggleBroadRole('landowner', this)">
+            <div class="broad-role-icon">🌾</div>
+            <div class="broad-role-text">
+              <strong>मी जमीन / प्लॉट मालक आहे</strong>
+              <span>स्वतःचा कलेक्टर NA प्लॉट किंवा शेतजमीन थेट विका</span>
+            </div>
+            <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
+          </button>
+
+          <!-- 4. Property Consultant -->
+          <button type="button" class="broad-role-btn" data-role="consultant" onclick="toggleBroadRole('consultant', this)">
+            <div class="broad-role-icon">🤝</div>
+            <div class="broad-role-text">
+              <strong>मी प्रॉपर्टी कन्सल्टंट आहे</strong>
+              <span>प्रॉपर्टी कन्सल्टंट / एजंट — फ्लॅट, प्लॉट व जमीन लिस्ट करा व लीड्स मिळवा</span>
+            </div>
+            <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
+          </button>
+        </div>
+
+        <button type="button" class="btn-search-main" id="btnProceedAuth" onclick="proceedToLoginStep()">
+          <i class="fa-solid fa-arrow-right"></i> पुढे जा (लॉगिन / नोंदणी करा)
+        </button>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" onclick="openDirectLogin()" style="background:none; border:none; color:#B45309; font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:underline;">
+            आधीच खाते आहे का? थेट लॉगिन करा
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================================================
+           VIEW C (STEP 2): GOOGLE LOGIN + EMAIL FALLBACK
+           ==================================================== -->
+      <div class="auth-card" id="stepAuthBox" style="display:none;">
+        <div class="step-back-bar">
+          <button type="button" class="btn-back-roles" onclick="backToRoleSelection()">
+            <i class="fa-solid fa-arrow-left"></i> भूमिका बदला
+          </button>
+          <span style="font-size:11.5px; font-weight:800; color:#B45309;">पायरी 2 / 2</span>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <h2 style="font-size:18.5px; color:#090D16; font-weight:800;">सांगली प्रॉपर्टी हब लॉगिन</h2>
+          <p style="font-size:12px; color:#475569;">तुम्ही निवडलेल्या भूमिकांसाठी झटपट लॉगिन करा:</p>
+        </div>
+
+        <!-- Selected Role Badges -->
+        <div class="selected-roles-strip" id="selectedRolesPreview"></div>
+
+        <!-- Primary 1-Click Google Login -->
+        <button type="button" class="btn-google-hero" onclick="handleGoogleLogin()">
+          <i class="fa-brands fa-google" style="color:#DB4437; font-size:19px;"></i>
+          <span>Google ने झटपट लॉगिन करा (मोफत)</span>
+        </button>
+        <div class="google-sub-note">
+          <i class="fa-solid fa-shield-halved" style="color:#15803D;"></i> OTP ची गरज नाही • १-क्लिक सुरक्षित प्रवेश
+        </div>
+
+        <div class="auth-divider">किंवा ईमेल व पासवर्ड वापरा</div>
 
         <div class="auth-tabs">
           <button type="button" class="auth-tab active" id="tabBtnLogin" onclick="switchAuthTab('login')">लॉगिन</button>
           <button type="button" class="auth-tab" id="tabBtnReg" onclick="switchAuthTab('register')">नवीन नोंदणी</button>
-          <button type="button" class="auth-tab" id="tabBtnReset" onclick="switchAuthTab('reset')">पासवर्ड रीसेट</button>
+          <button type="button" class="auth-tab" id="tabBtnReset" onclick="switchAuthTab('reset')">रीसेट</button>
         </div>
 
-        <!-- 1. Login Form -->
+        <!-- 1. Email Login Form -->
         <form id="form-login" onsubmit="handleLogin(event)">
           <div class="form-group">
-            <label>ईमेल किंवा मोबाईल नंबर *</label>
-            <input type="text" id="loginId" required placeholder="name@example.com किंवा 98XXXXXXXX" />
+            <label>ईमेल पत्ता *</label>
+            <input type="email" id="loginId" required placeholder="name@gmail.com" />
           </div>
           <div class="form-group">
             <label>पासवर्ड *</label>
@@ -138,36 +449,23 @@
             </div>
           </div>
           <button type="submit" class="btn-search-main" style="margin-top:6px;">
-            <i class="fa-solid fa-right-to-bracket"></i> लॉगिन करा
+            <i class="fa-solid fa-right-to-bracket"></i> ईमेलने लॉगिन करा
           </button>
-
-          <button type="button" class="btn-google" onclick="handleGoogleLogin()">
-            <i class="fa-brands fa-google" style="color:#DB4437; font-size:16px;"></i> Google ने झटपट लॉगिन करा
-          </button>
-
-          <div class="auth-divider">किंवा डेमो टेस्टिंगसाठी निवडा</div>
-
-          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">
-            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer'])">ग्राहक डेमो</button>
-            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer','builder'])">बिल्डर डेमो</button>
-            <button type="button" class="btn-pill" style="justify-content:center;" onclick="quickDemoLogin(['customer','landowner'])">जमीन मालक डेमो</button>
-            <button type="button" class="btn-pill save-search" style="justify-content:center;" onclick="quickDemoLogin(['customer','builder','landowner','super_admin'])">सुपर अ‍ॅडमिन डेमो</button>
-          </div>
         </form>
 
-        <!-- 2. Multi-Role Registration Form -->
+        <!-- 2. Email Registration Form -->
         <form id="form-register" style="display:none;" onsubmit="handleRegister(event)">
           <div class="form-group">
-            <label>तुमचे पूर्ण नाव *</label>
-            <input type="text" id="regName" required placeholder="उदा. अमोल पाटील" />
+            <label>तुमचे पूर्ण नाव / कंपनीचे नाव *</label>
+            <input type="text" id="regName" required placeholder="उदा. अमोल पाटील / कृष्णा रिअॅल्टी" />
           </div>
           <div class="form-group">
-            <label>मोबाईल नंबर (10 अंकी) *</label>
+            <label>मोबाईल / WhatsApp नंबर (10 अंकी) *</label>
             <input type="tel" id="regPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
           </div>
           <div class="form-group">
             <label>ईमेल पत्ता *</label>
-            <input type="email" id="regEmail" required placeholder="amol@example.com" />
+            <input type="email" id="regEmail" required placeholder="amol@gmail.com" />
           </div>
           <div class="form-group">
             <label>पासवर्ड तयार करा (किमान 6 अक्षरे) *</label>
@@ -179,39 +477,54 @@
             </div>
           </div>
 
-          <label style="font-size:12px; font-weight:800; color:var(--primary-dark);">तुमच्या भूमिका निवडा (एकापेक्षा जास्त निवडू शकता):</label>
-          <div class="role-check-grid">
-            <label class="role-option">
-              <input type="checkbox" name="regRoles" value="customer" checked />
-              <div><strong>ग्राहक (Property Buyer)</strong><span>फ्लॅट, प्लॉट व जमीन शोधण्यासाठी व सेव्ह करण्यासाठी</span></div>
-            </label>
-            <label class="role-option">
-              <input type="checkbox" name="regRoles" value="builder" id="chkRoleBuilder" />
-              <div><strong>बिल्डर / डेव्हलपर (Builder Portal)</strong><span>प्रोजेक्ट्स, युनिट इन्व्हेंटरी व ग्राहक लीड्ससाठी</span></div>
-            </label>
-            <label class="role-option">
-              <input type="checkbox" name="regRoles" value="landowner" id="chkRoleOwner" />
-              <div><strong>जमीन मालक (Landowner Portal)</strong><span>स्वतःचा NA प्लॉट किंवा शेतजमीन विक्रीसाठी टाकण्यास</span></div>
-            </label>
-          </div>
-
           <label class="consent-row">
             <input type="checkbox" required checked />
-            <span>मी सांगली प्रॉपर्टी हबच्या <a href="./legal.html#terms" style="color:var(--primary); text-decoration:underline;">नियम व अटी</a> आणि Privacy Policy शी सहमत आहे.</span>
+            <span>मी सांगली प्रॉपर्टी हबच्या <a href="./legal.html#terms" style="color:#B45309; text-decoration:underline;">नियम व अटी</a> आणि Privacy Policy शी सहमत आहे.</span>
           </label>
-          <button type="submit" class="btn-search-main">खाते तयार करा (Register)</button>
+          <button type="submit" class="btn-search-main">खाते तयार करा व पुढे जा</button>
         </form>
 
         <!-- 3. Password Reset Form -->
         <form id="form-reset" style="display:none;" onsubmit="handleReset(event)">
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+          <p style="font-size:12.5px; color:#475569; margin-bottom:12px;">
             तुमचा नोंदणीकृत ईमेल पत्ता टाका. पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली जाईल.
           </p>
           <div class="form-group">
             <label>नोंदणीकृत ईमेल पत्ता *</label>
-            <input type="email" id="resetEmail" required placeholder="name@example.com" />
+            <input type="email" id="resetEmail" required placeholder="name@gmail.com" />
           </div>
           <button type="submit" class="btn-search-main">रीसेट लिंक पाठवा</button>
+        </form>
+      </div>
+
+      <!-- ====================================================
+           VIEW D (STEP 2.5): QUICK MOBILE DETAILS AFTER GOOGLE LOGIN
+           ==================================================== -->
+      <div class="auth-card" id="stepQuickProfile" style="display:none;">
+        <div style="text-align:center; margin-bottom:14px;">
+          <div class="brand-logo-fallback" style="margin:0 auto 10px; width:54px; height:54px; font-size:20px;">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <h2 style="font-size:18.5px; color:#090D16; font-weight:800;">शेवटची पायरी — तुमची माहिती पूर्ण करा</h2>
+          <p id="qpEmailLabel" style="font-size:12px; color:#475569; margin-top:3px;"></p>
+        </div>
+
+        <form onsubmit="saveQuickGoogleProfile(event)">
+          <div class="form-group">
+            <label>तुमचे पूर्ण नाव / फर्मचे नाव *</label>
+            <input type="text" id="qpName" required placeholder="उदा. विजय पाटील" />
+          </div>
+          <div class="form-group">
+            <label>तुमचा 10 अंकी मोबाईल / WhatsApp नंबर *</label>
+            <input type="tel" id="qpPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+          </div>
+          <div class="form-group" id="qpAgencyWrap" style="display:none;">
+            <label>कंपनी / कन्सल्टन्सीचे नाव (पर्यायी)</label>
+            <input type="text" id="qpAgency" placeholder="उदा. श्री साई प्रॉपर्टी कन्सल्टंट्स, सांगली" />
+          </div>
+          <button type="submit" class="btn-search-main" style="margin-top:8px;">
+            <i class="fa-solid fa-circle-check"></i> सेव्ह करा व डॅशबोर्ड उघडा
+          </button>
         </form>
       </div>
 
@@ -230,15 +543,123 @@
   <script src="../js/components.js"></script>
 
   <script>
+    // =========================================================================
+    // 🔒 सुपर अ‍ॅडमिन ईमेल लॉक — येथे फक्त तुमचा स्वतःचा अधिकृत Gmail आयडी टाका!
+    // =========================================================================
+    const SUPER_ADMIN_EMAILS = [
+      "prajyot44@gmail.com"
+    ];
+
+    const ROLE_META = {
+      customer:   { icon: "🏠", label: "ग्राहक (Buyer)" },
+      builder:    { icon: "🏗️", label: "बिल्डर / डेव्हलपर" },
+      landowner:  { icon: "🌾", label: "जमीन / प्लॉट मालक" },
+      consultant: { icon: "🤝", label: "प्रॉपर्टी कन्सल्टंट" },
+      super_admin:{ icon: "🛡️", label: "सुपर अ‍ॅडमिन" }
+    };
+
     const URL_PARAMS = new URLSearchParams(window.location.search);
     const PENDING_REDIRECT = URL_PARAMS.get("redirect") || "";
     const NEED_ROLE = URL_PARAMS.get("needRole") || "";
+
+    let selectedRoles = ["customer"];
+    let pendingGoogleProfile = null;
+
+    function isFirebaseLive() {
+      return Boolean(window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined");
+    }
+
+    function isAuthorizedAdminEmail(email) {
+      if (!email) return false;
+      const clean = email.trim().toLowerCase();
+      return SUPER_ADMIN_EMAILS.some(e => e.trim().toLowerCase() === clean && !clean.includes("your_admin_email"));
+    }
+
+    function applyAdminLock(profile) {
+      const roles = Array.from(new Set(profile.roles || ["customer"])).filter(r => r !== "super_admin" && r !== "admin");
+      if (isAuthorizedAdminEmail(profile.email)) {
+        roles.push("super_admin");
+      }
+      profile.roles = roles.length ? roles : ["customer"];
+      return profile;
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem("sph_current_user") || "null");
+    }
+
+    function saveCurrentUser(user) {
+      const safeUser = applyAdminLock(user);
+      localStorage.setItem("sph_current_user", JSON.stringify(safeUser));
+      return safeUser;
+    }
 
     function togglePass(inputId, btn) {
       const el = document.getElementById(inputId);
       const isHidden = el.type === "password";
       el.type = isHidden ? "text" : "password";
       btn.innerHTML = isHidden ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+    }
+
+    function showNotice(msg) {
+      const box = document.getElementById("authNoticeBanner");
+      box.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${msg}`;
+      box.style.display = "block";
+    }
+
+    function showView(viewId) {
+      ["loggedInView", "stepRoleSelect", "stepAuthBox", "stepQuickProfile"].forEach(id => {
+        document.getElementById(id).style.display = id === viewId ? "block" : "none";
+      });
+    }
+
+    /* --- Step 1: Multi-Role Broad Card Selection --- */
+    function syncRoleButtonsUI() {
+      document.querySelectorAll(".broad-role-btn").forEach(btn => {
+        const r = btn.getAttribute("data-role");
+        btn.classList.toggle("selected", selectedRoles.includes(r));
+      });
+      const proceedBtn = document.getElementById("btnProceedAuth");
+      if (selectedRoles.length > 1) {
+        proceedBtn.innerHTML = `<i class="fa-solid fa-arrow-right"></i> ${selectedRoles.length} भूमिका निवडल्या — लॉगिनकडे जा`;
+      } else {
+        proceedBtn.innerHTML = `<i class="fa-solid fa-arrow-right"></i> पुढे जा (लॉगिन / नोंदणी करा)`;
+      }
+    }
+
+    function toggleBroadRole(role, btn) {
+      if (selectedRoles.includes(role)) {
+        if (selectedRoles.length === 1) return; // किमान १ भूमिका निवडलेली राहील
+        selectedRoles = selectedRoles.filter(r => r !== role);
+      } else {
+        selectedRoles.push(role);
+      }
+      syncRoleButtonsUI();
+    }
+
+    function renderSelectedRolesPreview() {
+      const strip = document.getElementById("selectedRolesPreview");
+      strip.innerHTML = selectedRoles.map(r => {
+        const meta = ROLE_META[r] || { icon: "👤", label: r };
+        return `<span class="selected-role-tag">${meta.icon} ${meta.label}</span>`;
+      }).join("");
+    }
+
+    function proceedToLoginStep() {
+      if (!selectedRoles.length) selectedRoles = ["customer"];
+      renderSelectedRolesPreview();
+      showView("stepAuthBox");
+    }
+
+    function openDirectLogin() {
+      renderSelectedRolesPreview();
+      switchAuthTab("login");
+      showView("stepAuthBox");
+    }
+
+    function backToRoleSelection() {
+      syncRoleButtonsUI();
+      showView("stepRoleSelect");
     }
 
     function switchAuthTab(tab) {
@@ -250,27 +671,12 @@
       document.getElementById("tabBtnReset").classList.toggle("active", tab === "reset");
     }
 
-    function getCurrentUser() {
-      return JSON.parse(localStorage.getItem("sph_current_user") || "null");
-    }
-
-    function saveCurrentUser(user) {
-      localStorage.setItem("sph_current_user", JSON.stringify(user));
-    }
-
     function getSafeLocalRedirect() {
       if (!PENDING_REDIRECT) return "";
-      // फक्त आपल्याच pages फोल्डरमधील सुरक्षित .html फाईल्सना परवानगी (Open Redirect संरक्षण)
       if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9=&_-]+)?$/.test(PENDING_REDIRECT)) {
         return "./" + PENDING_REDIRECT;
       }
       return "";
-    }
-
-    function showNotice(msg) {
-      const box = document.getElementById("authNoticeBanner");
-      box.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${msg}`;
-      box.style.display = "block";
     }
 
     function redirectAfterAuth(roles) {
@@ -279,10 +685,18 @@
         window.location.href = safeTarget;
         return;
       }
-      if (roles.includes("super_admin") || roles.includes("admin")) {
+      // जर युजरने एकापेक्षा जास्त भूमिका निवडल्या असतील तर त्याला डॅशबोर्ड निवडीची स्क्रीन दाखवा
+      const nonCustomerRoles = roles.filter(r => r !== "customer");
+      if (nonCustomerRoles.length > 1) {
+        renderSessionView();
+        return;
+      }
+      if (roles.includes("super_admin")) {
         window.location.href = "./admin-dashboard.html";
       } else if (roles.includes("builder")) {
         window.location.href = "./builder-dashboard.html";
+      } else if (roles.includes("consultant")) {
+        window.location.href = "./builder-projects.html?role=consultant";
       } else if (roles.includes("landowner")) {
         window.location.href = "./landowner-dashboard.html";
       } else {
@@ -290,78 +704,182 @@
       }
     }
 
+    /* --- Logged-in Session & Multi-Dashboard Switcher --- */
     function renderSessionView() {
-      const user = getCurrentUser();
-      if (!user) {
-        document.getElementById("loggedInView").style.display = "none";
-        document.getElementById("authFormsView").style.display = "block";
+      const rawUser = getCurrentUser();
+      if (!rawUser) {
+        syncRoleButtonsUI();
+        showView("stepRoleSelect");
         return;
       }
 
-      document.getElementById("loggedInView").style.display = "block";
-      document.getElementById("authFormsView").style.display = "none";
+      const user = saveCurrentUser(rawUser);
+      showView("loggedInView");
       document.getElementById("sessName").textContent = user.name || "वापरकर्ता";
       document.getElementById("sessEmail").textContent = `${user.email || ''} ${user.phone ? '• ' + user.phone : ''}`;
 
       const roles = user.roles || ["customer"];
-      document.getElementById("sessRoleBadges").innerHTML = roles
-        .map(r => `<span class="badge badge-rera">${r.toUpperCase()}</span>`)
-        .join("");
+      document.getElementById("sessRoleBadges").innerHTML = roles.map(r => {
+        const meta = ROLE_META[r] || { icon: "👤", label: r.toUpperCase() };
+        return `<span class="badge badge-rera">${meta.icon} ${meta.label}</span>`;
+      }).join("");
 
       const links = [];
-      links.push(`<a href="./customer-dashboard.html" class="btn-action btn-call" style="padding:11px;"><i class="fa-solid fa-user"></i> ग्राहक डॅशबोर्ड (Customer)</a>`);
+      if (roles.includes("super_admin")) {
+        links.push(`<a href="./admin-dashboard.html" class="portal-btn-broad admin-vip"><span>🛡️ सुपर अ‍ॅडमिन कंट्रोल रूम (Admin)</span><i class="fa-solid fa-arrow-right"></i></a>`);
+      }
       if (roles.includes("builder")) {
-        links.push(`<a href="./builder-dashboard.html" class="btn-action btn-enquire" style="padding:11px;"><i class="fa-solid fa-building"></i> बिल्डर पोर्टल (Builder Dashboard)</a>`);
+        links.push(`<a href="./builder-dashboard.html" class="portal-btn-broad dark-gold"><span>🏗️ बिल्डर पोर्टल (Projects & Leads)</span><i class="fa-solid fa-arrow-right"></i></a>`);
+      }
+      if (roles.includes("consultant")) {
+        links.push(`<a href="./builder-projects.html?role=consultant" class="portal-btn-broad amber"><span>🤝 प्रॉपर्टी कन्सल्टंट पोर्टल (लिस्टिंग टाका)</span><i class="fa-solid fa-arrow-right"></i></a>`);
       }
       if (roles.includes("landowner")) {
-        links.push(`<a href="./landowner-dashboard.html" class="btn-action btn-wa" style="padding:11px;"><i class="fa-solid fa-map-location-dot"></i> जमीन मालक पोर्टल (Landowner)</a>`);
+        links.push(`<a href="./landowner-dashboard.html" class="portal-btn-broad emerald"><span>🌾 जमीन / प्लॉट मालक पोर्टल</span><i class="fa-solid fa-arrow-right"></i></a>`);
       }
-      if (roles.includes("admin") || roles.includes("super_admin") || roles.includes("property_moderator") || roles.includes("finance_admin")) {
-        links.push(`<a href="./admin-dashboard.html" class="btn-search-main" style="padding:11px;"><i class="fa-solid fa-shield-halved"></i> सुपर अ‍ॅडमिन कंट्रोल रूम (Admin)</a>`);
-      }
+      links.push(`<a href="./customer-dashboard.html" class="portal-btn-broad"><span>🏠 ग्राहक डॅशबोर्ड (सेव्ह व चौकशी)</span><i class="fa-solid fa-arrow-right"></i></a>`);
+
       document.getElementById("portalLinksBox").innerHTML = links.join("");
     }
 
+    /* --- Step 2.5: Quick Mobile & Name Form for New Google Users --- */
+    function openQuickProfileStep(profile) {
+      pendingGoogleProfile = profile;
+      document.getElementById("qpEmailLabel").textContent = `Google खाते: ${profile.email}`;
+      document.getElementById("qpName").value = profile.name || "";
+      document.getElementById("qpPhone").value = profile.phone || "";
+      const needsAgency = (profile.roles || []).some(r => r === "builder" || r === "consultant");
+      document.getElementById("qpAgencyWrap").style.display = needsAgency ? "block" : "none";
+      showView("stepQuickProfile");
+    }
+
+    async function saveQuickGoogleProfile(e) {
+      e.preventDefault();
+      if (!pendingGoogleProfile) return;
+
+      pendingGoogleProfile.name = document.getElementById("qpName").value.trim();
+      pendingGoogleProfile.phone = document.getElementById("qpPhone").value.trim();
+      pendingGoogleProfile.agencyName = document.getElementById("qpAgency").value.trim();
+      const saved = saveCurrentUser(pendingGoogleProfile);
+
+      if (isFirebaseLive() && saved.uid) {
+        try {
+          await firebase.firestore().collection("users").doc(saved.uid).set(saved, { merge: true });
+        } catch (err) {
+          console.warn("Firestore profile save warning:", err);
+        }
+      }
+
+      pendingGoogleProfile = null;
+      redirectAfterAuth(saved.roles);
+    }
+
+    /* --- Primary Google Login Handler --- */
+    async function handleGoogleLogin() {
+      if (isFirebaseLive()) {
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const result = await firebase.auth().signInWithPopup(provider);
+          const u = result.user;
+          const docRef = firebase.firestore().collection("users").doc(u.uid);
+          const doc = await docRef.get();
+
+          let profile;
+          if (doc.exists) {
+            const existing = doc.data();
+            profile = {
+              ...existing,
+              uid: u.uid,
+              email: u.email || existing.email || "",
+              roles: Array.from(new Set([...(existing.roles || ["customer"]), ...selectedRoles]))
+            };
+          } else {
+            profile = {
+              uid: u.uid,
+              name: u.displayName || "",
+              email: u.email || "",
+              phone: "",
+              roles: [...selectedRoles],
+              createdAt: new Date().toISOString()
+            };
+          }
+
+          profile = applyAdminLock(profile);
+          if (!profile.phone || profile.phone.length < 10) {
+            openQuickProfileStep(profile);
+            return;
+          }
+
+          await docRef.set(profile, { merge: true });
+          const saved = saveCurrentUser(profile);
+          redirectAfterAuth(saved.roles);
+        } catch (err) {
+          alert("Google लॉगिन त्रुटी: " + err.message + "\n(WhatsApp ब्राउझरमध्ये असल्यास कृपया खालील ईमेल लॉगिन वापरा किंवा Chrome मध्ये उघडा.)");
+        }
+      } else {
+        // Demo Mode: खऱ्या Google Login सारखाच अनुभव (नाव व मोबाईल घेऊन डॅशबोर्ड उघडतो)
+        const demoEmail = prompt("डेमो टेस्टसाठी तुमचा Gmail आयडी टाका:", "user@gmail.com");
+        if (!demoEmail) return;
+        const profile = applyAdminLock({
+          uid: "demo-google-" + Date.now(),
+          name: "",
+          email: demoEmail.trim(),
+          phone: "",
+          roles: [...selectedRoles],
+          createdAt: new Date().toISOString()
+        });
+        openQuickProfileStep(profile);
+      }
+    }
+
+    /* --- Email Registration --- */
     async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
       const email = document.getElementById("regEmail").value.trim();
       const pass = document.getElementById("regPass").value;
-      const roles = [...document.querySelectorAll('input[name="regRoles"]:checked')].map(c => c.value);
-      if (!roles.length) roles.push("customer");
+      const roles = selectedRoles.length ? [...selectedRoles] : ["customer"];
 
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      let profile;
+      if (isFirebaseLive()) {
         try {
           const cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
-          const profile = { uid: cred.user.uid, name, phone, email, roles, createdAt: new Date().toISOString() };
+          profile = applyAdminLock({ uid: cred.user.uid, name, phone, email, roles, createdAt: new Date().toISOString() });
           await firebase.firestore().collection("users").doc(cred.user.uid).set(profile);
-          saveCurrentUser(profile);
         } catch (err) {
           alert("नोंदणी त्रुटी: " + err.message);
           return;
         }
       } else {
-        const profile = { uid: "demo-" + Date.now(), name, phone, email, roles, createdAt: new Date().toISOString() };
-        saveCurrentUser(profile);
+        profile = applyAdminLock({ uid: "demo-" + Date.now(), name, phone, email, roles, createdAt: new Date().toISOString() });
       }
 
+      const saved = saveCurrentUser(profile);
       alert("तुमचे सांगली प्रॉपर्टी हब खाते यशस्वीरीत्या तयार झाले आहे!");
-      redirectAfterAuth(roles);
+      redirectAfterAuth(saved.roles);
     }
 
+    /* --- Email Login --- */
     async function handleLogin(e) {
       e.preventDefault();
-      const id = document.getElementById("loginId").value.trim();
+      const email = document.getElementById("loginId").value.trim();
       const pass = document.getElementById("loginPass").value;
 
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      if (isFirebaseLive()) {
         try {
-          const cred = await firebase.auth().signInWithEmailAndPassword(id, pass);
-          const doc = await firebase.firestore().collection("users").doc(cred.user.uid).get();
-          const data = doc.exists ? doc.data() : { uid: cred.user.uid, email: id, roles: ["customer"] };
-          saveCurrentUser(data);
-          redirectAfterAuth(data.roles || ["customer"]);
+          const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
+          const docRef = firebase.firestore().collection("users").doc(cred.user.uid);
+          const doc = await docRef.get();
+          const existing = doc.exists ? doc.data() : { uid: cred.user.uid, email, roles: [] };
+          const merged = applyAdminLock({
+            ...existing,
+            email,
+            roles: Array.from(new Set([...(existing.roles || []), ...selectedRoles]))
+          });
+          await docRef.set(merged, { merge: true });
+          const saved = saveCurrentUser(merged);
+          redirectAfterAuth(saved.roles);
           return;
         } catch (err) {
           alert("लॉगिन अयशस्वी: " + err.message);
@@ -369,84 +887,29 @@
         }
       }
 
-      // Demo Mode Login (Email किंवा Mobile नुसार खाते तयार होते)
-      const isPhone = /^[0-9]{10}$/.test(id);
-      const defaultRoles = URL_PARAMS.get("role") === "landowner"
-        ? ["customer", "landowner"]
-        : ["customer", "builder"];
-
-      const demoUser = {
+      // Demo Mode Login (फक्त निवडलेल्या भूमिकांसाठीच प्रवेश — Admin साठी ईमेल मॅच आवश्यक)
+      const saved = saveCurrentUser({
         uid: "demo-user-" + Date.now(),
-        name: "सांगली वापरकर्ता",
-        email: isPhone ? "user@sanglipropertyhub.demo" : id,
-        phone: isPhone ? id : "9822000000",
-        roles: defaultRoles
-      };
-      saveCurrentUser(demoUser);
-      redirectAfterAuth(demoUser.roles);
-    }
-
-    async function handleGoogleLogin() {
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
-        try {
-          const provider = new firebase.auth.GoogleAuthProvider();
-          const result = await firebase.auth().signInWithPopup(provider);
-          const u = result.user;
-          const docRef = firebase.firestore().collection("users").doc(u.uid);
-          const doc = await docRef.get();
-          let profile;
-          if (doc.exists) {
-            profile = doc.data();
-          } else {
-            profile = {
-              uid: u.uid,
-              name: u.displayName || "Google User",
-              email: u.email || "",
-              phone: u.phoneNumber || "",
-              roles: ["customer"],
-              createdAt: new Date().toISOString()
-            };
-            await docRef.set(profile);
-          }
-          saveCurrentUser(profile);
-          redirectAfterAuth(profile.roles || ["customer"]);
-        } catch (err) {
-          alert("Google लॉगिन त्रुटी: " + err.message);
-        }
-      } else {
-        quickDemoLogin(["customer", "builder"]);
-      }
-    }
-
-    function quickDemoLogin(roles) {
-      const labelMap = {
-        super_admin: "सुपर अ‍ॅडमिन (Demo)",
-        builder: "कृष्णा रिअॅल्टी बिल्डर (Demo)",
-        landowner: "सुनील देशमुख — जमीन मालक (Demo)",
-        customer: "सांगली ग्राहक (Demo)"
-      };
-      const topRole = roles[roles.length - 1];
-      saveCurrentUser({
-        uid: "demo-" + topRole,
-        name: labelMap[topRole] || "डेमो युजर",
-        email: topRole + "@sanglipropertyhub.demo",
-        phone: "9822000001",
-        roles
+        name: email.split("@")[0] || "सांगली वापरकर्ता",
+        email: email,
+        phone: "",
+        roles: [...selectedRoles]
       });
-      redirectAfterAuth(roles);
+      redirectAfterAuth(saved.roles);
     }
 
     async function addRoleToCurrentUser(newRole) {
       const user = getCurrentUser();
       if (!user) return;
       user.roles = Array.from(new Set([...(user.roles || ["customer"]), newRole]));
-      saveCurrentUser(user);
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined" && user.uid) {
-        await firebase.firestore().collection("users").doc(user.uid).update({ roles: user.roles });
+      const saved = saveCurrentUser(user);
+      if (isFirebaseLive() && saved.uid) {
+        await firebase.firestore().collection("users").doc(saved.uid).set({ roles: saved.roles }, { merge: true });
       }
-      alert(`तुमच्या खात्यात '${newRole}' भूमिका यशस्वीरीत्या जोडली गेली आहे!`);
+      const meta = ROLE_META[newRole] || { label: newRole };
+      alert(`तुमच्या खात्यात '${meta.label}' भूमिका यशस्वीरीत्या जोडली गेली आहे!`);
       if (PENDING_REDIRECT && (NEED_ROLE === newRole || !NEED_ROLE)) {
-        redirectAfterAuth(user.roles);
+        redirectAfterAuth(saved.roles);
       } else {
         renderSessionView();
       }
@@ -455,7 +918,7 @@
     async function handleReset(e) {
       e.preventDefault();
       const email = document.getElementById("resetEmail").value.trim();
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      if (isFirebaseLive()) {
         try {
           await firebase.auth().sendPasswordResetEmail(email);
           alert("पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली आहे.");
@@ -463,34 +926,37 @@
           alert("त्रुटी: " + err.message);
         }
       } else {
-        alert(`डेमो मोड: ${email} साठी पासवर्ड रीसेट प्रक्रिया पूर्ण झाली.`);
+        alert(`डेमो मोड: ${email} साठी पासवर्ड रीसेट लिंक पाठवण्याची प्रक्रिया पूर्ण झाली.`);
       }
       e.target.reset();
     }
 
     async function logoutUser() {
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      if (isFirebaseLive()) {
         await firebase.auth().signOut();
       }
       localStorage.removeItem("sph_current_user");
+      selectedRoles = ["customer"];
       renderSessionView();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const role = URL_PARAMS.get("role");
+      const roleParam = URL_PARAMS.get("role");
       const user = getCurrentUser();
 
-      if (NEED_ROLE && user) {
-        const label = NEED_ROLE === "admin" ? "अ‍ॅडमिन (Admin)" : NEED_ROLE === "builder" ? "बिल्डर (Builder)" : "जमीन मालक (Landowner)";
-        showNotice(`ते पेज उघडण्यासाठी तुमच्या खात्यात <strong>${label}</strong> भूमिका असणे आवश्यक आहे. खालील बटणावरून भूमिका जोडा किंवा योग्य खात्याने लॉगिन करा.`);
-      } else if (PENDING_REDIRECT && !user) {
-        showNotice("हे डॅशबोर्ड उघडण्यासाठी कृपया आधी लॉगिन किंवा नोंदणी करा. लॉगिन होताच तुम्ही थेट त्या पेजवर पोहोचाल.");
+      if (roleParam && ROLE_META[roleParam] && roleParam !== "super_admin") {
+        selectedRoles = [roleParam];
+      } else if (NEED_ROLE && ROLE_META[NEED_ROLE] && NEED_ROLE !== "super_admin") {
+        selectedRoles = [NEED_ROLE];
       }
 
-      if (!user && (role === "builder" || role === "landowner") && !PENDING_REDIRECT) {
-        switchAuthTab("register");
-        if (role === "builder") document.getElementById("chkRoleBuilder").checked = true;
-        if (role === "landowner") document.getElementById("chkRoleOwner").checked = true;
+      if (NEED_ROLE && user) {
+        const label = NEED_ROLE === "admin"
+          ? "अधिकृत सुपर अ‍ॅडमिन"
+          : (ROLE_META[NEED_ROLE]?.label || NEED_ROLE);
+        showNotice(`ते पेज उघडण्यासाठी <strong>${label}</strong> परवानगी आवश्यक आहे. खालील बटणावरून भूमिका जोडा किंवा अधिकृत खात्याने लॉगिन करा.`);
+      } else if (PENDING_REDIRECT && !user) {
+        showNotice("हे डॅशबोर्ड उघडण्यासाठी कृपया आधी तुमची भूमिका निवडून लॉगिन करा.");
       }
 
       renderSessionView();
