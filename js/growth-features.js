@@ -1,5 +1,6 @@
 /* =========================================================
    Sangli Property Hub - Growth & Revenue Features Module
+   Theme: 3D HD Architectural Luxury (Obsidian + Champagne Gold)
    1) "मला प्रॉपर्टी हवी आहे" (Reverse Hot Lead Form)
    2) सांगली परिसर निहाय सरासरी दर तक्ता (Locality Price Trends)
    ========================================================= */
@@ -33,14 +34,17 @@
     const style = document.createElement("style");
     style.id = "sph-growth-css";
     style.textContent = `
-      /* Reverse Lead Card ("मला प्रॉपर्टी हवी आहे") */
+      /* --- 3D Luxury Reverse Lead Card ("मला प्रॉपर्टी हवी आहे") --- */
       .req-lead-card {
-        background: linear-gradient(135deg, #0D47A1 0%, #1565C0 100%);
-        border-radius: 16px;
-        padding: 18px;
-        color: #fff;
-        box-shadow: 0 8px 24px rgba(13, 71, 161, 0.16);
-        margin-bottom: 24px;
+        background:
+          radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.24) 0%, transparent 48%),
+          linear-gradient(135deg, #090D16 0%, #162032 58%, #2C1D07 100%);
+        border: 1.5px solid rgba(251, 191, 36, 0.55);
+        border-radius: 20px;
+        padding: 18px 16px;
+        color: #FFFFFF;
+        box-shadow: 0 16px 36px rgba(9, 13, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        margin-bottom: 26px;
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
@@ -49,162 +53,213 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #FFA000;
-        color: #1A2332;
+        background: linear-gradient(135deg, #FDE047, #F59E0B);
+        color: #090D16;
         font-size: 11px;
         font-weight: 800;
-        padding: 4px 10px;
+        padding: 4px 11px;
         border-radius: 20px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
       }
       .req-lead-info h3 {
         font-size: 19px;
         font-weight: 800;
-        line-height: 1.3;
-        margin-bottom: 6px;
+        line-height: 1.32;
+        color: #FFFFFF;
+        margin-bottom: 7px;
       }
       .req-lead-info p {
         font-size: 12.5px;
-        color: #E3F2FD;
-        margin-bottom: 10px;
+        color: #CBD5E1;
+        margin-bottom: 11px;
       }
       .req-lead-points {
         list-style: none;
         font-size: 12px;
-        color: #FFF8E1;
+        font-weight: 600;
+        color: #FDE68A;
       }
       .req-lead-points li {
-        margin-bottom: 5px;
+        margin-bottom: 6px;
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
       }
       .req-form-box {
         background: #FFFFFF;
-        color: #1A2332;
-        border-radius: 14px;
-        padding: 14px;
+        color: #090D16;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-top: 3px solid #D97706;
+        border-radius: 16px;
+        padding: 15px 14px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
       }
       .req-form-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-bottom: 8px;
+        gap: 9px;
+        margin-bottom: 9px;
       }
       .req-field {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 4px;
       }
       .req-field.full {
         grid-column: 1 / -1;
       }
       .req-field label {
         font-size: 11.5px;
-        font-weight: 700;
-        color: #5A6779;
+        font-weight: 800;
+        color: #334155;
       }
       .req-field input,
       .req-field select {
         width: 100%;
         padding: 9px 10px;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        background: #F4F7FB;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        background: #F8FAFC;
         font-size: 13px;
-        color: #1A2332;
+        font-weight: 600;
+        color: #090D16;
         outline: none;
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
       }
       .req-field input:focus,
       .req-field select:focus {
-        border-color: #1565C0;
-        background: #fff;
+        border-color: #D97706;
+        background: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
       }
       .req-success-box {
         display: none;
-        background: #E8F5E9;
-        border: 1px solid #A5D6A7;
-        border-radius: 10px;
+        background: #DCFCE7;
+        border: 1px solid #86EFAC;
+        border-left: 4px solid #15803D;
+        border-radius: 12px;
         padding: 12px;
-        margin-top: 10px;
+        margin-top: 12px;
         font-size: 12.5px;
-        color: #1B5E20;
+        color: #14532D;
       }
 
-      /* Locality Price Trends Table */
+      /* --- 3D Luxury Locality Price Trends Table --- */
       .trends-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 14px;
+        border-top: 3px solid #D97706;
+        border-radius: 18px;
         padding: 16px;
-        box-shadow: 0 2px 8px rgba(13, 71, 161, 0.06);
-        margin-bottom: 24px;
+        box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05), 0 12px 26px rgba(15, 23, 42, 0.08);
+        margin-bottom: 26px;
+      }
+      .trends-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .trends-header .section-title {
+        font-size: 15.5px;
+        min-width: 0;
+      }
+      .trends-header .view-all-link {
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .trends-tabs {
         display: flex;
         gap: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 13px;
         flex-wrap: wrap;
       }
       .trend-tab-btn {
-        border: 1px solid #E2E8F0;
-        background: #F4F7FB;
-        color: #5A6779;
-        padding: 7px 14px;
-        border-radius: 20px;
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        color: #475569;
+        padding: 8px 14px;
+        border-radius: 22px;
         font-size: 12.5px;
         font-weight: 800;
         cursor: pointer;
+        transition: all 0.2s ease;
       }
       .trend-tab-btn.active {
-        background: #1565C0;
-        color: #fff;
-        border-color: #1565C0;
+        background: linear-gradient(135deg, #1E293B, #090D16);
+        color: #FCD34D;
+        border-color: #D97706;
+        box-shadow: 0 4px 12px rgba(9, 13, 22, 0.22);
       }
       .trends-scroll {
         overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid #E2E8F0;
       }
       .trends-table {
         width: 100%;
         min-width: 540px;
         border-collapse: collapse;
         font-size: 12.5px;
+        background: #FFFFFF;
       }
       .trends-table th,
       .trends-table td {
-        padding: 10px;
+        padding: 11px 10px;
         border-bottom: 1px solid #E2E8F0;
         text-align: left;
       }
       .trends-table th {
-        background: #F4F7FB;
-        color: #0D47A1;
+        background: #0F172A;
+        color: #FDE68A;
         font-weight: 800;
+        font-size: 12px;
+      }
+      .trends-table tbody tr:hover {
+        background: #FFFBEB;
       }
       .trend-pill {
         display: inline-block;
-        padding: 3px 8px;
-        border-radius: 12px;
+        padding: 3px 9px;
+        border-radius: 14px;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 800;
+        white-space: nowrap;
       }
-      .trend-hot { background: #FFF3E0; color: #E65100; }
-      .trend-up { background: #E8F5E9; color: #2E7D32; }
-      .trend-steady { background: #E3F2FD; color: #1565C0; }
+      .trend-hot {
+        background: #FEF3C7;
+        color: #B45309;
+        border: 1px solid #FDE68A;
+      }
+      .trend-up {
+        background: #DCFCE7;
+        color: #15803D;
+        border: 1px solid #BBF7D0;
+      }
+      .trend-steady {
+        background: #F1F5F9;
+        color: #0F172A;
+        border: 1px solid #CBD5E1;
+      }
       .trends-note {
-        font-size: 11px;
-        color: #5A6779;
-        margin-top: 10px;
-        background: #FFF8E1;
-        padding: 8px 10px;
-        border-radius: 8px;
+        font-size: 11.5px;
+        color: #78350F;
+        margin-top: 12px;
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        border-left: 4px solid #D97706;
+        padding: 9px 11px;
+        border-radius: 10px;
       }
 
       @media (min-width: 768px) {
         .req-lead-card {
           grid-template-columns: 1fr 1.25fr;
           align-items: center;
-          padding: 22px;
+          padding: 24px;
         }
       }
     `;
@@ -234,13 +289,13 @@
 
     tbody.innerHTML = rows.map((r) => `
       <tr>
-        <td><strong>${r.area}</strong></td>
-        <td><strong style="color:#0D47A1;">${r.rate}</strong></td>
+        <td><strong style="color:#090D16;">${r.area}</strong></td>
+        <td><strong style="color:#0F172A;">${r.rate}</strong></td>
         <td><span class="trend-pill trend-${r.trendCls}">${r.trend}</span></td>
-        <td style="color:#2E7D32; font-weight:700;">${r.growth}</td>
+        <td style="color:#15803D; font-weight:800;">${r.growth}</td>
         <td>
           <a href="./pages/search.html?type=${typeParam}&loc=${encodeURIComponent(r.locKey)}"
-             style="color:#F57C00; font-weight:800; white-space:nowrap;">पहा →</a>
+             style="color:#B45309; font-weight:800; white-space:nowrap;">पहा →</a>
         </td>
       </tr>
     `).join("");
@@ -329,9 +384,9 @@
           <h3>मला प्रॉपर्टी हवी आहे! तुमची गरज सांगा, आम्ही योग्य पर्याय देऊ</h3>
           <p>वेगवेगळ्या साईट्सवर शोधण्यात वेळ घालवू नका. तुमचा परिसर आणि बजेट सांगा — सांगलीतील व्हेरिफाईड बिल्डर्स व थेट मालकांचे सर्वोत्तम पर्याय मिळवा.</p>
           <ul class="req-lead-points">
-            <li><i class="fa-solid fa-circle-check" style="color:#FFA000;"></i> फ्लॅट, रो-हाऊस, कलेक्टर NA प्लॉट किंवा शेतजमीन</li>
-            <li><i class="fa-solid fa-circle-check" style="color:#FFA000;"></i> तुमच्या संमतीनेच निवडक संबंधित बिल्डर्सशी संपर्क</li>
-            <li><i class="fa-solid fa-circle-check" style="color:#FFA000;"></i> होम लोन व कागदपत्र तपासणीसाठी मोफत मार्गदर्शन</li>
+            <li><i class="fa-solid fa-circle-check" style="color:#FCD34D;"></i> फ्लॅट, रो-हाऊस, कलेक्टर NA प्लॉट किंवा शेतजमीन</li>
+            <li><i class="fa-solid fa-circle-check" style="color:#FCD34D;"></i> तुमच्या संमतीनेच निवडक संबंधित बिल्डर्सशी संपर्क</li>
+            <li><i class="fa-solid fa-circle-check" style="color:#FCD34D;"></i> होम लोन व कागदपत्र तपासणीसाठी मोफत मार्गदर्शन</li>
           </ul>
         </div>
 
@@ -399,8 +454,8 @@
 
       <!-- FEATURE 2: सांगली परिसर निहाय सरासरी दर तक्ता (Locality Price Trends) -->
       <section class="trends-card" id="sangliPriceTrends">
-        <div class="section-header" style="margin-bottom:10px;">
-          <h3 class="section-title"><i class="fa-solid fa-chart-line"></i> सांगली जिल्हा परिसर निहाय सरासरी प्रॉपर्टी दर (2026)</h3>
+        <div class="trends-header">
+          <h3 class="section-title"><i class="fa-solid fa-chart-line"></i> सांगली जिल्हा सरासरी प्रॉपर्टी दर (2026)</h3>
           <a href="./pages/tools.html#pricesqft" class="view-all-link">दर कॅल्क्युलेटर →</a>
         </div>
 
@@ -439,4 +494,3 @@
 
   document.addEventListener("DOMContentLoaded", renderGrowthFeatures);
 })();
- 
