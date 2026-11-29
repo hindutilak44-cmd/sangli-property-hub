@@ -1,14 +1,42 @@
 /* =========================================================
    Sangli Property Hub - Shared UI Components
    Theme: 3D Executive Luxury (Obsidian + Champagne Gold)
-   Auto-loads Header, Bottom Nav, Footer, Compact WhatsApp Concierge
-   & Smart "+ Post Property" Direct Form Routing across ALL 18+ pages
+   - Auto-loads Header, Bottom Nav, Footer & Compact WhatsApp Concierge
+   - Syncs Support WhatsApp Number directly with Super Admin Settings
+   - Smart "+ Post Property" Modal for Builder, Landowner & Consultant
    ========================================================= */
 (function () {
-  const SPH_CONCIERGE_PHONE = "9423151668";
+  const DEFAULT_CONCIERGE_PHONE = "9423151668";
   const isSubPage = window.location.pathname.includes("/pages/");
   const root = isSubPage ? "../" : "./";
   const page = isSubPage ? "./" : "./pages/";
+
+  function getSupportPhone() {
+    try {
+      if (window.SPH_DB && typeof window.SPH_DB.getSiteSettings === "function") {
+        const s = window.SPH_DB.getSiteSettings();
+        if (s && s.waPhone && /^[0-9]{10}$/.test(String(s.waPhone).trim())) {
+          return String(s.waPhone).trim();
+        }
+      }
+      const raw = JSON.parse(localStorage.getItem("sph_site_settings") || "null");
+      if (raw && raw.waPhone && /^[0-9]{10}$/.test(String(raw.waPhone).trim())) {
+        return String(raw.waPhone).trim();
+      }
+    } catch (e) {}
+    return DEFAULT_CONCIERGE_PHONE;
+  }
+
+  function getActiveUser() {
+    try {
+      if (window.SPH_AUTH && typeof window.SPH_AUTH.getCurrentUser === "function") {
+        return window.SPH_AUTH.getCurrentUser();
+      }
+      return JSON.parse(localStorage.getItem("sph_current_user") || "null");
+    } catch (e) {
+      return null;
+    }
+  }
 
   function getActiveKey() {
     const p = window.location.pathname;
@@ -41,7 +69,7 @@
       .sph-post-modal-card {
         background: #FFFFFF;
         width: 100%;
-        max-width: 390px;
+        max-width: 400px;
         border-radius: 20px;
         border: 1px solid rgba(245, 158, 11, 0.45);
         border-top: 4px solid #D97706;
@@ -111,6 +139,11 @@
         color: #FFFFFF;
         border-color: rgba(255, 255, 255, 0.35);
       }
+      .sph-post-opt-icon.emerald {
+        background: linear-gradient(145deg, #16A34A, #15803D);
+        color: #FFFFFF;
+        border-color: rgba(255, 255, 255, 0.35);
+      }
       .sph-post-opt-btn strong {
         display: block;
         font-size: 14px;
@@ -151,6 +184,14 @@
             <small>कलेक्टर NA प्लॉट, फार्म प्लॉट, गुंठेवारी किंवा शेतजमीन</small>
           </div>
         </button>
+
+        <button class="sph-post-opt-btn" onclick="goToSphPostForm('consultant')">
+          <div class="sph-post-opt-icon emerald"><i class="fa-solid fa-handshake"></i></div>
+          <div>
+            <strong>प्रॉपर्टी कन्सल्टंट / एजंट लिस्टिंग</strong>
+            <small>ग्राहकांचे रिसेल फ्लॅट, प्लॉट, दुकान किंवा जमीन लिस्टिंग टाका</small>
+          </div>
+        </button>
       </div>
     `;
     modal.addEventListener("click", (ev) => {
@@ -165,11 +206,11 @@
 
   window.handlePostPropertyClick = function (e) {
     if (e) e.preventDefault();
-    const user = JSON.parse(localStorage.getItem("sph_current_user") || "null");
+    const user = getActiveUser();
 
-    // युजर लॉगिन नसेल तरच लॉगिन/नोंदणी पेज उघडा
+    // युजर लॉगिन नसेल तर थेट ४ ब्रॉड कार्ड्स असलेल्या auth.html वर पाठवा
     if (!user) {
-      window.location.href = `${page}auth.html?role=builder`;
+      window.location.href = `${page}auth.html`;
       return;
     }
 
@@ -178,16 +219,26 @@
     document.getElementById("sph-post-choice-modal")?.classList.add("open");
   };
 
-  window.goToSphPostForm = function (targetRole) {
-    const user = JSON.parse(localStorage.getItem("sph_current_user") || "null");
+  window.goToSphPostForm = async function (targetRole) {
+    const user = getActiveUser();
     if (user) {
       user.roles = Array.from(new Set([...(user.roles || ["customer"]), targetRole]));
       localStorage.setItem("sph_current_user", JSON.stringify(user));
+
+      if (window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined" && user.uid) {
+        try {
+          await firebase.firestore().collection("users").doc(user.uid).set({ roles: user.roles }, { merge: true });
+        } catch (err) {
+          console.warn("Role sync fallback:", err);
+        }
+      }
     }
     closeSphPostModal();
 
     if (targetRole === "landowner") {
       window.location.href = `${page}landowner-dashboard.html?action=add`;
+    } else if (targetRole === "consultant") {
+      window.location.href = `${page}builder-projects.html?role=consultant&action=add`;
     } else {
       window.location.href = `${page}builder-projects.html?action=add`;
     }
@@ -196,6 +247,7 @@
   function injectConciergeWidget() {
     if (document.getElementById("sph-wa-concierge")) return;
 
+    const supportPhone = getSupportPhone();
     const isPropertyPage = window.location.pathname.includes("property.html");
     const mobileBottomOffset = isPropertyPage ? "128px" : "74px";
 
@@ -306,17 +358,17 @@
         </div>
         <div class="sph-wa-body">
           <a class="sph-wa-opt" target="_blank"
-             href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला सांगली जिल्ह्यात फ्लॅट / NA प्लॉट शोधायला मदत हवी आहे.')}">
+             href="https://wa.me/91${supportPhone}?text=${encodeURIComponent('नमस्कार, मला सांगली जिल्ह्यात फ्लॅट / NA प्लॉट शोधायला मदत हवी आहे.')}">
             <span>🏡 फ्लॅट / प्लॉट शोधायला मदत हवी</span>
             <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
           <a class="sph-wa-opt" target="_blank"
-             href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला माझा प्रोजेक्ट / NA प्लॉट / जमीन Sangli Property Hub वर लिस्ट करायची आहे.')}">
+             href="https://wa.me/91${supportPhone}?text=${encodeURIComponent('नमस्कार, मला माझा प्रोजेक्ट / NA प्लॉट / जमीन Sangli Property Hub वर लिस्ट करायची आहे.')}">
             <span>🏗️ माझा प्रोजेक्ट / जमीन टाकायची आहे</span>
             <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
           <a class="sph-wa-opt" target="_blank"
-             href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला होम लोन किंवा प्रॉपर्टी जाहिरात पॅकेजबद्दल माहिती हवी आहे.')}">
+             href="https://wa.me/91${supportPhone}?text=${encodeURIComponent('नमस्कार, मला होम लोन किंवा प्रॉपर्टी जाहिरात पॅकेजबद्दल माहिती हवी आहे.')}">
             <span>🏦 होम लोन / जाहिरात पॅकेज माहिती</span>
             <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
@@ -384,7 +436,7 @@
               <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">
                 <i class="fa-solid fa-language"></i> EN
               </button>
-              <a href="${page}auth.html?role=builder" class="btn-post-mini" data-i18n="postProp" onclick="handlePostPropertyClick(event)">+ प्रॉपर्टी टाका</a>
+              <a href="${page}auth.html" class="btn-post-mini" data-i18n="postProp" onclick="handlePostPropertyClick(event)">+ प्रॉपर्टी टाका</a>
             </div>
           </div>
         </header>
@@ -415,6 +467,7 @@
                 <a href="${page}builder-profile.html?id=KR">व्हेरिफाईड बिल्डर्स डायरेक्टरी</a>
                 <a href="${page}auth.html?role=builder">बिल्डर नोंदणी (Builder Portal)</a>
                 <a href="${page}auth.html?role=landowner">जमीन मालक नोंदणी</a>
+                <a href="${page}auth.html?role=consultant">प्रॉपर्टी कन्सल्टंट नोंदणी</a>
                 <a href="${page}tools.html">15 फायनान्शियल कॅल्क्युलेटर्स</a>
                 <a href="${page}services.html">होम लोन व लोकल सेवा</a>
               </div>
