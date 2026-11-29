@@ -2,12 +2,22 @@
    Sangli Property Hub - Growth & Revenue Features Module
    Theme: 3D HD Architectural Luxury (Obsidian + Champagne Gold)
    1) "मला प्रॉपर्टी हवी आहे" (Reverse Hot Lead Form)
-   2) सांगली परिसर निहाय सरासरी दर तक्ता (Locality Price Trends)
+   2) सांगली परिसर निहाय सरासरी दर तक्ता (Auto-Synced with Admin)
    ========================================================= */
 (function () {
-  const SPH_SUPPORT_PHONE = "9423151668";
+  const DEFAULT_SUPPORT_PHONE = "9423151668";
 
-  // सांगली जिल्हा परिसर निहाय मार्गदर्शक सरासरी बाजारभाव (Admin मधून पुढे अपडेट करता येतील)
+  function getSupportPhone() {
+    try {
+      const settings = JSON.parse(localStorage.getItem("sph_site_settings") || "null");
+      if (settings && settings.waPhone && /^[0-9]{10}$/.test(settings.waPhone.trim())) {
+        return settings.waPhone.trim();
+      }
+    } catch (e) {}
+    return DEFAULT_SUPPORT_PHONE;
+  }
+
+  // सांगली जिल्हा परिसर निहाय डिफॉल्ट बाजारभाव (Admin मधून अपडेट केल्यास नवीन दर दिसतील)
   const SANGLI_PRICE_TRENDS = {
     flats: [
       { area: "विश्रामबाग (Vishrambag)", locKey: "Vishrambag", rate: "₹4,200 – ₹5,400 / Sq.Ft.", trend: "उच्च मागणी", trendCls: "hot", growth: "+9% वार्षिक" },
@@ -28,6 +38,16 @@
       { area: "विटा / तासगाव / पलूस", locKey: "Tasgaon", rate: "₹4.5 – ₹9.5 लाख / गुंठा", trend: "दीर्घकालीन गुंतवणूक", trendCls: "steady", growth: "+8% वार्षिक" }
     ]
   };
+
+  function getLivePriceTrends() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("sph_locality_rates") || "null");
+      if (saved && Array.isArray(saved.flats) && Array.isArray(saved.plots)) {
+        return saved;
+      }
+    } catch (e) {}
+    return SANGLI_PRICE_TRENDS;
+  }
 
   function injectGrowthStyles() {
     if (document.getElementById("sph-growth-css")) return;
@@ -270,7 +290,6 @@
     let mount = document.getElementById("sph-growth-root");
     if (mount) return mount;
 
-    // जर index.html मध्ये स्वतंत्र div नसेल तर मुख्य <main> मध्ये 5 व्या सेक्शननंतर आपोआप बसवा
     const mainEl = document.querySelector("main.container");
     if (!mainEl) return null;
     mount = document.createElement("div");
@@ -284,17 +303,18 @@
   function renderTrendsRows(mode) {
     const tbody = document.getElementById("sphTrendsBody");
     if (!tbody) return;
-    const rows = SANGLI_PRICE_TRENDS[mode] || SANGLI_PRICE_TRENDS.flats;
+    const liveRates = getLivePriceTrends();
+    const rows = liveRates[mode] || SANGLI_PRICE_TRENDS.flats;
     const typeParam = mode === "plots" ? "plot" : "flat";
 
     tbody.innerHTML = rows.map((r) => `
       <tr>
         <td><strong style="color:#090D16;">${r.area}</strong></td>
         <td><strong style="color:#0F172A;">${r.rate}</strong></td>
-        <td><span class="trend-pill trend-${r.trendCls}">${r.trend}</span></td>
+        <td><span class="trend-pill trend-${r.trendCls || 'up'}">${r.trend}</span></td>
         <td style="color:#15803D; font-weight:800;">${r.growth}</td>
         <td>
-          <a href="./pages/search.html?type=${typeParam}&loc=${encodeURIComponent(r.locKey)}"
+          <a href="./pages/search.html?type=${typeParam}&loc=${encodeURIComponent(r.locKey || r.area)}"
              style="color:#B45309; font-weight:800; white-space:nowrap;">पहा →</a>
         </td>
       </tr>
@@ -328,7 +348,7 @@
     revList.unshift(payload);
     localStorage.setItem("sph_reverse_leads", JSON.stringify(revList));
 
-    // 2. Also mirror into shared Service Enquiries so Admin & Customer Dashboard show it immediately
+    // 2. Mirror into shared Service Enquiries
     const srvList = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
     srvList.unshift({
       ...payload,
@@ -337,7 +357,7 @@
     localStorage.setItem("sph_service_enquiries", JSON.stringify(srvList));
 
     // 3. Save to Firestore when Live
-    if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+    if (window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
       try {
         await firebase.firestore().collection("reverse_leads").add(payload);
       } catch (err) {
@@ -345,6 +365,7 @@
       }
     }
 
+    const supportPhone = getSupportPhone();
     const waText = encodeURIComponent(
       `🏡 *मला प्रॉपर्टी हवी आहे (Sangli Property Hub)*\n` +
       `🆔 Req ID: ${payload.id}\n` +
@@ -362,7 +383,7 @@
       <strong><i class="fa-solid fa-circle-check"></i> धन्यवाद ${payload.customerName}! तुमची गरज (${payload.id}) नोंदवली गेली आहे.</strong><br/>
       तुमच्या बजेटनुसार योग्य फ्लॅट/प्लॉट पर्याय लवकरच पाठवले जातील.
       <div style="margin-top:8px;">
-        <a href="https://wa.me/91${SPH_SUPPORT_PHONE}?text=${waText}" target="_blank"
+        <a href="https://wa.me/91${supportPhone}?text=${waText}" target="_blank"
            class="btn-action btn-wa" style="padding:8px 12px; display:inline-flex;">
           <i class="fa-brands fa-whatsapp"></i> थेट WhatsApp वरही पाठवा
         </a>
