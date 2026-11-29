@@ -9,29 +9,108 @@
   <link rel="stylesheet" href="../css/dashboard.css" />
   <style>
     .admin-role-bar {
-      background: #0F1E36;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #090D16 0%, #162032 65%, #2C1D07 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 14px;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       font-size: 12.5px;
+      box-shadow: 0 10px 24px rgba(9, 13, 22, 0.22);
     }
     .admin-role-bar select {
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: none;
-      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      background: #0F172A;
+      color: #FDE68A;
+      font-weight: 800;
       font-size: 12px;
+      outline: none;
+    }
+    .quick-jump-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .quick-jump-strip::-webkit-scrollbar { display: none; }
+    .qjump-pill {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .qjump-pill:hover {
+      border-color: #D97706;
+      background: #FFFBEB;
+      color: #92400E;
     }
     .export-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+    }
+    .rate-mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .rate-tab-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rate-tab-btn.active {
+      background: linear-gradient(135deg, #1E293B, #090D16);
+      color: #FCD34D;
+      border-color: #D97706;
+    }
+    .inline-edit-input {
+      width: 100%;
+      min-width: 130px;
+      padding: 6px 8px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #F8FAFC;
+    }
+    .inline-edit-input:focus {
+      border-color: #D97706;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .partner-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      background: #F8FAFC;
+      margin-bottom: 9px;
+      font-size: 12.5px;
     }
   </style>
 </head>
@@ -42,29 +121,40 @@
   <!-- Admin Portal Navigation -->
   <div class="portal-nav">
     <div class="container portal-nav-inner">
-      <a href="./admin-dashboard.html" class="pnav-link active"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन डॅशबोर्ड & KYC</a>
+      <a href="./admin-dashboard.html" class="pnav-link active"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन कंट्रोल रूम</a>
       <a href="./admin-approvals.html" class="pnav-link"><i class="fa-solid fa-clipboard-check"></i> प्रोजेक्ट मंजुरी & Audit</a>
-      <a href="./admin-monetization.html" class="pnav-link"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती, प्लॅन्स & दर</a>
+      <a href="./admin-monetization.html" class="pnav-link"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती & प्लॅन्स</a>
       <a href="../index.html" class="pnav-link"><i class="fa-solid fa-globe"></i> लाईव्ह साईट पहा</a>
     </div>
   </div>
 
   <main class="container">
 
-    <!-- Role Switcher (Access Level Simulation + Server-side Rule Guide) -->
+    <!-- Role Switcher Bar -->
     <div class="admin-role-bar">
       <div>
-        <i class="fa-solid fa-user-shield" style="color:var(--gold);"></i>
-        <strong>सुपर अ‍ॅडमिन कंट्रोल रूम</strong> — भूमिका (Role Permissions):
+        <i class="fa-solid fa-crown" style="color:#FCD34D;"></i>
+        <strong>सुपर अ‍ॅडमिन कंट्रोल रूम</strong> — भूमिका (View Permissions):
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <select id="adminRoleView" onchange="applyAdminRoleView()">
           <option value="super_admin">Super Admin (सर्व अधिकार)</option>
-          <option value="property_moderator">Property Moderator (फक्त प्रोजेक्ट मंजुरी)</option>
-          <option value="finance_admin">Finance Admin (फक्त पेमेंट्स व महसूल)</option>
-          <option value="support_admin">Support Admin (तक्रारी व युजर मदत)</option>
+          <option value="property_moderator">Property Moderator (प्रोजेक्ट & KYC)</option>
+          <option value="finance_admin">Finance Admin (प्लॅन्स & महसूल)</option>
+          <option value="support_admin">Support Admin (लीड्स & युजर मदत)</option>
         </select>
       </div>
+    </div>
+
+    <!-- Quick Jump Pills for Mobile -->
+    <div class="quick-jump-strip">
+      <a href="#secHotLeads" class="qjump-pill">🔥 Hot Buyer Leads</a>
+      <a href="#secRates" class="qjump-pill">📊 परिसर दर तक्ता</a>
+      <a href="#secPlanActivate" class="qjump-pill">💳 बिल्डर प्लॅन अ‍ॅक्टिव्हेट</a>
+      <a href="#secKyc" class="qjump-pill">✅ बिल्डर KYC</a>
+      <a href="#secUsers" class="qjump-pill">👥 युजर्स & कन्सल्टंट</a>
+      <a href="#secPartners" class="qjump-pill">🤝 सर्व्हिस पार्टनर</a>
+      <a href="#secSettings" class="qjump-pill">⚙️ साईट सेटिंग्ज</a>
     </div>
 
     <!-- Master KPI Overview -->
@@ -75,19 +165,19 @@
         <div class="kpi-sub" id="adKpiPending">0 मंजुरी प्रलंबित</div>
       </div>
       <div class="kpi-card gold">
-        <div class="kpi-head"><span>नोंदणीकृत युजर्स (All Roles)</span><i class="fa-solid fa-users"></i></div>
+        <div class="kpi-head"><span>नोंदणीकृत युजर्स</span><i class="fa-solid fa-users"></i></div>
         <div class="kpi-val" id="adKpiUsers">0</div>
-        <div class="kpi-sub">Customer + Builder + Landowner</div>
+        <div class="kpi-sub">Buyer • Builder • Owner • Consultant</div>
       </div>
       <div class="kpi-card green">
-        <div class="kpi-head"><span>एकूण लीड्स व चौकशा</span><i class="fa-solid fa-phone-volume"></i></div>
+        <div class="kpi-head"><span>एकूण लीड्स (Hot + Prop)</span><i class="fa-solid fa-phone-volume"></i></div>
         <div class="kpi-val" id="adKpiLeads">0</div>
-        <div class="kpi-sub">प्रॉपर्टी + होम लोन लीड्स</div>
+        <div class="kpi-sub" id="adKpiHotSub">0 Hot Buyer गरजा</div>
       </div>
       <div class="kpi-card gold">
         <div class="kpi-head"><span>एकूण कमाई (Revenue)</span><i class="fa-solid fa-indian-rupee-sign"></i></div>
         <div class="kpi-val" id="adKpiRev">₹0</div>
-        <div class="kpi-sub">Subscriptions + Ads</div>
+        <div class="kpi-sub">Subscriptions + Ads + UPI</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-head"><span>KYC प्रलंबित</span><i class="fa-solid fa-id-card"></i></div>
@@ -107,14 +197,135 @@
         <h3><i class="fa-solid fa-file-csv"></i> डेटा एक्स्पोर्ट व रिपोर्ट्स (Excel / CSV Download)</h3>
       </div>
       <div class="export-row">
-        <button class="btn-action btn-call" style="padding:9px 14px;" onclick="exportCSV('properties')"><i class="fa-solid fa-download"></i> सर्व प्रॉपर्टीज CSV</button>
-        <button class="btn-action btn-wa" style="padding:9px 14px;" onclick="exportCSV('leads')"><i class="fa-solid fa-download"></i> ग्राहक लीड्स CSV</button>
-        <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="exportCSV('users')"><i class="fa-solid fa-download"></i> युजर्स व बिल्डर्स CSV</button>
-        <button class="btn-pill save-search" onclick="exportCSV('invoices')"><i class="fa-solid fa-download"></i> पेमेंट व महसूल CSV</button>
+        <button class="btn-action btn-call" style="padding:9px 13px;" onclick="exportCSV('properties')"><i class="fa-solid fa-download"></i> प्रॉपर्टीज CSV</button>
+        <button class="btn-action btn-wa" style="padding:9px 13px;" onclick="exportCSV('reverse_leads')"><i class="fa-solid fa-download"></i> Hot Buyer Leads CSV</button>
+        <button class="btn-action btn-enquire" style="padding:9px 13px;" onclick="exportCSV('leads')"><i class="fa-solid fa-download"></i> प्रॉपर्टी चौकशा CSV</button>
+        <button class="btn-pill" onclick="exportCSV('users')"><i class="fa-solid fa-download"></i> युजर्स CSV</button>
+        <button class="btn-pill" onclick="exportCSV('invoices')"><i class="fa-solid fa-download"></i> महसूल CSV</button>
       </div>
     </section>
 
-    <!-- Builder KYC Verification Queue -->
+    <!-- 1. NEW: Hot Reverse Buyer Leads ("मला प्रॉपर्टी हवी आहे") -->
+    <section class="dash-card" id="secHotLeads">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-fire"></i> "मला प्रॉपर्टी हवी आहे" — Hot Buyer Leads</h3>
+        <span class="pill-status pill-pending" id="hotLeadsCountPill">0 Leads</span>
+      </div>
+      <div class="table-scroll">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>ग्राहक व संपर्क</th>
+              <th>गरज (प्रकार व परिसर)</th>
+              <th>बजेट व अपेक्षा</th>
+              <th>स्थिती (Status)</th>
+              <th>बिल्डरला पाठवा</th>
+            </tr>
+          </thead>
+          <tbody id="hotLeadsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. NEW: Sangli Locality Price Trends Manager (दर तक्ता कंट्रोल) -->
+    <section class="dash-card" id="secRates">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-chart-line"></i> सांगली परिसर दर तक्ता मॅनेजर (Locality Rates Control)</h3>
+        <button type="button" class="btn-pill" onclick="resetDefaultRates()"><i class="fa-solid fa-rotate-left"></i> डिफॉल्ट दर</button>
+      </div>
+
+      <div class="rate-mode-tabs">
+        <button type="button" class="rate-tab-btn active" id="btnRateFlats" onclick="switchAdminRateTab('flats')">🏢 फ्लॅट्स (प्रति Sq.Ft.)</button>
+        <button type="button" class="rate-tab-btn" id="btnRatePlots" onclick="switchAdminRateTab('plots')">🗺️ NA प्लॉट्स (प्रति गुंठा)</button>
+      </div>
+
+      <div class="table-scroll" style="margin-bottom:14px;">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>परिसर / शहर</th>
+              <th>सरासरी बाजारभाव (Rate)</th>
+              <th>बाजारपेठ स्थिती</th>
+              <th>वार्षिक वाढ</th>
+              <th>कृती</th>
+            </tr>
+          </thead>
+          <tbody id="adminRatesBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Add New Locality Rate Form -->
+      <form onsubmit="addNewLocalityRate(event)" style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:12px;">
+        <strong style="font-size:12.5px; color:#78350F; display:block; margin-bottom:8px;">+ नवीन परिसर / दर जोडा:</strong>
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label>परिसर / शहर नाव *</label>
+            <input type="text" id="newRateArea" required placeholder="उदा. माधवनगर / पलूस" />
+          </div>
+          <div class="dash-field">
+            <label>सरासरी दर *</label>
+            <input type="text" id="newRateVal" required placeholder="उदा. ₹3,500 – ₹4,200 / Sq.Ft." />
+          </div>
+          <div class="dash-field">
+            <label>बाजारपेठ स्थिती *</label>
+            <input type="text" id="newRateTrend" required placeholder="उदा. वेगाने वाढणारा" />
+          </div>
+          <div class="dash-field">
+            <label>वार्षिक वाढ *</label>
+            <input type="text" id="newRateGrowth" required placeholder="उदा. +10% वार्षिक" />
+          </div>
+        </div>
+        <button type="submit" class="btn-search-main" style="margin-top:10px; padding:10px;">
+          <i class="fa-solid fa-plus"></i> दर तक्त्यात जोडा व सेव्ह करा
+        </button>
+      </form>
+    </section>
+
+    <!-- 3. NEW: Manual Builder Plan & UPI Payment Activation -->
+    <section class="dash-card" id="secPlanActivate">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-crown"></i> मॅन्युअल बिल्डर / कन्सल्टंट प्लॅन अ‍ॅक्टिव्हेशन (UPI / Cash)</h3>
+      </div>
+      <form onsubmit="activateManualBuilderPlan(event)">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label>बिल्डर / कंपनीचे नाव *</label>
+            <input type="text" id="mpCompany" required placeholder="उदा. कृष्णा रिअॅल्टी ग्रुप" />
+          </div>
+          <div class="dash-field">
+            <label>बिल्डर मोबाईल नंबर *</label>
+            <input type="tel" id="mpPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+          </div>
+          <div class="dash-field">
+            <label>प्लॅन निवडा *</label>
+            <select id="mpPlanName" onchange="autoFillPlanAmount()">
+              <option value="Starter Builder Plan|999|30">Starter Plan — ₹999 (30 दिवस)</option>
+              <option value="Growth Builder Plan|2499|90" selected>Growth Plan — ₹2,499 (90 दिवस)</option>
+              <option value="Pro VIP Builder Plan|4999|180">Pro VIP Plan — ₹4,999 (180 दिवस)</option>
+              <option value="Annual Partner Plan|8999|365">Annual Partner — ₹8,999 (365 दिवस)</option>
+              <option value="Homepage Launch Ad Pack|1999|15">Launch Ad + Reel Pack — ₹1,999 (15 दिवस)</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label>प्राप्त रक्कम (₹) *</label>
+            <input type="number" id="mpAmount" value="2499" required min="0" />
+          </div>
+          <div class="dash-field">
+            <label>वैधता (दिवस) *</label>
+            <input type="number" id="mpDays" value="90" required min="1" />
+          </div>
+          <div class="dash-field">
+            <label>UPI UTR / पेमेंट संदर्भ क्रमांक</label>
+            <input type="text" id="mpRef" placeholder="उदा. UPI-4321987654 किंवा Cash" />
+          </div>
+        </div>
+        <button type="submit" class="btn-search-main" style="margin-top:12px;">
+          <i class="fa-solid fa-bolt"></i> प्लॅन अ‍ॅक्टिव्हेट करा व पावती नोंदवा
+        </button>
+      </form>
+    </section>
+
+    <!-- 4. Builder KYC Verification Queue -->
     <section class="dash-card" id="secKyc">
       <div class="dash-card-head">
         <h3><i class="fa-solid fa-certificate"></i> बिल्डर KYC पडताळणी (Verified Badge नियंत्रण)</h3>
@@ -135,10 +346,10 @@
       </div>
     </section>
 
-    <!-- User & Role Management -->
+    <!-- 5. User, Consultant & Staff Role Management -->
     <section class="dash-card" id="secUsers">
       <div class="dash-card-head">
-        <h3><i class="fa-solid fa-users-gear"></i> युजर व स्टाफ रोल व्यवस्थापन (User Management)</h3>
+        <h3><i class="fa-solid fa-users-gear"></i> युजर, कन्सल्टंट व स्टाफ रोल व्यवस्थापन</h3>
       </div>
       <div class="table-scroll">
         <table class="dash-table">
@@ -155,12 +366,69 @@
       </div>
     </section>
 
-    <!-- Local Service Partner Requests -->
+    <!-- 6. Local Service Partner Requests & Quick Add -->
     <section class="dash-card" id="secPartners">
       <div class="dash-card-head">
-        <h3><i class="fa-solid fa-handshake"></i> लोकल सर्व्हिस पार्टनर विनंत्या (Services Directory)</h3>
+        <h3><i class="fa-solid fa-handshake"></i> लोकल सर्व्हिस पार्टनर व्यवस्थापन (Services Directory)</h3>
       </div>
-      <div id="partnerRequestsList"></div>
+      <div id="partnerRequestsList" style="margin-bottom:14px;"></div>
+
+      <form onsubmit="addServicePartnerByAdmin(event)" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px;">
+        <strong style="font-size:12.5px; color:#0F172A; display:block; margin-bottom:8px;">+ नवीन लोकल सर्व्हिस पार्टनर थेट जोडा (बँक / वकील / आर्किटेक्ट / इंटेरिअर):</strong>
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label>पार्टनर / संस्थेचे नाव *</label>
+            <input type="text" id="spName" required placeholder="उदा. अ‍ॅड. संजय कुलकर्णी" />
+          </div>
+          <div class="dash-field">
+            <label>सेवा प्रकार *</label>
+            <select id="spCat">
+              <option value="Home Loan / Bank">होम लोन / बँक</option>
+              <option value="Legal / Property Lawyer">प्रॉपर्टी वकील / टायटल सर्च</option>
+              <option value="Architect / Civil Engineer">आर्किटेक्ट / प्लॅनिंग</option>
+              <option value="Interior Designer">इंटेरिअर डिझायनर</option>
+              <option value="Vastu Consultant">वास्तुशास्त्र सल्लागार</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label>मोबाईल नंबर *</label>
+            <input type="tel" id="spPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+          </div>
+          <div class="dash-field">
+            <label>शहर / परिसर *</label>
+            <input type="text" id="spCity" required placeholder="उदा. विश्रामबाग, सांगली" />
+          </div>
+        </div>
+        <button type="submit" class="btn-action btn-enquire" style="width:100%; padding:10px; margin-top:10px;">
+          <i class="fa-solid fa-circle-plus"></i> सर्व्हिस पार्टनर मंजूर करून जोडा
+        </button>
+      </form>
+    </section>
+
+    <!-- 7. NEW: Global Site Settings (No-Code Support & Banner Control) -->
+    <section class="dash-card" id="secSettings">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-sliders"></i> ग्लोबल साईट सेटिंग्ज (WhatsApp व ऑफर नियंत्रण)</h3>
+      </div>
+      <form onsubmit="saveGlobalSiteSettings(event)">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label>सपोर्ट / Concierge WhatsApp नंबर (10 अंकी) *</label>
+            <input type="tel" id="setWaPhone" pattern="[0-9]{10}" required placeholder="9423151668" />
+          </div>
+          <div class="dash-field">
+            <label>अ‍ॅडमिन संपर्क ईमेल</label>
+            <input type="email" id="setEmail" placeholder="support@sanglipropertyhub.com" />
+          </div>
+          <div class="dash-field full">
+            <label>होमपेज खास सूचना / ऑफर टिकर मेसेज</label>
+            <input type="text" id="setAnnouncement" placeholder="उदा. सांगली जिल्ह्यातील नवीन NA लेआउट्स व RERA फ्लॅट्सवर खास लॉन्च ऑफर्स!" />
+          </div>
+        </div>
+        <button type="submit" class="btn-search-main" style="margin-top:12px;">
+          <i class="fa-solid fa-floppy-disk"></i> ग्लोबल सेटिंग्ज सेव्ह करा
+        </button>
+      </form>
     </section>
 
   </main>
@@ -177,6 +445,29 @@
   <script src="../js/components.js"></script>
 
   <script>
+    const DEFAULT_LOCALITY_RATES = {
+      flats: [
+        { area: "विश्रामबाग (Vishrambag)", locKey: "Vishrambag", rate: "₹4,200 – ₹5,400 / Sq.Ft.", trend: "उच्च मागणी", trendCls: "hot", growth: "+9% वार्षिक" },
+        { area: "धामणी रोड (Dhamni Road)", locKey: "Dhamni", rate: "₹4,000 – ₹5,200 / Sq.Ft.", trend: "प्रीमियम झोन", trendCls: "hot", growth: "+11% वार्षिक" },
+        { area: "विजयनगर (Vijaynagar)", locKey: "Vijaynagar", rate: "₹3,600 – ₹4,500 / Sq.Ft.", trend: "वेगाने वाढणारा", trendCls: "up", growth: "+8% वार्षिक" },
+        { area: "कुपवाड / MIDC परिसर", locKey: "Kupwad", rate: "₹3,100 – ₹3,900 / Sq.Ft.", trend: "बजेट फ्रेंडली", trendCls: "steady", growth: "+7% वार्षिक" },
+        { area: "मिरज शहर (Miraj)", locKey: "Miraj", rate: "₹3,400 – ₹4,400 / Sq.Ft.", trend: "मेडिकल हब मागणी", trendCls: "up", growth: "+8% वार्षिक" },
+        { area: "इस्लामपूर (Islampur)", locKey: "Islampur", rate: "₹3,000 – ₹3,900 / Sq.Ft.", trend: "वेगाने वाढणारा", trendCls: "up", growth: "+9% वार्षिक" },
+        { area: "विटा व तासगाव", locKey: "Vita", rate: "₹2,700 – ₹3,500 / Sq.Ft.", trend: "स्थिर वाढ", trendCls: "steady", growth: "+6% वार्षिक" }
+      ],
+      plots: [
+        { area: "विश्रामबाग परिसर (NA)", locKey: "Vishrambag", rate: "₹18 – ₹32 लाख / गुंठा", trend: "उच्च मागणी", trendCls: "hot", growth: "+12% वार्षिक" },
+        { area: "धामणी रोड (Collector NA)", locKey: "Dhamni", rate: "₹12 – ₹22 लाख / गुंठा", trend: "हॉट गुंतवणूक", trendCls: "hot", growth: "+14% वार्षिक" },
+        { area: "विजयनगर / संजयनगर", locKey: "Vijaynagar", rate: "₹10 – ₹18 लाख / गुंठा", trend: "वेगाने वाढणारा", trendCls: "up", growth: "+10% वार्षिक" },
+        { area: "कुपवाड-बामणोली रोड", locKey: "Kupwad", rate: "₹6.5 – ₹12 लाख / गुंठा", trend: "बजेट NA प्लॉट्स", trendCls: "up", growth: "+11% वार्षिक" },
+        { area: "मिरज-कुपवाड व पंढरपूर रोड", locKey: "Miraj", rate: "₹7.5 – ₹15 लाख / गुंठा", trend: "उत्तम कनेक्टिव्हिटी", trendCls: "up", growth: "+9% वार्षिक" },
+        { area: "इस्लामपूर (NH-48 जवळ)", locKey: "Islampur", rate: "₹7 – ₹14 लाख / गुंठा", trend: "हायवे ग्रोथ", trendCls: "hot", growth: "+12% वार्षिक" },
+        { area: "विटा / तासगाव / पलूस", locKey: "Tasgaon", rate: "₹4.5 – ₹9.5 लाख / गुंठा", trend: "दीर्घकालीन गुंतवणूक", trendCls: "steady", growth: "+8% वार्षिक" }
+      ]
+    };
+
+    let currentRateTab = "flats";
+
     function logAdminAudit(action, target, details) {
       const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
       const role = document.getElementById("adminRoleView")?.value || "super_admin";
@@ -190,20 +481,229 @@
       localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 100)));
     }
 
+    /* --- 1. Users Management (Auto-syncs current logged-in user + Consultant role) --- */
     function getAdminUsers() {
       let users = JSON.parse(localStorage.getItem("sph_admin_users") || "null");
       if (!users) {
         users = [
           { uid: "USR-01", name: "विजय पाटील (कृष्णा रिअॅल्टी)", phone: "9822000001", email: "krishna@builder.in", roles: ["customer", "builder"], status: "Active" },
           { uid: "USR-02", name: "सुनील देशमुख", phone: "9822000004", email: "sunil@land.in", roles: ["customer", "landowner"], status: "Active" },
-          { uid: "USR-03", name: "अजित पाटील", phone: "9822112233", email: "ajit@gmail.com", roles: ["customer"], status: "Active" },
+          { uid: "USR-03", name: "प्रशांत जाधव (प्रॉपर्टी कन्सल्टंट)", phone: "9822554433", email: "prashant@consultant.in", roles: ["customer", "consultant"], status: "Active" },
           { uid: "USR-04", name: "सांगली स्टाफ मॉडरेटर", phone: "9822000099", email: "mod@sph.in", roles: ["property_moderator"], status: "Active" }
         ];
-        localStorage.setItem("sph_admin_users", JSON.stringify(users));
       }
+      const curr = JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (curr && curr.email && !users.some(u => (u.email || "").toLowerCase() === curr.email.toLowerCase())) {
+        users.unshift({
+          uid: curr.uid || "USR-" + Date.now(),
+          name: curr.name || "नोंदणीकृत युजर",
+          phone: curr.phone || "-",
+          email: curr.email,
+          roles: curr.roles || ["customer"],
+          status: "Active"
+        });
+      }
+      localStorage.setItem("sph_admin_users", JSON.stringify(users));
       return users;
     }
 
+    function toggleUserBlock(uid) {
+      const users = getAdminUsers();
+      const u = users.find(x => x.uid === uid);
+      if (!u) return;
+      u.status = u.status === "Active" ? "Suspended" : "Active";
+      localStorage.setItem("sph_admin_users", JSON.stringify(users));
+      logAdminAudit("USER_STATUS", u.name, `Account changed to ${u.status}`);
+      renderAdminDashboard();
+    }
+
+    function assignStaffRole(uid, newRole) {
+      if (!newRole) return;
+      const users = getAdminUsers();
+      const u = users.find(x => x.uid === uid);
+      if (!u) return;
+      if (!u.roles.includes(newRole)) u.roles.push(newRole);
+      localStorage.setItem("sph_admin_users", JSON.stringify(users));
+      logAdminAudit("ROLE_ASSIGNED", u.name, `Added role: ${newRole}`);
+      renderAdminDashboard();
+    }
+
+    /* --- 2. Hot Reverse Buyer Leads --- */
+    function getReverseLeads() {
+      return JSON.parse(localStorage.getItem("sph_reverse_leads") || "[]");
+    }
+
+    function updateHotLeadStatus(id, newStatus) {
+      const list = getReverseLeads();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      localStorage.setItem("sph_reverse_leads", JSON.stringify(list));
+      logAdminAudit("HOT_LEAD_STATUS", id, `Status changed to ${newStatus}`);
+      renderAdminDashboard();
+    }
+
+    function forwardHotLeadWhatsApp(id) {
+      const item = getReverseLeads().find(x => x.id === id);
+      if (!item) return;
+      const builderPhone = prompt("ज्या बिल्डर / कन्सल्टंटला ही लीड पाठवायची आहे त्याचा 10 अंकी WhatsApp नंबर टाका:", "");
+      if (!builderPhone || !/^[0-9]{10}$/.test(builderPhone.trim())) {
+        alert("कृपया योग्य 10 अंकी मोबाईल नंबर टाका.");
+        return;
+      }
+      const msg = encodeURIComponent(
+        `🔥 *Verified Buyer Lead — Sangli Property Hub*\n` +
+        `🆔 Lead ID: ${item.id}\n` +
+        `👤 ग्राहक: ${item.customerName}\n` +
+        `📱 मोबाईल: ${item.phone}\n` +
+        `🏠 गरज: ${item.propertyType}\n` +
+        `📍 परिसर: ${item.talukaArea}\n` +
+        `💰 बजेट: ${item.budget}\n` +
+        `📝 तपशील: ${item.details || "थेट संपर्क साधा"}`
+      );
+      updateHotLeadStatus(id, "Forwarded");
+      window.open(`https://wa.me/91${builderPhone.trim()}?text=${msg}`, "_blank");
+    }
+
+    /* --- 3. Locality Price Trends Manager --- */
+    function getLocalityRates() {
+      const saved = JSON.parse(localStorage.getItem("sph_locality_rates") || "null");
+      if (saved && saved.flats && saved.plots) return saved;
+      localStorage.setItem("sph_locality_rates", JSON.stringify(DEFAULT_LOCALITY_RATES));
+      return JSON.parse(JSON.stringify(DEFAULT_LOCALITY_RATES));
+    }
+
+    function switchAdminRateTab(mode) {
+      currentRateTab = mode;
+      document.getElementById("btnRateFlats").classList.toggle("active", mode === "flats");
+      document.getElementById("btnRatePlots").classList.toggle("active", mode === "plots");
+      renderRatesTable();
+    }
+
+    function renderRatesTable() {
+      const data = getLocalityRates();
+      const rows = data[currentRateTab] || [];
+      document.getElementById("adminRatesBody").innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td><input class="inline-edit-input" id="rt_area_${idx}" value="${r.area}" /></td>
+          <td><input class="inline-edit-input" id="rt_val_${idx}" value="${r.rate}" /></td>
+          <td><input class="inline-edit-input" id="rt_trend_${idx}" value="${r.trend}" /></td>
+          <td><input class="inline-edit-input" style="min-width:95px;" id="rt_gr_${idx}" value="${r.growth}" /></td>
+          <td>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn-action btn-wa" style="padding:6px 9px;" onclick="saveSingleRateRow(${idx})">सेव्ह</button>
+              <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 9px;" onclick="deleteRateRow(${idx})">✕</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function saveSingleRateRow(idx) {
+      const data = getLocalityRates();
+      const row = data[currentRateTab][idx];
+      if (!row) return;
+      row.area = document.getElementById(`rt_area_${idx}`).value.trim() || row.area;
+      row.rate = document.getElementById(`rt_val_${idx}`).value.trim() || row.rate;
+      row.trend = document.getElementById(`rt_trend_${idx}`).value.trim() || row.trend;
+      row.growth = document.getElementById(`rt_gr_${idx}`).value.trim() || row.growth;
+      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      logAdminAudit("RATE_UPDATED", row.area, `${currentRateTab}: ${row.rate}`);
+      alert(`'${row.area}' चा नवीन दर सेव्ह झाला आहे!`);
+    }
+
+    function deleteRateRow(idx) {
+      if (!confirm("हा परिसर दर तक्त्यातून काढायचा आहे का?")) return;
+      const data = getLocalityRates();
+      const removed = data[currentRateTab].splice(idx, 1);
+      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      logAdminAudit("RATE_DELETED", removed[0]?.area || "", currentRateTab);
+      renderRatesTable();
+    }
+
+    function addNewLocalityRate(e) {
+      e.preventDefault();
+      const area = document.getElementById("newRateArea").value.trim();
+      const rate = document.getElementById("newRateVal").value.trim();
+      const trend = document.getElementById("newRateTrend").value.trim();
+      const growth = document.getElementById("newRateGrowth").value.trim();
+      const data = getLocalityRates();
+      data[currentRateTab].push({
+        area,
+        locKey: area.split(" ")[0],
+        rate,
+        trend,
+        trendCls: "up",
+        growth
+      });
+      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      logAdminAudit("RATE_ADDED", area, `${currentRateTab}: ${rate}`);
+      e.target.reset();
+      renderRatesTable();
+      alert("नवीन परिसर दर तक्त्यात यशस्वीरीत्या जोडला गेला!");
+    }
+
+    function resetDefaultRates() {
+      if (!confirm("सर्व दर पुन्हा डिफॉल्ट (2026) किमतींवर आणायचे का?")) return;
+      localStorage.setItem("sph_locality_rates", JSON.stringify(DEFAULT_LOCALITY_RATES));
+      renderRatesTable();
+    }
+
+    /* --- 4. Manual Builder Plan & UPI Activation --- */
+    function autoFillPlanAmount() {
+      const parts = document.getElementById("mpPlanName").value.split("|");
+      if (parts.length === 3) {
+        document.getElementById("mpAmount").value = parts[1];
+        document.getElementById("mpDays").value = parts[2];
+      }
+    }
+
+    function activateManualBuilderPlan(e) {
+      e.preventDefault();
+      const company = document.getElementById("mpCompany").value.trim();
+      const phone = document.getElementById("mpPhone").value.trim();
+      const planParts = document.getElementById("mpPlanName").value.split("|");
+      const planName = planParts[0];
+      const amount = Number(document.getElementById("mpAmount").value) || 0;
+      const days = Number(document.getElementById("mpDays").value) || 30;
+      const ref = document.getElementById("mpRef").value.trim() || "UPI/Manual";
+
+      const expDate = new Date();
+      expDate.setDate(expDate.getDate() + days);
+      const expiryStr = expDate.toLocaleDateString("en-IN");
+
+      const activePlan = {
+        name: planName,
+        company,
+        phone,
+        amount,
+        days,
+        expiryDate: expiryStr,
+        ref,
+        status: "Active",
+        activatedAt: new Date().toISOString()
+      };
+      localStorage.setItem("sph_builder_plan", JSON.stringify(activePlan));
+
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      invoices.unshift({
+        invNo: "INV-" + Math.floor(10000 + Math.random() * 89999),
+        item: `${planName} — ${company} (${phone})`,
+        date: new Date().toLocaleDateString("en-IN"),
+        amount,
+        ref,
+        status: "Paid"
+      });
+      localStorage.setItem("sph_invoices", JSON.stringify(invoices));
+
+      logAdminAudit("PLAN_ACTIVATED", company, `${planName} | ₹${amount} | Exp: ${expiryStr}`);
+      alert(`${company} साठी '${planName}' यशस्वीरीत्या अ‍ॅक्टिव्हेट झाला! (वैधता: ${expiryStr})`);
+      e.target.reset();
+      autoFillPlanAmount();
+      renderAdminDashboard();
+    }
+
+    /* --- 5. KYC Verification Queue --- */
     function getKycRequests() {
       let list = JSON.parse(localStorage.getItem("sph_admin_kyc_queue") || "null");
       const submittedKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "null");
@@ -254,7 +754,6 @@
       item.status = status;
       localStorage.setItem("sph_admin_kyc_queue", JSON.stringify(list));
 
-      // Sync back if matching active demo builder KYC
       const activeKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "null");
       if (activeKyc && activeKyc.pan === item.pan) {
         activeKyc.status = status;
@@ -265,42 +764,99 @@
       renderAdminDashboard();
     }
 
-    function toggleUserBlock(uid) {
-      const users = getAdminUsers();
-      const u = users.find(x => x.uid === uid);
-      if (!u) return;
-      u.status = u.status === "Active" ? "Suspended" : "Active";
-      localStorage.setItem("sph_admin_users", JSON.stringify(users));
-      logAdminAudit("USER_STATUS", u.name, `Account changed to ${u.status}`);
+    /* --- 6. Service Partners Approve / Reject / Direct Add --- */
+    function getServicePartners() {
+      return JSON.parse(localStorage.getItem("sph_partner_requests") || "[]");
+    }
+
+    function updatePartnerStatus(idx, status) {
+      const list = getServicePartners();
+      if (!list[idx]) return;
+      if (status === "DELETE") {
+        list.splice(idx, 1);
+      } else {
+        list[idx].status = status;
+      }
+      localStorage.setItem("sph_partner_requests", JSON.stringify(list));
+      logAdminAudit("PARTNER_" + status, list[idx]?.name || "Partner", `Partner updated`);
       renderAdminDashboard();
     }
 
-    function assignStaffRole(uid, newRole) {
-      if (!newRole) return;
-      const users = getAdminUsers();
-      const u = users.find(x => x.uid === uid);
-      if (!u) return;
-      if (!u.roles.includes(newRole)) u.roles.push(newRole);
-      localStorage.setItem("sph_admin_users", JSON.stringify(users));
-      logAdminAudit("ROLE_ASSIGNED", u.name, `Added role: ${newRole}`);
+    function addServicePartnerByAdmin(e) {
+      e.preventDefault();
+      const list = getServicePartners();
+      const item = {
+        id: "SP-" + Math.floor(100 + Math.random() * 899),
+        name: document.getElementById("spName").value.trim(),
+        category: document.getElementById("spCat").value,
+        phone: document.getElementById("spPhone").value.trim(),
+        city: document.getElementById("spCity").value.trim(),
+        status: "Approved"
+      };
+      list.unshift(item);
+      localStorage.setItem("sph_partner_requests", JSON.stringify(list));
+      logAdminAudit("PARTNER_ADDED", item.name, item.category);
+      e.target.reset();
       renderAdminDashboard();
+      alert("नवीन सर्व्हिस पार्टनर मंजूर करून जोडला गेला!");
     }
 
+    /* --- 7. Global Site Settings --- */
+    function loadGlobalSiteSettings() {
+      const s = JSON.parse(localStorage.getItem("sph_site_settings") || "null") || {
+        waPhone: "9423151668",
+        email: "support@sanglipropertyhub.com",
+        announcement: "सांगली जिल्ह्यातील खात्रीशीर फ्लॅट्स व कलेक्टर NA प्लॉट्सवर खास लॉन्च ऑफर्स!"
+      };
+      document.getElementById("setWaPhone").value = s.waPhone || "9423151668";
+      document.getElementById("setEmail").value = s.email || "";
+      document.getElementById("setAnnouncement").value = s.announcement || "";
+    }
+
+    function saveGlobalSiteSettings(e) {
+      e.preventDefault();
+      const settings = {
+        waPhone: document.getElementById("setWaPhone").value.trim(),
+        email: document.getElementById("setEmail").value.trim(),
+        announcement: document.getElementById("setAnnouncement").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem("sph_site_settings", JSON.stringify(settings));
+      logAdminAudit("SETTINGS_UPDATED", "Global Site Settings", `WA: ${settings.waPhone}`);
+      alert("ग्लोबल साईट सेटिंग्ज यशस्वीरीत्या सेव्ह झाल्या!");
+    }
+
+    /* --- Role View Filter --- */
     function applyAdminRoleView() {
       const role = document.getElementById("adminRoleView").value;
-      document.getElementById("secKyc").style.display = (role === "super_admin" || role === "property_moderator") ? "block" : "none";
-      document.getElementById("secUsers").style.display = (role === "super_admin" || role === "support_admin") ? "block" : "none";
+      const show = (id, cond) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = cond ? "block" : "none";
+      };
+      show("secHotLeads", role === "super_admin" || role === "support_admin");
+      show("secRates", role === "super_admin" || role === "property_moderator");
+      show("secPlanActivate", role === "super_admin" || role === "finance_admin");
+      show("secKyc", role === "super_admin" || role === "property_moderator");
+      show("secUsers", role === "super_admin" || role === "support_admin");
+      show("secPartners", role === "super_admin" || role === "support_admin");
+      show("secSettings", role === "super_admin");
     }
 
+    /* --- CSV Export --- */
     function exportCSV(dataset) {
       let rows = [];
       let filename = `sph_${dataset}.csv`;
+      const demoProps = window.SPH_DEMO_PROPERTIES || [];
 
       if (dataset === "properties") {
         const list = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
-        const src = list.length ? list : SPH_DEMO_PROPERTIES;
+        const src = list.length ? list : demoProps;
         rows = [["ID", "Title", "Taluka", "Location", "Type", "Price", "Status"]];
         src.forEach(p => rows.push([p.id, p.title, p.taluka, p.location, p.type, p.price, p.approvalStatus || "approved"]));
+      } else if (dataset === "reverse_leads") {
+        const list = getReverseLeads();
+        rows = [["ReqID", "Name", "Phone", "Type", "Area", "Budget", "Details", "Status"]];
+        list.forEach(l => rows.push([l.id, l.customerName, l.phone, l.propertyType, l.talukaArea, l.budget, l.details, l.status]));
       } else if (dataset === "leads") {
         const list = JSON.parse(localStorage.getItem("sph_leads") || "[]");
         rows = [["LeadID", "Property", "Customer", "Phone", "Status", "Notes"]];
@@ -311,8 +867,8 @@
         list.forEach(u => rows.push([u.uid, u.name, u.phone, u.email, u.roles.join("|"), u.status]));
       } else if (dataset === "invoices") {
         const list = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
-        rows = [["InvoiceNo", "Item", "Date", "Amount", "Status"]];
-        list.forEach(i => rows.push([i.invNo, i.item, i.date, i.amount, i.status]));
+        rows = [["InvoiceNo", "Item", "Date", "Amount", "Ref", "Status"]];
+        list.forEach(i => rows.push([i.invNo, i.item, i.date, i.amount, i.ref || "-", i.status]));
       }
 
       const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -324,13 +880,15 @@
       logAdminAudit("CSV_EXPORT", dataset, `Exported ${rows.length - 1} records`);
     }
 
+    /* --- Master Render Function --- */
     function renderAdminDashboard() {
       const props = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
-      const allProps = props.length ? props : SPH_DEMO_PROPERTIES;
+      const demoProps = window.SPH_DEMO_PROPERTIES || [];
+      const allProps = props.length ? props : demoProps;
       const pendingProps = allProps.filter(p => p.approvalStatus === "pending").length;
       const users = getAdminUsers();
       const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
-      const srvLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
+      const hotLeads = getReverseLeads();
       const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
       const reports = JSON.parse(localStorage.getItem("sph_reports") || "[]");
       const kycList = getKycRequests();
@@ -340,10 +898,42 @@
       document.getElementById("adKpiProps").textContent = allProps.length;
       document.getElementById("adKpiPending").textContent = `${pendingProps} मंजुरी प्रलंबित`;
       document.getElementById("adKpiUsers").textContent = users.length;
-      document.getElementById("adKpiLeads").textContent = leads.length + srvLeads.length;
+      document.getElementById("adKpiLeads").textContent = leads.length + hotLeads.length;
+      document.getElementById("adKpiHotSub").textContent = `${hotLeads.length} Hot Buyer गरजा`;
       document.getElementById("adKpiRev").textContent = "₹" + totalRev.toLocaleString("en-IN");
       document.getElementById("adKpiKyc").textContent = kycList.filter(k => k.status !== "Verified").length;
       document.getElementById("adKpiReports").textContent = reports.length;
+      document.getElementById("hotLeadsCountPill").textContent = `${hotLeads.length} Hot Leads`;
+
+      // Render Hot Reverse Buyer Leads
+      const hotBody = document.getElementById("hotLeadsTableBody");
+      hotBody.innerHTML = hotLeads.length
+        ? hotLeads.map(l => {
+            const st = l.status || "Hot Buyer Lead";
+            return `
+              <tr>
+                <td><strong>${l.customerName}</strong><br/><small><a href="tel:${l.phone}" style="color:#B45309;">${l.phone}</a> • ${l.id}</small></td>
+                <td><strong>${l.propertyType}</strong><br/><small>${l.talukaArea}</small></td>
+                <td><strong>${l.budget}</strong><br/><small>${l.details || "-"}</small></td>
+                <td>
+                  <select onchange="updateHotLeadStatus('${l.id}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px; font-weight:700;">
+                    <option value="Hot Buyer Lead" ${st === "Hot Buyer Lead" ? "selected" : ""}>🔥 New Hot Lead</option>
+                    <option value="Forwarded" ${st === "Forwarded" ? "selected" : ""}>📤 Forwarded</option>
+                    <option value="Site Visit" ${st === "Site Visit" ? "selected" : ""}>🏡 Site Visit</option>
+                    <option value="Closed" ${st === "Closed" ? "selected" : ""}>✅ Closed</option>
+                  </select>
+                </td>
+                <td>
+                  <button class="btn-action btn-wa" style="padding:6px 10px; white-space:nowrap;" onclick="forwardHotLeadWhatsApp('${l.id}')">
+                    <i class="fa-brands fa-whatsapp"></i> फॉरवर्ड करा
+                  </button>
+                </td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:#64748B; padding:16px;">होमपेजवरील "मला प्रॉपर्टी हवी आहे" फॉर्ममधून ग्राहक गरज भरताच इथे दिसेल.</td></tr>`;
+
+      // Render Locality Rates Table
+      renderRatesTable();
 
       // Render KYC Table
       document.getElementById("kycTableBody").innerHTML = kycList.map(k => {
@@ -357,46 +947,62 @@
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button class="btn-action btn-wa" style="padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Verified')">Approve</button>
-                <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Rejected')">Reject</button>
+                <button class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Rejected')">Reject</button>
               </div>
             </td>
           </tr>`;
       }).join("");
 
-      // Render Users Table
+      // Render Users Table (with Consultant Role)
       document.getElementById("usersTableBody").innerHTML = users.map(u => `
         <tr>
           <td><strong>${u.name}</strong><br/><small>${u.phone} • ${u.email}</small></td>
-          <td>${u.roles.map(r => `<span class="badge badge-rera" style="margin:2px;">${r}</span>`).join("")}</td>
+          <td>${(u.roles || []).map(r => `<span class="badge badge-rera" style="margin:2px;">${r}</span>`).join("")}</td>
           <td><span class="pill-status ${u.status === 'Active' ? 'pill-approved' : 'pill-rejected'}">${u.status}</span></td>
           <td>
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <select onchange="assignStaffRole('${u.uid}', this.value)" style="padding:5px; border-radius:6px; border:1px solid var(--border); font-size:11.5px;">
+              <select onchange="assignStaffRole('${u.uid}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px;">
                 <option value="">+ रोल जोडा</option>
                 <option value="builder">Builder</option>
                 <option value="landowner">Landowner</option>
+                <option value="consultant">Property Consultant</option>
                 <option value="property_moderator">Property Moderator</option>
                 <option value="finance_admin">Finance Admin</option>
                 <option value="support_admin">Support Admin</option>
               </select>
-              <button class="btn-pill" style="color:${u.status === 'Active' ? '#C62828' : '#2E7D32'};" onclick="toggleUserBlock('${u.uid}')">
+              <button class="btn-pill" style="color:${u.status === 'Active' ? '#FCA5A5' : '#86EFAC'};" onclick="toggleUserBlock('${u.uid}')">
                 ${u.status === 'Active' ? 'Suspend' : 'Activate'}
               </button>
             </div>
           </td>
         </tr>`).join("");
 
-      // Render Partner Requests
-      const partners = JSON.parse(localStorage.getItem("sph_partner_requests") || "[]");
+      // Render Partner Requests with Approve / Reject / Delete
+      const partners = getServicePartners();
       const pWrap = document.getElementById("partnerRequestsList");
       pWrap.innerHTML = partners.length
-        ? partners.map(p => `<div style="padding:10px; border-bottom:1px solid var(--border); font-size:12.5px;">
-            <strong>${p.name}</strong> (${p.category}) — ${p.phone}, ${p.city}
-          </div>`).join("")
-        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणतीही नवीन सर्व्हिस पार्टनर विनंती प्रलंबित नाही.</p>`;
+        ? partners.map((p, idx) => {
+            const st = p.status || "Pending";
+            const cls = st === "Approved" ? "pill-approved" : st === "Rejected" ? "pill-rejected" : "pill-pending";
+            return `
+              <div class="partner-row">
+                <div>
+                  <strong>${p.name}</strong> <span class="pill-status ${cls}">${st}</span><br/>
+                  <small style="color:#475569;">${p.category} • ${p.phone} • ${p.city}</small>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn-action btn-wa" style="padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'Approved')">Approve</button>
+                  <button class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'DELETE')">काढा</button>
+                </div>
+              </div>`;
+          }).join("")
+        : `<p style="font-size:12.5px; color:#64748B;">सध्या कोणतीही नवीन सर्व्हिस पार्टनर विनंती प्रलंबित नाही. खालील फॉर्मने तुम्ही थेट पार्टनर जोडू शकता.</p>`;
     }
 
-    document.addEventListener("DOMContentLoaded", renderAdminDashboard);
+    document.addEventListener("DOMContentLoaded", () => {
+      loadGlobalSiteSettings();
+      renderAdminDashboard();
+    });
   </script>
 </body>
 </html>
