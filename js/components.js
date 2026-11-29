@@ -1,6 +1,7 @@
 /* =========================================================
    Sangli Property Hub - Shared UI Components
-   Auto-loads Header, Bottom Nav, Footer, Floating WhatsApp Concierge
+   Theme: 3D Executive Luxury (Obsidian + Champagne Gold)
+   Auto-loads Header, Bottom Nav, Footer, Compact WhatsApp Concierge
    & Smart "+ Post Property" Direct Form Routing across ALL 18+ pages
    ========================================================= */
 (function () {
@@ -27,7 +28,9 @@
       .sph-post-modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.68);
+        background: rgba(9, 13, 22, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
         display: none;
         align-items: center;
         justify-content: center;
@@ -38,64 +41,86 @@
       .sph-post-modal-card {
         background: #FFFFFF;
         width: 100%;
-        max-width: 380px;
-        border-radius: 16px;
-        padding: 18px;
-        box-shadow: 0 14px 36px rgba(13, 35, 70, 0.25);
+        max-width: 390px;
+        border-radius: 20px;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        border-top: 4px solid #D97706;
+        padding: 20px 18px 14px;
+        box-shadow: 0 20px 44px rgba(9, 13, 22, 0.35);
       }
       .sph-post-modal-head {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 12px;
+        gap: 8px;
+        margin-bottom: 14px;
       }
       .sph-post-modal-head h3 {
-        font-size: 16px;
+        font-size: 15.5px;
         font-weight: 800;
-        color: #0D47A1;
+        color: #090D16;
+      }
+      .sph-post-close-btn {
+        background: #F1F5F9;
+        color: #0F172A;
+        border: 1px solid #E2E8F0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
       }
       .sph-post-opt-btn {
         width: 100%;
         text-align: left;
-        background: #F4F7FB;
+        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
         border: 1.5px solid #E2E8F0;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 13px;
         margin-bottom: 10px;
         cursor: pointer;
         display: flex;
         align-items: center;
         gap: 12px;
-        transition: border-color 0.2s, background 0.2s;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        transition: border-color 0.2s, background 0.2s, transform 0.15s;
       }
       .sph-post-opt-btn:hover {
-        border-color: #1565C0;
-        background: #E3F2FD;
+        border-color: #D97706;
+        background: #FFFBEB;
+        transform: translateY(-1px);
       }
       .sph-post-opt-icon {
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: #1565C0;
-        color: #fff;
+        background: linear-gradient(145deg, #1E293B, #090D16);
+        color: #FCD34D;
+        border: 1px solid rgba(245, 158, 11, 0.45);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 18px;
         flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
       }
       .sph-post-opt-icon.gold {
-        background: #F57C00;
+        background: linear-gradient(145deg, #FBBF24, #D97706);
+        color: #FFFFFF;
+        border-color: rgba(255, 255, 255, 0.35);
       }
       .sph-post-opt-btn strong {
         display: block;
         font-size: 14px;
-        color: #1A2332;
+        font-weight: 800;
+        color: #090D16;
       }
       .sph-post-opt-btn small {
         display: block;
         font-size: 11.5px;
-        color: #5A6779;
+        color: #475569;
         margin-top: 2px;
       }
     `;
@@ -107,8 +132,8 @@
     modal.innerHTML = `
       <div class="sph-post-modal-card">
         <div class="sph-post-modal-head">
-          <h3><i class="fa-solid fa-circle-plus" style="color:#F57C00;"></i> तुम्हाला कोणती प्रॉपर्टी टाकायची आहे?</h3>
-          <button onclick="closeSphPostModal()" style="background:#F4F7FB; border:none; width:30px; height:30px; border-radius:50%; font-size:15px; cursor:pointer;">✕</button>
+          <h3><i class="fa-solid fa-crown" style="color:#D97706;"></i> तुम्हाला कोणती प्रॉपर्टी टाकायची आहे?</h3>
+          <button class="sph-post-close-btn" onclick="closeSphPostModal()">✕</button>
         </div>
 
         <button class="sph-post-opt-btn" onclick="goToSphPostForm('builder')">
@@ -172,78 +197,98 @@
     if (document.getElementById("sph-wa-concierge")) return;
 
     const isPropertyPage = window.location.pathname.includes("property.html");
-    const mobileBottomOffset = isPropertyPage ? "132px" : "78px";
+    const mobileBottomOffset = isPropertyPage ? "128px" : "74px";
 
     const style = document.createElement("style");
     style.textContent = `
       .sph-wa-fab {
         position: fixed;
-        right: 14px;
+        right: 10px;
         bottom: ${mobileBottomOffset};
         z-index: 1200;
-        width: 52px;
-        height: 52px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #25D366, #128C7E);
-        color: #fff;
-        border: 2.5px solid #fff;
-        box-shadow: 0 6px 18px rgba(18, 140, 126, 0.4);
+        background: linear-gradient(135deg, #22C55E, #128C7E);
+        color: #FFFFFF;
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 5px 16px rgba(18, 140, 126, 0.38), 0 0 0 2px rgba(245, 158, 11, 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 26px;
+        font-size: 21px;
         cursor: pointer;
-        transition: transform 0.2s;
+        opacity: 0.94;
+        transition: transform 0.2s, opacity 0.2s;
       }
-      .sph-wa-fab:hover { transform: scale(1.06); }
+      .sph-wa-fab:hover,
+      .sph-wa-fab:active {
+        transform: scale(1.06);
+        opacity: 1;
+      }
       .sph-wa-popup {
         position: fixed;
-        right: 14px;
-        bottom: calc(${mobileBottomOffset} + 62px);
+        right: 12px;
+        bottom: calc(${mobileBottomOffset} + 54px);
         z-index: 1201;
-        width: 280px;
+        width: 282px;
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 16px;
-        box-shadow: 0 12px 32px rgba(13, 35, 70, 0.22);
+        border: 1.5px solid rgba(245, 158, 11, 0.45);
+        border-radius: 18px;
+        box-shadow: 0 16px 36px rgba(9, 13, 22, 0.28);
         overflow: hidden;
         display: none;
       }
       .sph-wa-popup.open { display: block; }
       .sph-wa-head {
-        background: linear-gradient(135deg, #075E54, #128C7E);
-        color: #fff;
-        padding: 12px 14px;
+        background: linear-gradient(135deg, #090D16 0%, #0F3D2E 65%, #128C7E 100%);
+        border-bottom: 1.5px solid rgba(245, 158, 11, 0.45);
+        color: #FFFFFF;
+        padding: 13px 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
-      .sph-wa-head strong { font-size: 13.5px; display: block; }
-      .sph-wa-head small { font-size: 10.5px; color: #DCF8C6; }
+      .sph-wa-head strong { font-size: 13.5px; display: block; color: #FDE68A; }
+      .sph-wa-head small { font-size: 10.5px; color: #DCFCE7; }
       .sph-wa-body {
         padding: 10px;
         display: grid;
-        gap: 7px;
-        background: #F4F7FB;
+        gap: 8px;
+        background: #F8FAFC;
       }
       .sph-wa-opt {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-left: 3.5px solid #25D366;
-        border-radius: 10px;
-        padding: 9px 10px;
+        border-left: 3.5px solid #16A34A;
+        border-radius: 11px;
+        padding: 10px 11px;
         font-size: 12px;
         font-weight: 700;
-        color: #1A2332;
+        color: #090D16;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       }
-      .sph-wa-opt:hover { background: #E8F5E9; }
+      .sph-wa-opt:hover {
+        background: #FFFBEB;
+        border-color: #FDE68A;
+        border-left-color: #D97706;
+      }
       @media (min-width: 768px) {
-        .sph-wa-fab { bottom: 22px; right: 22px; }
-        .sph-wa-popup { bottom: 84px; right: 22px; }
+        .sph-wa-fab {
+          width: 50px;
+          height: 50px;
+          font-size: 24px;
+          bottom: 22px;
+          right: 22px;
+        }
+        .sph-wa-popup {
+          bottom: 82px;
+          right: 22px;
+        }
       }
     `;
     document.head.appendChild(style);
@@ -254,26 +299,26 @@
       <div class="sph-wa-popup" id="sphWaPopup">
         <div class="sph-wa-head">
           <div>
-            <strong><i class="fa-brands fa-whatsapp"></i> SPH मदत केंद्र (Concierge)</strong>
+            <strong><i class="fa-brands fa-whatsapp" style="color:#4ADE80;"></i> SPH मदत केंद्र (Concierge)</strong>
             <small>सांगली प्रॉपर्टी हब • थेट WhatsApp सहाय्य</small>
           </div>
-          <button onclick="toggleSphConcierge()" style="background:none; border:none; color:#fff; font-size:16px; cursor:pointer;">✕</button>
+          <button onclick="toggleSphConcierge()" style="background:none; border:none; color:#FFFFFF; font-size:16px; cursor:pointer;">✕</button>
         </div>
         <div class="sph-wa-body">
           <a class="sph-wa-opt" target="_blank"
              href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला सांगली जिल्ह्यात फ्लॅट / NA प्लॉट शोधायला मदत हवी आहे.')}">
             <span>🏡 फ्लॅट / प्लॉट शोधायला मदत हवी</span>
-            <i class="fa-solid fa-chevron-right" style="color:#128C7E;"></i>
+            <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
           <a class="sph-wa-opt" target="_blank"
              href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला माझा प्रोजेक्ट / NA प्लॉट / जमीन Sangli Property Hub वर लिस्ट करायची आहे.')}">
             <span>🏗️ माझा प्रोजेक्ट / जमीन टाकायची आहे</span>
-            <i class="fa-solid fa-chevron-right" style="color:#128C7E;"></i>
+            <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
           <a class="sph-wa-opt" target="_blank"
              href="https://wa.me/91${SPH_CONCIERGE_PHONE}?text=${encodeURIComponent('नमस्कार, मला होम लोन किंवा प्रॉपर्टी जाहिरात पॅकेजबद्दल माहिती हवी आहे.')}">
             <span>🏦 होम लोन / जाहिरात पॅकेज माहिती</span>
-            <i class="fa-solid fa-chevron-right" style="color:#128C7E;"></i>
+            <i class="fa-solid fa-chevron-right" style="color:#15803D;"></i>
           </a>
         </div>
       </div>
@@ -296,7 +341,8 @@
     const ids = ["KR", "SV", "SD"];
     cards.forEach((card, idx) => {
       card.style.cursor = "pointer";
-      card.addEventListener("click", () => {
+      card.addEventListener("click", (ev) => {
+        ev.preventDefault();
         if (idx < ids.length) {
           window.location.href = `./pages/builder-profile.html?id=${ids[idx]}`;
         } else {
@@ -355,7 +401,7 @@
               <div class="footer-col">
                 <h4 data-i18n="brandName">सांगली प्रॉपर्टी हब</h4>
                 <p data-i18n="footerAbout">सांगली जिल्ह्यातील फ्लॅट्स, NA प्लॉट्स, शेतजमीन, कमर्शियल जागा आणि प्रॉपर्टी सेवांचे आधुनिक डिजिटल मार्केटप्लेस.</p>
-                <p style="margin-top:8px; color:#FFA000; font-weight:700;">सुवर्णनगरीतील सुवर्ण गुंतवणूक</p>
+                <p style="margin-top:8px; color:#FCD34D; font-weight:700;">सुवर्णनगरीतील सुवर्ण गुंतवणूक</p>
               </div>
               <div class="footer-col">
                 <h4>प्रॉपर्टी विभाग</h4>
