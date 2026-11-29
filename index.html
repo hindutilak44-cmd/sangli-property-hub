@@ -3,43 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सांगली प्रॉपर्टी हब | Sangli Property Hub — Flats, NA Plots & Land</title>
+  <title>सांगली प्रॉपर्टी हब | Sangli Property Hub — Luxury Flats, NA Plots & Land</title>
   <meta name="description" content="सांगली जिल्ह्यातील खात्रीशीर फ्लॅट्स, NA प्लॉट्स, शेतजमीन, कमर्शियल दुकाने, EMI कॅल्क्युलेटर आणि होम लोन सेवा — सांगली प्रॉपर्टी हब." />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#1565C0" />
+  <meta name="theme-color" content="#090D16" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="./css/common.css" />
   <style>
-    .hero-req-cta {
-      margin-top: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 213, 79, 0.65);
+    /* --- 3D Luxury Homepage Exclusive Styles --- */
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hero-stat-pill {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(252, 211, 77, 0.35);
       border-radius: 12px;
-      padding: 9px 12px;
+      padding: 8px 6px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+    .hero-stat-pill strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FCD34D;
+      line-height: 1.2;
+    }
+    .hero-stat-pill span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #E2E8F0;
+      margin-top: 2px;
+    }
+
+    .hero-req-cta {
+      margin-top: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.78));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(252, 211, 77, 0.5);
+      border-radius: 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
     }
     .hero-req-cta span {
       font-size: 12px;
       font-weight: 700;
-      color: #FFF8E1;
+      color: #F8FAFC;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .hero-req-cta button {
-      background: #FFA000;
-      color: #1A2332;
+      background: linear-gradient(135deg, #FDE047, #F59E0B);
+      color: #090D16;
       border: none;
-      padding: 6px 12px;
-      border-radius: 20px;
+      padding: 8px 14px;
+      border-radius: 22px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 3px 0 #B45309, 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* --- VIP Builder Lobby Impress Card --- */
+    .builder-vip-banner {
+      position: relative;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.25) 0%, transparent 45%),
+        linear-gradient(135deg, #090D16 0%, #162032 58%, #2C1D07 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 20px;
+      padding: 18px 16px;
+      color: #FFFFFF;
+      box-shadow: 0 16px 34px rgba(9, 13, 22, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .builder-vip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FCD34D;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .builder-vip-banner h3 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .builder-vip-banner p {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+    .builder-vip-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .builder-vip-perks span {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .builder-vip-perks i {
+      color: #FBBF24;
+    }
+    .builder-vip-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-vip-gold {
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%);
+      color: #090D16;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 #B45309, 0 8px 18px rgba(245, 158, 11, 0.35);
+    }
+    .btn-vip-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FDE68A;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* --- Premium Builder Cards Upgrade --- */
+    .builder-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 195px;
+    }
+    .builder-card-cta {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #B45309;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .builder-card.join-builder {
+      background: linear-gradient(135deg, #0F172A, #1E293B);
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+    .builder-card.join-builder h4 {
+      color: #FCD34D;
+    }
+    .builder-card.join-builder p {
+      color: #CBD5E1;
+    }
+    .builder-card.join-builder .builder-card-cta {
+      color: #FDE047;
     }
   </style>
 </head>
@@ -48,12 +206,12 @@
   <!-- Shared Header -->
   <div id="app-header"></div>
 
-  <!-- 1. Hero + Location Selector + Search Bar -->
+  <!-- 1. Hero + Location Selector + 3D Search Bar -->
   <section class="hero-section">
     <div class="container">
       <div class="hero-top-row">
         <div class="location-pill">
-          <i class="fa-solid fa-location-dot" style="color:#FFA000;"></i>
+          <i class="fa-solid fa-location-dot"></i>
           <select id="talukaSelect" onchange="filterByTaluka()">
             <option value="all">संपूर्ण सांगली जिल्हा (All Talukas)</option>
             <option value="Sangli">सांगली शहर (विश्रामबाग / धामणी रोड)</option>
@@ -70,11 +228,27 @@
             <option value="Jat">जत (Jat)</option>
           </select>
         </div>
-        <span style="font-size:11.5px; opacity:0.9;"><i class="fa-solid fa-shield-halved"></i> Verified Sangli Ecosystem</span>
+        <span style="font-size:11.5px; color:#FDE68A; font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Verified Sangli Ecosystem</span>
       </div>
 
       <h2 class="hero-tagline" data-i18n="heroTitle">सांगली जिल्ह्यातील खात्रीशीर फ्लॅट, NA प्लॉट व जमीन शोधा</h2>
       <p class="hero-sub" data-i18n="heroSub">थेट बिल्डर आणि जमीन मालकांकडून — शून्य गोंधळ, पारदर्शक माहिती</p>
+
+      <!-- Authority Trust Stats Strip -->
+      <div class="hero-stats-strip">
+        <div class="hero-stat-pill">
+          <strong>12 तालुके</strong>
+          <span>संपूर्ण सांगली जिल्हा</span>
+        </div>
+        <div class="hero-stat-pill">
+          <strong>RERA & NA</strong>
+          <span>खात्रीशीर प्रोजेक्ट्स</span>
+        </div>
+        <div class="hero-stat-pill">
+          <strong>थेट बिल्डर</strong>
+          <span>पारदर्शक व्यवहार</span>
+        </div>
+      </div>
 
       <div class="search-card">
         <div class="search-tabs">
@@ -116,7 +290,7 @@
 
       <!-- Quick Jump Strip: "मला घर / प्रॉपर्टी हवी आहे" -->
       <div class="hero-req-cta">
-        <span><i class="fa-solid fa-house-circle-check" style="color:#FFA000;"></i> तुमच्या बजेटमधील घर किंवा NA प्लॉट शोधायला मदत हवी आहे का?</span>
+        <span><i class="fa-solid fa-house-circle-check" style="color:#FCD34D;"></i> तुमच्या बजेटमधील घर किंवा NA प्लॉट शोधायला मदत हवी आहे का?</span>
         <button type="button" onclick="scrollToRequirement()">मला घर / प्रॉपर्टी हवी आहे →</button>
       </div>
     </div>
@@ -171,11 +345,29 @@
     <!-- 3. Featured & Verified Properties -->
     <section class="section-block">
       <div class="section-header">
-        <h3 class="section-title"><i class="fa-solid fa-star"></i> <span data-i18n="secFeatured">फीचर्ड प्रोजेक्ट्स (Featured)</span></h3>
+        <h3 class="section-title"><i class="fa-solid fa-crown"></i> <span data-i18n="secFeatured">फीचर्ड प्रोजेक्ट्स (Featured)</span></h3>
         <a href="./pages/search.html" class="view-all-link" data-i18n="viewAll">सर्व पहा →</a>
       </div>
       <div class="property-grid" id="featuredPropertiesGrid">
         <!-- JS मध्ये लोड होईल (पुढे थेट Firestore मधून येईल) -->
+      </div>
+    </section>
+
+    <!-- VIP Builder Lobby Partnership Showcase -->
+    <section class="section-block">
+      <div class="builder-vip-banner">
+        <div class="builder-vip-tag"><i class="fa-solid fa-crown"></i> FOR BUILDERS & NA DEVELOPERS</div>
+        <h3>सांगलीतील प्रिमियम बिल्डर व प्लॉटिंग डेव्हलपर्ससाठी डिजिटल शोकेस</h3>
+        <p>तुमचे फ्लॅट स्कीम्स, रो-हाऊस आणि NA लेआउट्स थेट खऱ्या खरेदीदारांपर्यंत पोहोचवा — झिरो कमिशन, हाय-क्वालिटी लीड्स.</p>
+        <div class="builder-vip-perks">
+          <span><i class="fa-solid fa-circle-check"></i> Verified Builder Badge</span>
+          <span><i class="fa-solid fa-bolt"></i> थेट बायर WhatsApp लीड्स</span>
+          <span><i class="fa-solid fa-chart-line"></i> स्वतंत्र बिल्डर डॅशबोर्ड</span>
+        </div>
+        <div class="builder-vip-actions">
+          <a href="./pages/auth.html?role=builder" class="btn-vip-gold"><i class="fa-solid fa-rocket"></i> प्रोजेक्ट लिस्ट करा</a>
+          <a href="./pages/builder-plans.html" class="btn-vip-outline"><i class="fa-solid fa-gem"></i> बिल्डर प्लॅन्स पहा</a>
+        </div>
       </div>
     </section>
 
@@ -203,26 +395,38 @@
         <a href="./pages/auth.html?role=builder" class="view-all-link">बिल्डर नोंदणी →</a>
       </div>
       <div class="chip-scroll">
-        <div class="builder-card">
-          <div class="builder-badge">KR</div>
-          <h4>कृष्णा रिअॅल्टी ग्रुप</h4>
-          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> KYC Verified • 4 Projects</p>
-        </div>
-        <div class="builder-card">
-          <div class="builder-badge">SV</div>
-          <h4>सुवर्णभूमी डेव्हलपर्स</h4>
-          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> NA Layouts • 6 Projects</p>
-        </div>
-        <div class="builder-card">
-          <div class="builder-badge">SD</div>
-          <h4>सह्याद्री कन्स्ट्रक्शन्स</h4>
-          <p><i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> RERA Reg • 3 Projects</p>
-        </div>
-        <div class="builder-card">
-          <div class="builder-badge">+</div>
-          <h4>तुमचे प्रोजेक्ट जोडा</h4>
-          <p>सांगली प्रॉपर्टी हब वर मोफत सुरुवात करा</p>
-        </div>
+        <a href="./pages/search.html?q=कृष्णा" class="builder-card">
+          <div>
+            <div class="builder-badge">KR</div>
+            <h4>कृष्णा रिअॅल्टी ग्रुप</h4>
+            <p><i class="fa-solid fa-circle-check" style="color:#15803D;"></i> KYC Verified • 4 Projects</p>
+          </div>
+          <span class="builder-card-cta">प्रोजेक्ट्स पहा <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="./pages/search.html?q=सुवर्णनगरी" class="builder-card">
+          <div>
+            <div class="builder-badge">SV</div>
+            <h4>सुवर्णभूमी डेव्हलपर्स</h4>
+            <p><i class="fa-solid fa-circle-check" style="color:#15803D;"></i> NA Layouts • 6 Projects</p>
+          </div>
+          <span class="builder-card-cta">लेआउट्स पहा <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="./pages/search.html?q=शांतीवन" class="builder-card">
+          <div>
+            <div class="builder-badge">SD</div>
+            <h4>सह्याद्री कन्स्ट्रक्शन्स</h4>
+            <p><i class="fa-solid fa-circle-check" style="color:#15803D;"></i> MahaRERA Reg • 3 Projects</p>
+          </div>
+          <span class="builder-card-cta">प्रोजेक्ट्स पहा <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+        <a href="./pages/auth.html?role=builder" class="builder-card join-builder">
+          <div>
+            <div class="builder-badge">+</div>
+            <h4>तुमचा ब्रँड इथे जोडा</h4>
+            <p>सांगली प्रॉपर्टी हबवर VIP बिल्डर प्रोफाइल सुरू करा</p>
+          </div>
+          <span class="builder-card-cta">मोफत नोंदणी करा <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
       </div>
     </section>
 
@@ -361,7 +565,7 @@
         verified: true,
         featured: true,
         updated: "28 Nov 2026",
-        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=70",
+        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85",
         phone: "9423151668"
       },
       {
@@ -378,7 +582,7 @@
         verified: true,
         featured: true,
         updated: "27 Nov 2026",
-        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=70",
+        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
         phone: "9423151668"
       },
       {
@@ -395,7 +599,7 @@
         verified: true,
         featured: false,
         updated: "26 Nov 2026",
-        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=70",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
         phone: "9423151668"
       }
     ];
@@ -551,15 +755,16 @@
     });
   </script>
 
+  <!-- Clear Old Service Worker Cache -->
   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(regs => {
-      regs.forEach(r => r.unregister());
-    });
-    if ('caches' in window) {
-      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      });
+      if ('caches' in window) {
+        caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
+      }
     }
-  }
-</script>
+  </script>
 </body>
 </html>
