@@ -33,6 +33,23 @@
       font-size: 12px;
       outline: none;
     }
+    .cloud-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #FDE68A;
+    }
+    .cloud-mode-pill.live {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: #4ADE80;
+      color: #86EFAC;
+    }
     .quick-jump-strip {
       display: flex;
       gap: 7px;
@@ -130,13 +147,19 @@
 
   <main class="container">
 
-    <!-- Role Switcher Bar -->
+    <!-- Role Switcher & Cloud Status Bar -->
     <div class="admin-role-bar">
-      <div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <i class="fa-solid fa-crown" style="color:#FCD34D;"></i>
-        <strong>सुपर अ‍ॅडमिन कंट्रोल रूम</strong> — भूमिका (View Permissions):
+        <strong>सुपर अ‍ॅडमिन कंट्रोल रूम</strong>
+        <span class="cloud-mode-pill" id="cloudModePill">
+          <i class="fa-solid fa-database"></i> Demo Mode
+        </span>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-pill" style="padding:6px 10px; font-size:11.5px;" onclick="refreshFromCloud(true)">
+          <i class="fa-solid fa-rotate"></i> सिंक करा
+        </button>
         <select id="adminRoleView" onchange="applyAdminRoleView()">
           <option value="super_admin">Super Admin (सर्व अधिकार)</option>
           <option value="property_moderator">Property Moderator (प्रोजेक्ट & KYC)</option>
@@ -197,15 +220,15 @@
         <h3><i class="fa-solid fa-file-csv"></i> डेटा एक्स्पोर्ट व रिपोर्ट्स (Excel / CSV Download)</h3>
       </div>
       <div class="export-row">
-        <button class="btn-action btn-call" style="padding:9px 13px;" onclick="exportCSV('properties')"><i class="fa-solid fa-download"></i> प्रॉपर्टीज CSV</button>
-        <button class="btn-action btn-wa" style="padding:9px 13px;" onclick="exportCSV('reverse_leads')"><i class="fa-solid fa-download"></i> Hot Buyer Leads CSV</button>
-        <button class="btn-action btn-enquire" style="padding:9px 13px;" onclick="exportCSV('leads')"><i class="fa-solid fa-download"></i> प्रॉपर्टी चौकशा CSV</button>
-        <button class="btn-pill" onclick="exportCSV('users')"><i class="fa-solid fa-download"></i> युजर्स CSV</button>
-        <button class="btn-pill" onclick="exportCSV('invoices')"><i class="fa-solid fa-download"></i> महसूल CSV</button>
+        <button type="button" class="btn-action btn-call" style="padding:9px 13px;" onclick="exportCSV('properties')"><i class="fa-solid fa-download"></i> प्रॉपर्टीज CSV</button>
+        <button type="button" class="btn-action btn-wa" style="padding:9px 13px;" onclick="exportCSV('reverse_leads')"><i class="fa-solid fa-download"></i> Hot Buyer Leads CSV</button>
+        <button type="button" class="btn-action btn-enquire" style="padding:9px 13px;" onclick="exportCSV('leads')"><i class="fa-solid fa-download"></i> प्रॉपर्टी चौकशा CSV</button>
+        <button type="button" class="btn-pill" onclick="exportCSV('users')"><i class="fa-solid fa-download"></i> युजर्स CSV</button>
+        <button type="button" class="btn-pill" onclick="exportCSV('invoices')"><i class="fa-solid fa-download"></i> महसूल CSV</button>
       </div>
     </section>
 
-    <!-- 1. NEW: Hot Reverse Buyer Leads ("मला प्रॉपर्टी हवी आहे") -->
+    <!-- 1. Hot Reverse Buyer Leads ("मला प्रॉपर्टी हवी आहे") -->
     <section class="dash-card" id="secHotLeads">
       <div class="dash-card-head">
         <h3><i class="fa-solid fa-fire"></i> "मला प्रॉपर्टी हवी आहे" — Hot Buyer Leads</h3>
@@ -227,7 +250,7 @@
       </div>
     </section>
 
-    <!-- 2. NEW: Sangli Locality Price Trends Manager (दर तक्ता कंट्रोल) -->
+    <!-- 2. Sangli Locality Price Trends Manager (Synced to Firestore) -->
     <section class="dash-card" id="secRates">
       <div class="dash-card-head">
         <h3><i class="fa-solid fa-chart-line"></i> सांगली परिसर दर तक्ता मॅनेजर (Locality Rates Control)</h3>
@@ -254,7 +277,6 @@
         </table>
       </div>
 
-      <!-- Add New Locality Rate Form -->
       <form onsubmit="addNewLocalityRate(event)" style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:12px; padding:12px;">
         <strong style="font-size:12.5px; color:#78350F; display:block; margin-bottom:8px;">+ नवीन परिसर / दर जोडा:</strong>
         <div class="dash-form-grid">
@@ -276,15 +298,16 @@
           </div>
         </div>
         <button type="submit" class="btn-search-main" style="margin-top:10px; padding:10px;">
-          <i class="fa-solid fa-plus"></i> दर तक्त्यात जोडा व सेव्ह करा
+          <i class="fa-solid fa-plus"></i> दर तक्त्यात जोडा व लाईव्ह सेव्ह करा
         </button>
       </form>
     </section>
 
-    <!-- 3. NEW: Manual Builder Plan & UPI Payment Activation -->
+    <!-- 3. Manual Builder Plan & UPI Payment Activation (Synced with Plan Catalog) -->
     <section class="dash-card" id="secPlanActivate">
       <div class="dash-card-head">
         <h3><i class="fa-solid fa-crown"></i> मॅन्युअल बिल्डर / कन्सल्टंट प्लॅन अ‍ॅक्टिव्हेशन (UPI / Cash)</h3>
+        <a href="./admin-monetization.html" class="btn-pill" style="font-size:11px;">दर बदला →</a>
       </div>
       <form onsubmit="activateManualBuilderPlan(event)">
         <div class="dash-form-grid">
@@ -297,14 +320,8 @@
             <input type="tel" id="mpPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
           </div>
           <div class="dash-field">
-            <label>प्लॅन निवडा *</label>
-            <select id="mpPlanName" onchange="autoFillPlanAmount()">
-              <option value="Starter Builder Plan|999|30">Starter Plan — ₹999 (30 दिवस)</option>
-              <option value="Growth Builder Plan|2499|90" selected>Growth Plan — ₹2,499 (90 दिवस)</option>
-              <option value="Pro VIP Builder Plan|4999|180">Pro VIP Plan — ₹4,999 (180 दिवस)</option>
-              <option value="Annual Partner Plan|8999|365">Annual Partner — ₹8,999 (365 दिवस)</option>
-              <option value="Homepage Launch Ad Pack|1999|15">Launch Ad + Reel Pack — ₹1,999 (15 दिवस)</option>
-            </select>
+            <label>प्लॅन निवडा (अ‍ॅडमिन दरपत्रकानुसार) *</label>
+            <select id="mpPlanName" onchange="autoFillPlanAmount()"></select>
           </div>
           <div class="dash-field">
             <label>प्राप्त रक्कम (₹) *</label>
@@ -387,7 +404,11 @@
               <option value="Legal / Property Lawyer">प्रॉपर्टी वकील / टायटल सर्च</option>
               <option value="Architect / Civil Engineer">आर्किटेक्ट / प्लॅनिंग</option>
               <option value="Interior Designer">इंटेरिअर डिझायनर</option>
+              <option value="Property Valuation">प्रॉपर्टी व्हॅल्युअर</option>
+              <option value="Documentation / 7/12">दस्त नोंदणी / 7/12 मदत</option>
+              <option value="Packers & Movers">पॅकर्स अँड मूव्हर्स</option>
               <option value="Vastu Consultant">वास्तुशास्त्र सल्लागार</option>
+              <option value="Home Insurance">होम इन्शुरन्स</option>
             </select>
           </div>
           <div class="dash-field">
@@ -400,12 +421,12 @@
           </div>
         </div>
         <button type="submit" class="btn-action btn-enquire" style="width:100%; padding:10px; margin-top:10px;">
-          <i class="fa-solid fa-circle-plus"></i> सर्व्हिस पार्टनर मंजूर करून जोडा
+          <i class="fa-solid fa-circle-plus"></i> सर्व्हिस पार्टनर मंजूर करून लाईव्ह जोडा
         </button>
       </form>
     </section>
 
-    <!-- 7. NEW: Global Site Settings (No-Code Support & Banner Control) -->
+    <!-- 7. Global Site Settings (Synced to SPH_DB & Firestore) -->
     <section class="dash-card" id="secSettings">
       <div class="dash-card-head">
         <h3><i class="fa-solid fa-sliders"></i> ग्लोबल साईट सेटिंग्ज (WhatsApp व ऑफर नियंत्रण)</h3>
@@ -426,7 +447,7 @@
           </div>
         </div>
         <button type="submit" class="btn-search-main" style="margin-top:12px;">
-          <i class="fa-solid fa-floppy-disk"></i> ग्लोबल सेटिंग्ज सेव्ह करा
+          <i class="fa-solid fa-floppy-disk"></i> ग्लोबल सेटिंग्ज लाईव्ह सेव्ह करा
         </button>
       </form>
     </section>
@@ -467,21 +488,101 @@
     };
 
     let currentRateTab = "flats";
+    let cachedAllAdminProps = [];
 
-    function logAdminAudit(action, target, details) {
-      const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
-      const role = document.getElementById("adminRoleView")?.value || "super_admin";
-      logs.unshift({
-        time: new Date().toLocaleString("en-IN"),
-        adminRole: role,
-        action,
-        target,
-        details
-      });
-      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 100)));
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    /* --- 1. Users Management (Auto-syncs current logged-in user + Consultant role) --- */
+    function isLiveCloud() {
+      return Boolean(window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined" && firebase.firestore);
+    }
+
+    function logAdminAudit(action, target, details) {
+      const role = document.getElementById("adminRoleView")?.value || "super_admin";
+      if (window.SPH_DB && typeof window.SPH_DB.logAudit === "function") {
+        window.SPH_DB.logAudit(action, target, details, role);
+        return;
+      }
+      const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
+      logs.unshift({ time: new Date().toLocaleString("en-IN"), adminRole: role, action, target, details });
+      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 150)));
+    }
+
+    /* --- 0. Pull Live Data from Firestore when Live --- */
+    async function refreshFromCloud(showToast = false) {
+      const pill = document.getElementById("cloudModePill");
+      if (!isLiveCloud()) {
+        if (pill) {
+          pill.className = "cloud-mode-pill";
+          pill.innerHTML = `<i class="fa-solid fa-database"></i> Demo Mode`;
+        }
+        await renderAdminDashboard();
+        if (showToast) alert("सध्या Demo Mode चालू आहे. Firebase Keys जोडल्यावर Live Cloud Sync सुरू होईल.");
+        return;
+      }
+
+      if (pill) {
+        pill.className = "cloud-mode-pill live";
+        pill.innerHTML = `<i class="fa-solid fa-cloud-check"></i> Live Firestore`;
+      }
+
+      const db = firebase.firestore();
+      try {
+        const [usersSnap, revSnap, leadsSnap, kycSnap, partSnap, repSnap, rateDoc, setDoc] = await Promise.all([
+          db.collection("users").get(),
+          db.collection("reverse_leads").get(),
+          db.collection("leads").get(),
+          db.collection("kyc_requests").get(),
+          db.collection("partner_requests").get(),
+          db.collection("reports").get(),
+          db.collection("platform_settings").doc("locality_rates").get(),
+          db.collection("site_config").doc("global_settings").get()
+        ]);
+
+        if (!usersSnap.empty) {
+          const users = usersSnap.docs.map(d => ({ uid: d.id, status: "Active", ...d.data() }));
+          localStorage.setItem("sph_admin_users", JSON.stringify(users));
+        }
+        if (!revSnap.empty) {
+          const rev = revSnap.docs.map(d => ({ docId: d.id, ...d.data() }))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          localStorage.setItem("sph_reverse_leads", JSON.stringify(rev));
+        }
+        if (!leadsSnap.empty) {
+          const leads = leadsSnap.docs.map(d => ({ docId: d.id, ...d.data() }))
+            .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          localStorage.setItem("sph_leads", JSON.stringify(leads));
+        }
+        if (!kycSnap.empty) {
+          const kyc = kycSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          localStorage.setItem("sph_admin_kyc_queue", JSON.stringify(kyc));
+        }
+        if (!partSnap.empty) {
+          const parts = partSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          localStorage.setItem("sph_partner_requests", JSON.stringify(parts));
+        }
+        if (!repSnap.empty) {
+          const reps = repSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
+          localStorage.setItem("sph_reports", JSON.stringify(reps));
+        }
+        if (rateDoc.exists && rateDoc.data().flats && rateDoc.data().plots) {
+          localStorage.setItem("sph_locality_rates", JSON.stringify(rateDoc.data()));
+        }
+        if (setDoc.exists) {
+          localStorage.setItem("sph_site_settings", JSON.stringify(setDoc.data()));
+        }
+
+        if (showToast) alert("Live Firestore मधून सर्व ताजा डेटा यशस्वीरीत्या सिंक झाला!");
+      } catch (err) {
+        console.warn("Cloud sync warning:", err);
+      }
+
+      loadGlobalSiteSettings();
+      await renderAdminDashboard();
+    }
+
+    /* --- 1. Users Management (Synced with Firestore) --- */
     function getAdminUsers() {
       let users = JSON.parse(localStorage.getItem("sph_admin_users") || "null");
       if (!users) {
@@ -507,38 +608,66 @@
       return users;
     }
 
-    function toggleUserBlock(uid) {
+    async function toggleUserBlock(uid) {
       const users = getAdminUsers();
       const u = users.find(x => x.uid === uid);
       if (!u) return;
       u.status = u.status === "Active" ? "Suspended" : "Active";
       localStorage.setItem("sph_admin_users", JSON.stringify(users));
+
+      if (isLiveCloud() && !String(uid).startsWith("USR-")) {
+        try {
+          await firebase.firestore().collection("users").doc(uid).set({ status: u.status }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore user status update warning:", err);
+        }
+      }
+
       logAdminAudit("USER_STATUS", u.name, `Account changed to ${u.status}`);
       renderAdminDashboard();
     }
 
-    function assignStaffRole(uid, newRole) {
+    async function assignStaffRole(uid, newRole) {
       if (!newRole) return;
       const users = getAdminUsers();
       const u = users.find(x => x.uid === uid);
       if (!u) return;
+      u.roles = Array.isArray(u.roles) ? u.roles : ["customer"];
       if (!u.roles.includes(newRole)) u.roles.push(newRole);
       localStorage.setItem("sph_admin_users", JSON.stringify(users));
+
+      if (isLiveCloud() && !String(uid).startsWith("USR-")) {
+        try {
+          await firebase.firestore().collection("users").doc(uid).set({ roles: u.roles }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore user role update warning:", err);
+        }
+      }
+
       logAdminAudit("ROLE_ASSIGNED", u.name, `Added role: ${newRole}`);
       renderAdminDashboard();
     }
 
-    /* --- 2. Hot Reverse Buyer Leads --- */
+    /* --- 2. Hot Reverse Buyer Leads (Synced with Firestore) --- */
     function getReverseLeads() {
       return JSON.parse(localStorage.getItem("sph_reverse_leads") || "[]");
     }
 
-    function updateHotLeadStatus(id, newStatus) {
+    async function updateHotLeadStatus(id, newStatus) {
       const list = getReverseLeads();
       const item = list.find(x => x.id === id);
       if (!item) return;
       item.status = newStatus;
       localStorage.setItem("sph_reverse_leads", JSON.stringify(list));
+
+      if (isLiveCloud() && item.docId) {
+        try {
+          await firebase.firestore().collection("reverse_leads").doc(item.docId).set({ status: newStatus }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore reverse_lead update warning:", err);
+        }
+      }
+
       logAdminAudit("HOT_LEAD_STATUS", id, `Status changed to ${newStatus}`);
       renderAdminDashboard();
     }
@@ -565,12 +694,23 @@
       window.open(`https://wa.me/91${builderPhone.trim()}?text=${msg}`, "_blank");
     }
 
-    /* --- 3. Locality Price Trends Manager --- */
+    /* --- 3. Locality Price Trends Manager (Synced to Firestore) --- */
     function getLocalityRates() {
       const saved = JSON.parse(localStorage.getItem("sph_locality_rates") || "null");
-      if (saved && saved.flats && saved.plots) return saved;
+      if (saved && Array.isArray(saved.flats) && Array.isArray(saved.plots)) return saved;
       localStorage.setItem("sph_locality_rates", JSON.stringify(DEFAULT_LOCALITY_RATES));
       return JSON.parse(JSON.stringify(DEFAULT_LOCALITY_RATES));
+    }
+
+    async function persistLocalityRates(data) {
+      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      if (isLiveCloud()) {
+        try {
+          await firebase.firestore().collection("platform_settings").doc("locality_rates").set(data, { merge: true });
+        } catch (err) {
+          console.warn("Firestore locality_rates save warning:", err);
+        }
+      }
     }
 
     function switchAdminRateTab(mode) {
@@ -585,10 +725,10 @@
       const rows = data[currentRateTab] || [];
       document.getElementById("adminRatesBody").innerHTML = rows.map((r, idx) => `
         <tr>
-          <td><input class="inline-edit-input" id="rt_area_${idx}" value="${r.area}" /></td>
-          <td><input class="inline-edit-input" id="rt_val_${idx}" value="${r.rate}" /></td>
-          <td><input class="inline-edit-input" id="rt_trend_${idx}" value="${r.trend}" /></td>
-          <td><input class="inline-edit-input" style="min-width:95px;" id="rt_gr_${idx}" value="${r.growth}" /></td>
+          <td><input class="inline-edit-input" id="rt_area_${idx}" value="${escHtml(r.area)}" /></td>
+          <td><input class="inline-edit-input" id="rt_val_${idx}" value="${escHtml(r.rate)}" /></td>
+          <td><input class="inline-edit-input" id="rt_trend_${idx}" value="${escHtml(r.trend)}" /></td>
+          <td><input class="inline-edit-input" style="min-width:95px;" id="rt_gr_${idx}" value="${escHtml(r.growth)}" /></td>
           <td>
             <div style="display:flex; gap:5px;">
               <button type="button" class="btn-action btn-wa" style="padding:6px 9px;" onclick="saveSingleRateRow(${idx})">सेव्ह</button>
@@ -599,7 +739,7 @@
       `).join("");
     }
 
-    function saveSingleRateRow(idx) {
+    async function saveSingleRateRow(idx) {
       const data = getLocalityRates();
       const row = data[currentRateTab][idx];
       if (!row) return;
@@ -607,21 +747,21 @@
       row.rate = document.getElementById(`rt_val_${idx}`).value.trim() || row.rate;
       row.trend = document.getElementById(`rt_trend_${idx}`).value.trim() || row.trend;
       row.growth = document.getElementById(`rt_gr_${idx}`).value.trim() || row.growth;
-      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      await persistLocalityRates(data);
       logAdminAudit("RATE_UPDATED", row.area, `${currentRateTab}: ${row.rate}`);
-      alert(`'${row.area}' चा नवीन दर सेव्ह झाला आहे!`);
+      alert(`'${row.area}' चा नवीन दर यशस्वीरीत्या सेव्ह झाला आहे!`);
     }
 
-    function deleteRateRow(idx) {
+    async function deleteRateRow(idx) {
       if (!confirm("हा परिसर दर तक्त्यातून काढायचा आहे का?")) return;
       const data = getLocalityRates();
       const removed = data[currentRateTab].splice(idx, 1);
-      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      await persistLocalityRates(data);
       logAdminAudit("RATE_DELETED", removed[0]?.area || "", currentRateTab);
       renderRatesTable();
     }
 
-    function addNewLocalityRate(e) {
+    async function addNewLocalityRate(e) {
       e.preventDefault();
       const area = document.getElementById("newRateArea").value.trim();
       const rate = document.getElementById("newRateVal").value.trim();
@@ -636,34 +776,49 @@
         trendCls: "up",
         growth
       });
-      localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+      await persistLocalityRates(data);
       logAdminAudit("RATE_ADDED", area, `${currentRateTab}: ${rate}`);
       e.target.reset();
       renderRatesTable();
       alert("नवीन परिसर दर तक्त्यात यशस्वीरीत्या जोडला गेला!");
     }
 
-    function resetDefaultRates() {
+    async function resetDefaultRates() {
       if (!confirm("सर्व दर पुन्हा डिफॉल्ट (2026) किमतींवर आणायचे का?")) return;
-      localStorage.setItem("sph_locality_rates", JSON.stringify(DEFAULT_LOCALITY_RATES));
+      await persistLocalityRates(JSON.parse(JSON.stringify(DEFAULT_LOCALITY_RATES)));
       renderRatesTable();
     }
 
-    /* --- 4. Manual Builder Plan & UPI Activation --- */
+    /* --- 4. Manual Builder Plan Activation (Dynamic Catalog + Real Quotas) --- */
+    function populateManualPlanSelect() {
+      const sel = document.getElementById("mpPlanName");
+      const cat = window.SPH_DB.getPlanCatalog();
+      const subs = cat.subscriptions || [];
+      sel.innerHTML = subs.map(p => `
+        <option value="${escHtml(p.id)}">${escHtml(p.name)} — ₹${Number(p.price).toLocaleString("en-IN")} (${p.days} दिवस • ${p.maxProjects >= 500 ? 'Unlimited' : p.maxProjects} प्रोजेक्ट्स)</option>
+      `).join("");
+      if (subs.some(s => s.id === "growth")) sel.value = "growth";
+      autoFillPlanAmount();
+    }
+
     function autoFillPlanAmount() {
-      const parts = document.getElementById("mpPlanName").value.split("|");
-      if (parts.length === 3) {
-        document.getElementById("mpAmount").value = parts[1];
-        document.getElementById("mpDays").value = parts[2];
+      const planId = document.getElementById("mpPlanName").value;
+      const cat = window.SPH_DB.getPlanCatalog();
+      const p = (cat.subscriptions || []).find(s => s.id === planId);
+      if (p) {
+        document.getElementById("mpAmount").value = Number(p.price) || 0;
+        document.getElementById("mpDays").value = Number(p.days) || 30;
       }
     }
 
-    function activateManualBuilderPlan(e) {
+    async function activateManualBuilderPlan(e) {
       e.preventDefault();
       const company = document.getElementById("mpCompany").value.trim();
       const phone = document.getElementById("mpPhone").value.trim();
-      const planParts = document.getElementById("mpPlanName").value.split("|");
-      const planName = planParts[0];
+      const planId = document.getElementById("mpPlanName").value;
+      const cat = window.SPH_DB.getPlanCatalog();
+      const pObj = (cat.subscriptions || []).find(s => s.id === planId) || { id: planId, name: "Builder Plan", maxProjects: 15, featuredSlots: 3, verifiedBadge: true, reelsIncluded: 1 };
+
       const amount = Number(document.getElementById("mpAmount").value) || 0;
       const days = Number(document.getElementById("mpDays").value) || 30;
       const ref = document.getElementById("mpRef").value.trim() || "UPI/Manual";
@@ -673,11 +828,17 @@
       const expiryStr = expDate.toLocaleDateString("en-IN");
 
       const activePlan = {
-        name: planName,
+        planId: pObj.id,
+        name: pObj.name,
         company,
         phone,
+        maxProjects: Number(pObj.maxProjects) || 15,
+        featuredSlots: Number(pObj.featuredSlots) || 0,
+        verifiedBadge: Boolean(pObj.verifiedBadge),
+        reelsIncluded: Number(pObj.reelsIncluded) || 0,
         amount,
         days,
+        expiryISO: expDate.toISOString(),
         expiryDate: expiryStr,
         ref,
         status: "Active",
@@ -685,25 +846,44 @@
       };
       localStorage.setItem("sph_builder_plan", JSON.stringify(activePlan));
 
-      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
-      invoices.unshift({
+      // Live मोडमध्ये त्या मोबाईल नंबरच्या युजरला Firestore मध्येही प्लॅन अ‍ॅक्टिव्हेट करा
+      if (isLiveCloud()) {
+        try {
+          const uSnap = await firebase.firestore().collection("users").where("phone", "==", phone).get();
+          for (const doc of uSnap.docs) {
+            await doc.ref.set({ activePlan }, { merge: true });
+          }
+        } catch (err) {
+          console.warn("Firestore user plan sync warning:", err);
+        }
+      }
+
+      const inv = {
         invNo: "INV-" + Math.floor(10000 + Math.random() * 89999),
-        item: `${planName} — ${company} (${phone})`,
+        item: `${pObj.name} — ${company} (${phone})`,
         date: new Date().toLocaleDateString("en-IN"),
         amount,
         ref,
         status: "Paid"
-      });
+      };
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      invoices.unshift(inv);
       localStorage.setItem("sph_invoices", JSON.stringify(invoices));
 
-      logAdminAudit("PLAN_ACTIVATED", company, `${planName} | ₹${amount} | Exp: ${expiryStr}`);
-      alert(`${company} साठी '${planName}' यशस्वीरीत्या अ‍ॅक्टिव्हेट झाला! (वैधता: ${expiryStr})`);
+      if (isLiveCloud()) {
+        try {
+          await firebase.firestore().collection("invoices").doc(inv.invNo).set(inv, { merge: true });
+        } catch (err) {}
+      }
+
+      logAdminAudit("PLAN_ACTIVATED", company, `${pObj.name} | ₹${amount} | Exp: ${expiryStr}`);
+      alert(`${company} साठी '${pObj.name}' यशस्वीरीत्या अ‍ॅक्टिव्हेट झाला! (कमाल प्रोजेक्ट्स: ${activePlan.maxProjects >= 500 ? 'Unlimited' : activePlan.maxProjects} • वैधता: ${expiryStr})`);
       e.target.reset();
-      autoFillPlanAmount();
+      populateManualPlanSelect();
       renderAdminDashboard();
     }
 
-    /* --- 5. KYC Verification Queue --- */
+    /* --- 5. KYC Verification Queue (Synced to Firestore) --- */
     function getKycRequests() {
       let list = JSON.parse(localStorage.getItem("sph_admin_kyc_queue") || "null");
       const submittedKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "null");
@@ -711,35 +891,19 @@
 
       if (!list) {
         list = [
-          {
-            id: "KYC-101",
-            company: "कृष्णा रिअॅल्टी ग्रुप, सांगली",
-            pan: "AAKCK4521R",
-            gst: "27AAKCK4521R1Z2",
-            rera: "P53100048210",
-            doc: "gst_certificate.pdf",
-            status: "Verified"
-          },
-          {
-            id: "KYC-102",
-            company: "सह्याद्री कन्स्ट्रक्शन्स, मिरज",
-            pan: "ABFCS8820P",
-            gst: "27ABFCS8820P1Z8",
-            rera: "P53100051904",
-            doc: "shopact_proof.pdf",
-            status: "Under Review"
-          }
+          { id: "KYC-101", company: "कृष्णा रिअॅल्टी ग्रुप, सांगली", pan: "AAKCK4521R", gst: "27AAKCK4521R1Z2", rera: "P53100048210", doc: "gst_certificate.pdf", status: "Verified" },
+          { id: "KYC-102", company: "सह्याद्री कन्स्ट्रक्शन्स, मिरज", pan: "ABFCS8820P", gst: "27ABFCS8820P1Z8", rera: "P53100051904", doc: "shopact_proof.pdf", status: "Under Review" }
         ];
       }
 
       if (submittedKyc && submittedKyc.pan && !list.some(x => x.pan === submittedKyc.pan)) {
         list.unshift({
-          id: "KYC-" + Math.floor(200 + Math.random() * 700),
-          company: prof.company || "नवीन बिल्डर नोंदणी",
+          id: submittedKyc.id || ("KYC-" + Math.floor(200 + Math.random() * 700)),
+          company: submittedKyc.company || prof.company || "नवीन बिल्डर नोंदणी",
           pan: submittedKyc.pan,
           gst: submittedKyc.gst || "-",
           rera: submittedKyc.rera || "-",
-          doc: submittedKyc.docName || "proof.pdf",
+          doc: submittedKyc.doc || submittedKyc.docName || "proof.pdf",
           status: submittedKyc.status || "Under Review"
         });
       }
@@ -747,7 +911,7 @@
       return list;
     }
 
-    function updateKycStatus(id, status) {
+    async function updateKycStatus(id, status) {
       const list = getKycRequests();
       const item = list.find(x => x.id === id);
       if (!item) return;
@@ -760,29 +924,47 @@
         localStorage.setItem("sph_builder_kyc", JSON.stringify(activeKyc));
       }
 
+      if (isLiveCloud() && (item.docId || item.pan)) {
+        try {
+          await firebase.firestore().collection("kyc_requests").doc(item.docId || item.pan).set({ status }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore KYC update warning:", err);
+        }
+      }
+
       logAdminAudit("KYC_" + status.toUpperCase(), item.company, `KYC ID ${id} marked ${status}`);
       renderAdminDashboard();
     }
 
-    /* --- 6. Service Partners Approve / Reject / Direct Add --- */
+    /* --- 6. Service Partners Approve / Delete / Direct Add --- */
     function getServicePartners() {
       return JSON.parse(localStorage.getItem("sph_partner_requests") || "[]");
     }
 
-    function updatePartnerStatus(idx, status) {
+    async function updatePartnerStatus(idx, status) {
       const list = getServicePartners();
-      if (!list[idx]) return;
+      const target = list[idx];
+      if (!target) return;
+      const targetName = target.name || "Partner";
+
       if (status === "DELETE") {
         list.splice(idx, 1);
+        if (isLiveCloud() && target.docId) {
+          try { await firebase.firestore().collection("partner_requests").doc(target.docId).delete(); } catch (e) {}
+        }
       } else {
-        list[idx].status = status;
+        target.status = status;
+        if (isLiveCloud() && target.docId) {
+          try { await firebase.firestore().collection("partner_requests").doc(target.docId).set({ status }, { merge: true }); } catch (e) {}
+        }
       }
+
       localStorage.setItem("sph_partner_requests", JSON.stringify(list));
-      logAdminAudit("PARTNER_" + status, list[idx]?.name || "Partner", `Partner updated`);
+      logAdminAudit("PARTNER_" + status, targetName, `Status -> ${status}`);
       renderAdminDashboard();
     }
 
-    function addServicePartnerByAdmin(e) {
+    async function addServicePartnerByAdmin(e) {
       e.preventDefault();
       const list = getServicePartners();
       const item = {
@@ -791,39 +973,44 @@
         category: document.getElementById("spCat").value,
         phone: document.getElementById("spPhone").value.trim(),
         city: document.getElementById("spCity").value.trim(),
-        status: "Approved"
+        status: "Approved",
+        createdAt: new Date().toISOString()
       };
+
+      if (isLiveCloud()) {
+        try {
+          const ref = await firebase.firestore().collection("partner_requests").add(item);
+          item.docId = ref.id;
+        } catch (err) {
+          console.warn("Firestore partner add warning:", err);
+        }
+      }
+
       list.unshift(item);
       localStorage.setItem("sph_partner_requests", JSON.stringify(list));
       logAdminAudit("PARTNER_ADDED", item.name, item.category);
       e.target.reset();
       renderAdminDashboard();
-      alert("नवीन सर्व्हिस पार्टनर मंजूर करून जोडला गेला!");
+      alert("नवीन सर्व्हिस पार्टनर मंजूर करून Services पेजवर लाईव्ह जोडला गेला!");
     }
 
-    /* --- 7. Global Site Settings --- */
+    /* --- 7. Global Site Settings (Synced via SPH_DB) --- */
     function loadGlobalSiteSettings() {
-      const s = JSON.parse(localStorage.getItem("sph_site_settings") || "null") || {
-        waPhone: "9423151668",
-        email: "support@sanglipropertyhub.com",
-        announcement: "सांगली जिल्ह्यातील खात्रीशीर फ्लॅट्स व कलेक्टर NA प्लॉट्सवर खास लॉन्च ऑफर्स!"
-      };
+      const s = window.SPH_DB.getSiteSettings();
       document.getElementById("setWaPhone").value = s.waPhone || "9423151668";
       document.getElementById("setEmail").value = s.email || "";
       document.getElementById("setAnnouncement").value = s.announcement || "";
     }
 
-    function saveGlobalSiteSettings(e) {
+    async function saveGlobalSiteSettings(e) {
       e.preventDefault();
-      const settings = {
+      const settings = await window.SPH_DB.saveSiteSettings({
         waPhone: document.getElementById("setWaPhone").value.trim(),
         email: document.getElementById("setEmail").value.trim(),
-        announcement: document.getElementById("setAnnouncement").value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-      localStorage.setItem("sph_site_settings", JSON.stringify(settings));
+        announcement: document.getElementById("setAnnouncement").value.trim()
+      });
       logAdminAudit("SETTINGS_UPDATED", "Global Site Settings", `WA: ${settings.waPhone}`);
-      alert("ग्लोबल साईट सेटिंग्ज यशस्वीरीत्या सेव्ह झाल्या!");
+      alert("ग्लोबल साईट सेटिंग्ज संपूर्ण पोर्टलवर यशस्वीरीत्या सेव्ह झाल्या!");
     }
 
     /* --- Role View Filter --- */
@@ -842,17 +1029,15 @@
       show("secSettings", role === "super_admin");
     }
 
-    /* --- CSV Export --- */
-    function exportCSV(dataset) {
+    /* --- CSV Export (Uses Full Unified Property List) --- */
+    async function exportCSV(dataset) {
       let rows = [];
-      let filename = `sph_${dataset}.csv`;
-      const demoProps = window.SPH_DEMO_PROPERTIES || [];
+      const filename = `sph_${dataset}.csv`;
 
       if (dataset === "properties") {
-        const list = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
-        const src = list.length ? list : demoProps;
-        rows = [["ID", "Title", "Taluka", "Location", "Type", "Price", "Status"]];
-        src.forEach(p => rows.push([p.id, p.title, p.taluka, p.location, p.type, p.price, p.approvalStatus || "approved"]));
+        const src = cachedAllAdminProps.length ? cachedAllAdminProps : await window.SPH_DB.getAllPropertiesForAdmin();
+        rows = [["ID", "Title", "Role", "Taluka", "Location", "Type", "Price", "Status", "Views"]];
+        src.forEach(p => rows.push([p.id, p.title, p.ownerRole || "builder", p.taluka, p.location, p.type, p.price, p.approvalStatus || "approved", p.views || 0]));
       } else if (dataset === "reverse_leads") {
         const list = getReverseLeads();
         rows = [["ReqID", "Name", "Phone", "Type", "Area", "Budget", "Details", "Status"]];
@@ -864,14 +1049,14 @@
       } else if (dataset === "users") {
         const list = getAdminUsers();
         rows = [["UID", "Name", "Phone", "Email", "Roles", "Status"]];
-        list.forEach(u => rows.push([u.uid, u.name, u.phone, u.email, u.roles.join("|"), u.status]));
+        list.forEach(u => rows.push([u.uid, u.name, u.phone, u.email, (u.roles || []).join("|"), u.status]));
       } else if (dataset === "invoices") {
         const list = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
         rows = [["InvoiceNo", "Item", "Date", "Amount", "Ref", "Status"]];
         list.forEach(i => rows.push([i.invNo, i.item, i.date, i.amount, i.ref || "-", i.status]));
       }
 
-      const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -881,11 +1066,9 @@
     }
 
     /* --- Master Render Function --- */
-    function renderAdminDashboard() {
-      const props = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
-      const demoProps = window.SPH_DEMO_PROPERTIES || [];
-      const allProps = props.length ? props : demoProps;
-      const pendingProps = allProps.filter(p => p.approvalStatus === "pending").length;
+    async function renderAdminDashboard() {
+      cachedAllAdminProps = await window.SPH_DB.getAllPropertiesForAdmin();
+      const pendingProps = cachedAllAdminProps.filter(p => (p.approvalStatus || "pending") === "pending").length;
       const users = getAdminUsers();
       const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
       const hotLeads = getReverseLeads();
@@ -895,7 +1078,7 @@
 
       const totalRev = invoices.reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
 
-      document.getElementById("adKpiProps").textContent = allProps.length;
+      document.getElementById("adKpiProps").textContent = cachedAllAdminProps.length;
       document.getElementById("adKpiPending").textContent = `${pendingProps} मंजुरी प्रलंबित`;
       document.getElementById("adKpiUsers").textContent = users.length;
       document.getElementById("adKpiLeads").textContent = leads.length + hotLeads.length;
@@ -905,18 +1088,18 @@
       document.getElementById("adKpiReports").textContent = reports.length;
       document.getElementById("hotLeadsCountPill").textContent = `${hotLeads.length} Hot Leads`;
 
-      // Render Hot Reverse Buyer Leads
+      // 1. Hot Reverse Buyer Leads
       const hotBody = document.getElementById("hotLeadsTableBody");
       hotBody.innerHTML = hotLeads.length
         ? hotLeads.map(l => {
             const st = l.status || "Hot Buyer Lead";
             return `
               <tr>
-                <td><strong>${l.customerName}</strong><br/><small><a href="tel:${l.phone}" style="color:#B45309;">${l.phone}</a> • ${l.id}</small></td>
-                <td><strong>${l.propertyType}</strong><br/><small>${l.talukaArea}</small></td>
-                <td><strong>${l.budget}</strong><br/><small>${l.details || "-"}</small></td>
+                <td><strong>${escHtml(l.customerName)}</strong><br/><small><a href="tel:${escHtml(l.phone)}" style="color:#B45309;">${escHtml(l.phone)}</a> • ${escHtml(l.id)}</small></td>
+                <td><strong>${escHtml(l.propertyType)}</strong><br/><small>${escHtml(l.talukaArea)}</small></td>
+                <td><strong>${escHtml(l.budget)}</strong><br/><small>${escHtml(l.details || "-")}</small></td>
                 <td>
-                  <select onchange="updateHotLeadStatus('${l.id}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px; font-weight:700;">
+                  <select onchange="updateHotLeadStatus('${escHtml(l.id)}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px; font-weight:700;">
                     <option value="Hot Buyer Lead" ${st === "Hot Buyer Lead" ? "selected" : ""}>🔥 New Hot Lead</option>
                     <option value="Forwarded" ${st === "Forwarded" ? "selected" : ""}>📤 Forwarded</option>
                     <option value="Site Visit" ${st === "Site Visit" ? "selected" : ""}>🏡 Site Visit</option>
@@ -924,7 +1107,7 @@
                   </select>
                 </td>
                 <td>
-                  <button class="btn-action btn-wa" style="padding:6px 10px; white-space:nowrap;" onclick="forwardHotLeadWhatsApp('${l.id}')">
+                  <button type="button" class="btn-action btn-wa" style="padding:6px 10px; white-space:nowrap;" onclick="forwardHotLeadWhatsApp('${escHtml(l.id)}')">
                     <i class="fa-brands fa-whatsapp"></i> फॉरवर्ड करा
                   </button>
                 </td>
@@ -932,36 +1115,36 @@
           }).join("")
         : `<tr><td colspan="5" style="text-align:center; color:#64748B; padding:16px;">होमपेजवरील "मला प्रॉपर्टी हवी आहे" फॉर्ममधून ग्राहक गरज भरताच इथे दिसेल.</td></tr>`;
 
-      // Render Locality Rates Table
+      // 2. Locality Rates
       renderRatesTable();
 
-      // Render KYC Table
+      // 3. KYC Table
       document.getElementById("kycTableBody").innerHTML = kycList.map(k => {
         const cls = k.status === "Verified" ? "pill-verified" : k.status === "Rejected" ? "pill-rejected" : "pill-pending";
         return `
           <tr>
-            <td><strong>${k.company}</strong><br/><small>${k.id}</small></td>
-            <td>PAN: ${k.pan}<br/><small>GST: ${k.gst}</small></td>
-            <td>RERA: ${k.rera}<br/><small><i class="fa-solid fa-lock"></i> ${k.doc}</small></td>
-            <td><span class="pill-status ${cls}">${k.status}</span></td>
+            <td><strong>${escHtml(k.company)}</strong><br/><small>${escHtml(k.id)}</small></td>
+            <td>PAN: ${escHtml(k.pan)}<br/><small>GST: ${escHtml(k.gst)}</small></td>
+            <td>RERA: ${escHtml(k.rera)}<br/><small><i class="fa-solid fa-lock"></i> ${escHtml(k.doc)}</small></td>
+            <td><span class="pill-status ${cls}">${escHtml(k.status)}</span></td>
             <td>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn-action btn-wa" style="padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Verified')">Approve</button>
-                <button class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updateKycStatus('${k.id}', 'Rejected')">Reject</button>
+                <button type="button" class="btn-action btn-wa" style="padding:6px 10px;" onclick="updateKycStatus('${escHtml(k.id)}', 'Verified')">Approve</button>
+                <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updateKycStatus('${escHtml(k.id)}', 'Rejected')">Reject</button>
               </div>
             </td>
           </tr>`;
       }).join("");
 
-      // Render Users Table (with Consultant Role)
+      // 4. Users Table
       document.getElementById("usersTableBody").innerHTML = users.map(u => `
         <tr>
-          <td><strong>${u.name}</strong><br/><small>${u.phone} • ${u.email}</small></td>
-          <td>${(u.roles || []).map(r => `<span class="badge badge-rera" style="margin:2px;">${r}</span>`).join("")}</td>
-          <td><span class="pill-status ${u.status === 'Active' ? 'pill-approved' : 'pill-rejected'}">${u.status}</span></td>
+          <td><strong>${escHtml(u.name)}</strong><br/><small>${escHtml(u.phone)} • ${escHtml(u.email)}</small></td>
+          <td>${(u.roles || []).map(r => `<span class="badge badge-rera" style="margin:2px;">${escHtml(r)}</span>`).join("")}</td>
+          <td><span class="pill-status ${u.status === 'Active' ? 'pill-approved' : 'pill-rejected'}">${escHtml(u.status)}</span></td>
           <td>
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <select onchange="assignStaffRole('${u.uid}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px;">
+              <select onchange="assignStaffRole('${escHtml(u.uid)}', this.value)" style="padding:5px; border-radius:6px; border:1px solid #CBD5E1; font-size:11.5px;">
                 <option value="">+ रोल जोडा</option>
                 <option value="builder">Builder</option>
                 <option value="landowner">Landowner</option>
@@ -970,14 +1153,14 @@
                 <option value="finance_admin">Finance Admin</option>
                 <option value="support_admin">Support Admin</option>
               </select>
-              <button class="btn-pill" style="color:${u.status === 'Active' ? '#FCA5A5' : '#86EFAC'};" onclick="toggleUserBlock('${u.uid}')">
+              <button type="button" class="btn-pill" style="color:${u.status === 'Active' ? '#FCA5A5' : '#86EFAC'};" onclick="toggleUserBlock('${escHtml(u.uid)}')">
                 ${u.status === 'Active' ? 'Suspend' : 'Activate'}
               </button>
             </div>
           </td>
         </tr>`).join("");
 
-      // Render Partner Requests with Approve / Reject / Delete
+      // 5. Service Partners
       const partners = getServicePartners();
       const pWrap = document.getElementById("partnerRequestsList");
       pWrap.innerHTML = partners.length
@@ -987,21 +1170,22 @@
             return `
               <div class="partner-row">
                 <div>
-                  <strong>${p.name}</strong> <span class="pill-status ${cls}">${st}</span><br/>
-                  <small style="color:#475569;">${p.category} • ${p.phone} • ${p.city}</small>
+                  <strong>${escHtml(p.name)}</strong> <span class="pill-status ${cls}">${escHtml(st)}</span><br/>
+                  <small style="color:#475569;">${escHtml(p.category)} • ${escHtml(p.phone)} • ${escHtml(p.city)}</small>
                 </div>
                 <div style="display:flex; gap:6px;">
-                  <button class="btn-action btn-wa" style="padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'Approved')">Approve</button>
-                  <button class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'DELETE')">काढा</button>
+                  <button type="button" class="btn-action btn-wa" style="padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'Approved')">Approve</button>
+                  <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px;" onclick="updatePartnerStatus(${idx}, 'DELETE')">काढा</button>
                 </div>
               </div>`;
           }).join("")
         : `<p style="font-size:12.5px; color:#64748B;">सध्या कोणतीही नवीन सर्व्हिस पार्टनर विनंती प्रलंबित नाही. खालील फॉर्मने तुम्ही थेट पार्टनर जोडू शकता.</p>`;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
+      populateManualPlanSelect();
       loadGlobalSiteSettings();
-      renderAdminDashboard();
+      await refreshFromCloud(false);
     });
   </script>
 </body>
