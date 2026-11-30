@@ -8,40 +8,49 @@
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
   <style>
+    /* --- 3D Luxury 15 Calculator Selector Grid --- */
     .calc-selector-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 9px;
       margin-bottom: 18px;
     }
     .calc-pill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 10px 11px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      font-weight: 700;
-      color: var(--text-dark);
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s;
+      font-weight: 800;
+      color: #090D16;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.04), 0 6px 14px rgba(15, 23, 42, 0.05);
+      transition: all 0.18s ease;
+    }
+    .calc-pill-card:hover {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      transform: translateY(-1px);
     }
     .calc-pill-card i {
-      color: var(--accent);
+      color: #D97706;
       font-size: 15px;
       width: 20px;
       text-align: center;
+      flex-shrink: 0;
     }
     .calc-pill-card.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 68%, #2C1D07 100%);
+      color: #FCD34D;
+      border-color: #F59E0B;
+      box-shadow: 0 5px 14px rgba(9, 13, 22, 0.25);
     }
-    .calc-pill-card.active i { color: var(--gold); }
+    .calc-pill-card.active i { color: #FDE047; }
 
+    /* --- Workspace & Active Calculator Card --- */
     .calc-workspace {
       display: grid;
       grid-template-columns: 1fr;
@@ -49,80 +58,146 @@
     }
     .calc-panel {
       display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #D97706;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05), 0 12px 26px rgba(15, 23, 42, 0.08);
     }
     .calc-panel.active { display: block; }
     .calc-panel h3 {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #090D16;
       margin-bottom: 4px;
     }
     .calc-sub {
       font-size: 12px;
-      color: var(--text-muted);
+      color: #475569;
       margin-bottom: 14px;
+    }
+    .stamp-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 16px;
+      margin-bottom: 10px;
     }
     .calc-inputs {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 11px;
       margin-bottom: 14px;
     }
     .calc-inputs label {
       display: block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 4px;
-      color: var(--text-dark);
+      color: #334155;
     }
     .calc-inputs input,
     .calc-inputs select {
       width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
       font-size: 13.5px;
-      background: var(--bg-body);
+      font-weight: 700;
+      color: #090D16;
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
+    .calc-inputs input:focus,
+    .calc-inputs select:focus {
+      border-color: #D97706;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    /* --- Result Cards --- */
     .res-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 10px;
+      margin-top: 16px;
     }
     .res-card {
-      background: var(--bg-body);
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      border-left: 3px solid var(--primary);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #0F172A;
+      padding: 12px 13px;
+      border-radius: 12px;
     }
     .res-card.highlight {
-      background: var(--gold-light);
-      border-left-color: var(--accent);
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 68%, #2C1D07 100%);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-left: 4px solid #F59E0B;
     }
     .res-card small {
       display: block;
       font-size: 11.5px;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 3px;
     }
     .res-card strong {
-      font-size: 17px;
-      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 800;
+      color: #090D16;
     }
+    .res-card.highlight small {
+      color: #CBD5E1;
+    }
+    .res-card.highlight strong {
+      color: #FDE047;
+    }
+
+    /* --- Luxury Sidebar Home Loan Box --- */
+    .loan-cta-lux {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.24) 0%, transparent 48%),
+        linear-gradient(145deg, #090D16 0%, #162032 62%, #2C1D07 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 18px;
+      padding: 16px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(9, 13, 22, 0.24);
+    }
+    .loan-cta-lux h3 {
+      color: #FCD34D;
+      font-size: 15.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .loan-cta-lux p {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin-bottom: 12px;
+    }
+
     .disclaimer-bar {
-      background: #FFF8E1;
-      border: 1px solid #FFE082;
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 12px;
+      padding: 11px 13px;
       font-size: 11.5px;
-      color: #5D4037;
+      color: #78350F;
       margin-top: 14px;
     }
+
     @media (min-width: 768px) {
       .calc-selector-grid { grid-template-columns: repeat(5, 1fr); }
       .calc-workspace { grid-template-columns: 2fr 1fr; align-items: start; }
@@ -137,7 +212,7 @@
 
   <section class="page-banner">
     <div class="container">
-      <h2><i class="fa-solid fa-calculator"></i> 15 प्रॉपर्टी फायनान्शियल कॅल्क्युलेटर्स</h2>
+      <h2><i class="fa-solid fa-calculator" style="color:#FCD34D;"></i> 15 प्रॉपर्टी फायनान्शियल कॅल्क्युलेटर्स</h2>
       <p>होम लोन EMI, महाराष्ट्र स्टॅम्प ड्युटी, गुंठे कन्व्हर्टर, बांधकाम खर्च आणि ROI एकाच छताखाली</p>
     </div>
   </section>
@@ -174,7 +249,7 @@
             <div><label>वार्षिक व्याजदर (%)</label><input type="number" step="0.05" id="emiRate" value="8.75" /></div>
             <div><label>मुदत (वर्षे)</label><input type="number" id="emiYears" value="20" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcEMI()">EMI मोजा</button>
+          <button type="button" class="btn-search-main" onclick="calcEMI()">EMI मोजा</button>
           <div id="res-emi"></div>
         </div>
 
@@ -188,7 +263,7 @@
             <div><label>व्याजदर (%)</label><input type="number" step="0.1" id="elRate" value="8.75" /></div>
             <div><label>मुदत (वर्षे)</label><input type="number" id="elYears" value="20" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcEligibility()">पात्रता तपासा</button>
+          <button type="button" class="btn-search-main" onclick="calcEligibility()">पात्रता तपासा</button>
           <div id="res-eligibility"></div>
         </div>
 
@@ -207,32 +282,35 @@
               </div>
             </div>
           </div>
-          <button class="btn-search-main" onclick="calcAffordability()">बजेट काढा</button>
+          <button type="button" class="btn-search-main" onclick="calcAffordability()">बजेट काढा</button>
           <div id="res-affordability"></div>
         </div>
 
-        <!-- 4. Stamp Duty -->
+        <!-- 4. Stamp Duty (Synced with Admin Monetization) -->
         <div class="calc-panel" id="panel-stampduty">
           <h3>4. महाराष्ट्र स्टॅम्प ड्युटी व रजिस्ट्रेशन कॅल्क्युलेटर</h3>
+          <div class="stamp-live-badge" id="stampSyncPill">
+            <i class="fa-solid fa-rotate"></i> अ‍ॅडमिन अद्ययावत दर (2026)
+          </div>
           <p class="calc-sub" id="stampMetaInfo">अधिकृत दरांवर आधारित अंदाजे नोंदणी खर्च</p>
           <div class="calc-inputs">
             <div><label>प्रॉपर्टी किंमत / करार मूल्य (₹)</label><input type="number" id="sdValue" value="4200000" /></div>
             <div><label>स्थानिक क्षेत्र (Location)</label>
-              <select id="sdLoc">
+              <select id="sdLoc" onchange="runSyncedStampDuty()">
                 <option value="municipal_corp">महापालिका (सांगली-मिरज-कुपवाड)</option>
                 <option value="nagar_parishad">नगरपरिषद (इस्लामपूर, विटा, तासगाव)</option>
                 <option value="gram_panchayat">ग्रामपंचायत / ग्रामीण भाग</option>
               </select>
             </div>
             <div><label>खरेदीदार प्रकार (सवलतीनुसार)</label>
-              <select id="sdBuyer">
+              <select id="sdBuyer" onchange="runSyncedStampDuty()">
                 <option value="male">पुरुष (Male)</option>
                 <option value="female">महिला (Female — 1% सवलत लागू असल्यास)</option>
                 <option value="joint">संयुक्त (Joint Male + Female)</option>
               </select>
             </div>
           </div>
-          <button class="btn-search-main" onclick="calcStampDuty()">नोंदणी खर्च मोजा</button>
+          <button type="button" class="btn-search-main" onclick="runSyncedStampDuty()">नोंदणी खर्च मोजा</button>
           <div id="res-stampduty"></div>
         </div>
 
@@ -252,7 +330,7 @@
               </select>
             </div>
           </div>
-          <button class="btn-search-main" onclick="calcAreaConvert()">रूपांतरण करा</button>
+          <button type="button" class="btn-search-main" onclick="calcAreaConvert()">रूपांतरण करा</button>
           <div id="res-area"></div>
         </div>
 
@@ -264,7 +342,7 @@
             <div><label>एकूण किंमत (₹)</label><input type="number" id="psPrice" value="4200000" /></div>
             <div><label>एकूण क्षेत्रफळ (Sq.Ft.)</label><input type="number" id="psArea" value="980" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcPricePerSqft()">दर मोजा</button>
+          <button type="button" class="btn-search-main" onclick="calcPricePerSqft()">दर मोजा</button>
           <div id="res-pricesqft"></div>
         </div>
 
@@ -276,7 +354,7 @@
             <div><label>प्रॉपर्टी किंमत (₹)</label><input type="number" id="dpPrice" value="4200000" /></div>
             <div><label>डाउन पेमेंट टक्केवारी (%)</label><input type="number" id="dpPercent" value="20" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcDownPayment()">हिशोब करा</button>
+          <button type="button" class="btn-search-main" onclick="calcDownPayment()">हिशोब करा</button>
           <div id="res-downpayment"></div>
         </div>
 
@@ -290,7 +368,7 @@
             <div><label>अपेक्षित विक्री किंमत (₹)</label><input type="number" id="roiSell" value="3200000" /></div>
             <div><label>कालावधी (वर्षे)</label><input type="number" id="roiYears" value="5" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcROI()">ROI काढा</button>
+          <button type="button" class="btn-search-main" onclick="calcROI()">ROI काढा</button>
           <div id="res-roi"></div>
         </div>
 
@@ -303,7 +381,7 @@
             <div><label>मासिक भाडे (₹)</label><input type="number" id="ryRent" value="14000" /></div>
             <div><label>वार्षिक मेन्टेनन्स / टॅक्स (₹)</label><input type="number" id="ryExp" value="18000" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcRentalYield()">परतावा मोजा</button>
+          <button type="button" class="btn-search-main" onclick="calcRentalYield()">परतावा मोजा</button>
           <div id="res-rentalyield"></div>
         </div>
 
@@ -317,7 +395,7 @@
             <div><label>कालावधी (वर्षे)</label><input type="number" id="rbYears" value="10" /></div>
             <div><label>वार्षिक भाडे वाढ (%)</label><input type="number" id="rbInc" value="5" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcRentVsBuy()">तुलना पहा</button>
+          <button type="button" class="btn-search-main" onclick="calcRentVsBuy()">तुलना पहा</button>
           <div id="res-rentvsbuy"></div>
         </div>
 
@@ -331,7 +409,7 @@
             <div><label>उर्वरित मुदत (वर्षे)</label><input type="number" id="ppYears" value="15" /></div>
             <div><label>भरायची अतिरिक्त रक्कम (₹)</label><input type="number" id="ppExtra" value="500000" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcPrepayment()">बचत मोजा</button>
+          <button type="button" class="btn-search-main" onclick="calcPrepayment()">बचत मोजा</button>
           <div id="res-prepayment"></div>
         </div>
 
@@ -344,7 +422,7 @@
             <div><label>अपेक्षित वार्षिक वाढ (%)</label><input type="number" step="0.5" id="apRate" value="8" /></div>
             <div><label>कालावधी (वर्षे)</label><input type="number" id="apYears" value="5" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcAppreciation()">अंदाज काढा</button>
+          <button type="button" class="btn-search-main" onclick="calcAppreciation()">अंदाज काढा</button>
           <div id="res-appreciation"></div>
         </div>
 
@@ -363,7 +441,7 @@
               </select>
             </div>
           </div>
-          <button class="btn-search-main" onclick="calcConstruction()">बांधकाम खर्च मोजा</button>
+          <button type="button" class="btn-search-main" onclick="calcConstruction()">बांधकाम खर्च मोजा</button>
           <div id="res-construction"></div>
         </div>
 
@@ -375,7 +453,7 @@
             <div><label>लांबी (फूट)</label><input type="number" step="any" id="pmLen" value="60" /></div>
             <div><label>रुंदी (फूट)</label><input type="number" step="any" id="pmWid" value="40" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcPlotMeasure()">क्षेत्रफळ काढा</button>
+          <button type="button" class="btn-search-main" onclick="calcPlotMeasure()">क्षेत्रफळ काढा</button>
           <div id="res-plotmeasure"></div>
         </div>
 
@@ -387,7 +465,7 @@
             <div><label>Super Built-up Area (Sq.Ft.)</label><input type="number" id="caSuper" value="1050" /></div>
             <div><label>लोडींग टक्केवारी (% — सामान्यतः 25% ते 32%)</label><input type="number" id="caLoading" value="28" /></div>
           </div>
-          <button class="btn-search-main" onclick="calcCarpetArea()">कार्पेट एरिया काढा</button>
+          <button type="button" class="btn-search-main" onclick="calcCarpetArea()">कार्पेट एरिया काढा</button>
           <div id="res-carpet"></div>
         </div>
 
@@ -396,18 +474,19 @@
         </div>
       </div>
 
-      <!-- Right Sidebar: Home Loan Lead CTA + Calculation History -->
+      <!-- Right Sidebar: Luxury Home Loan CTA + Calculation History -->
       <div>
-        <div class="info-box" style="border-left:4px solid var(--accent);">
+        <div class="loan-cta-lux">
           <h3><i class="fa-solid fa-landmark"></i> कमी व्याजदरात होम लोन हवे का?</h3>
-          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
-            सांगलीतील प्रमुख सरकारी व खाजगी बँकांचे होम लोन ऑफर तपासा आणि मोफत पात्रता सल्ला घ्या.
-          </p>
+          <p>सांगलीतील प्रमुख सरकारी व खाजगी बँकांचे होम लोन ऑफर तपासा आणि मोफत पात्रता सल्ला घ्या.</p>
           <a href="./services.html#homeloan" class="btn-search-main">होम लोन चौकशी करा →</a>
         </div>
 
         <div class="info-box">
-          <h3><i class="fa-solid fa-clock-rotate-left"></i> अलीकडील हिशोब (History)</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="margin-bottom:0;"><i class="fa-solid fa-clock-rotate-left"></i> अलीकडील हिशोब</h3>
+            <button type="button" class="btn-pill" style="padding:4px 9px; font-size:11px;" onclick="clearToolHistory()">साफ करा</button>
+          </div>
           <div id="calcHistoryList"></div>
         </div>
       </div>
@@ -427,17 +506,147 @@
   <script src="../js/calculators.js"></script>
 
   <script>
+    const DEFAULT_STAMP_RATES_CFG = {
+      effectiveDate: "2026-04-01",
+      sourceName: "IGR Maharashtra (अंदाजित दर — अधिकृत पोर्टलवर खात्री करा)",
+      regPercent: 1,
+      regCap: 30000,
+      rates: {
+        municipal_corp: { label: "महापालिका (सांगली-मिरज-कुपवाड)", male: 6, female: 5, joint: 5.5 },
+        nagar_parishad: { label: "नगरपरिषद (इस्लामपूर, विटा, तासगाव)", male: 5, female: 4, joint: 4.5 },
+        gram_panchayat: { label: "ग्रामपंचायत / ग्रामीण भाग", male: 4, female: 3, joint: 3.5 }
+      }
+    };
+
+    let activeStampConfig = JSON.parse(JSON.stringify(DEFAULT_STAMP_RATES_CFG));
+
+    async function syncStampDutyFromAdmin() {
+      // 1. आधी Admin ने लोकलमध्ये सेव्ह केलेले दर तपासा
+      try {
+        const localCfg = JSON.parse(localStorage.getItem("sph_stamp_config") || "null");
+        if (localCfg && localCfg.rates) {
+          activeStampConfig = { ...DEFAULT_STAMP_RATES_CFG, ...localCfg };
+        }
+      } catch (e) {}
+
+      // 2. Firebase Live असल्यास Firestore मधून ताजे दर आणा
+      if (window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+        try {
+          const doc = await firebase.firestore().collection("platform_settings").doc("stamp_duty_rates").get();
+          if (doc.exists && doc.data().rates) {
+            activeStampConfig = { ...activeStampConfig, ...doc.data() };
+            localStorage.setItem("sph_stamp_config", JSON.stringify(activeStampConfig));
+          }
+        } catch (err) {
+          console.warn("Firestore stamp_duty_rates fallback:", err);
+        }
+      }
+
+      // 3. calculators.js मधील लोडरही सिंक ठेवा
+      if (typeof loadDynamicStampDutyRates === "function") {
+        try { await loadDynamicStampDutyRates(); } catch (e) {}
+      }
+
+      const metaEl = document.getElementById("stampMetaInfo");
+      const pillEl = document.getElementById("stampSyncPill");
+      if (metaEl) {
+        metaEl.textContent = `स्रोत: ${activeStampConfig.sourceName} • लागू दिनांक: ${activeStampConfig.effectiveDate}`;
+      }
+      if (pillEl) {
+        const mc = activeStampConfig.rates.municipal_corp;
+        pillEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> महापालिका दर: पुरुष ${mc.male}% • महिला ${mc.female}% • रजिस्ट्रेशन ${activeStampConfig.regPercent}% (कमाल ₹${Number(activeStampConfig.regCap || 30000).toLocaleString("en-IN")})`;
+      }
+    }
+
+    function runSyncedStampDuty() {
+      const val = Number(document.getElementById("sdValue").value) || 0;
+      const locKey = document.getElementById("sdLoc").value;
+      const buyerKey = document.getElementById("sdBuyer").value;
+      const locRates = (activeStampConfig.rates && activeStampConfig.rates[locKey]) || DEFAULT_STAMP_RATES_CFG.rates.municipal_corp;
+
+      const sdPct = Number(locRates[buyerKey]) || 6;
+      const stampAmt = Math.round((val * sdPct) / 100);
+      const regPct = Number(activeStampConfig.regPercent) || 1;
+      const regCap = Number(activeStampConfig.regCap) || 30000;
+      const regAmt = Math.min(Math.round((val * regPct) / 100), regCap);
+      const totalGovCost = stampAmt + regAmt;
+      const grandTotal = val + totalGovCost;
+
+      document.getElementById("res-stampduty").innerHTML = `
+        <div class="res-grid">
+          <div class="res-card">
+            <small>स्टॅम्प ड्युटी (${sdPct}%)</small>
+            <strong>₹${stampAmt.toLocaleString("en-IN")}</strong>
+          </div>
+          <div class="res-card">
+            <small>रजिस्ट्रेशन फी (${regPct}%, कमाल ₹${regCap.toLocaleString("en-IN")})</small>
+            <strong>₹${regAmt.toLocaleString("en-IN")}</strong>
+          </div>
+          <div class="res-card highlight">
+            <small>एकूण शासकीय नोंदणी खर्च</small>
+            <strong>₹${totalGovCost.toLocaleString("en-IN")}</strong>
+          </div>
+        </div>
+        <div style="margin-top:10px; font-size:12.5px; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; padding:10px 12px; border-radius:10px;">
+          प्रॉपर्टी किंमत + नोंदणी मिळून एकूण अंदाजे बजेट: <strong style="color:#090D16;">₹${grandTotal.toLocaleString("en-IN")}</strong>
+        </div>
+      `;
+
+      // History मध्ये सेव्ह करा
+      try {
+        const hist = JSON.parse(localStorage.getItem("sph_calc_history") || "[]");
+        hist.unshift({
+          tool: `स्टॅम्प ड्युटी (${sdPct}%)`,
+          result: `₹${totalGovCost.toLocaleString("en-IN")}`,
+          time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
+        });
+        localStorage.setItem("sph_calc_history", JSON.stringify(hist.slice(0, 10)));
+        if (typeof renderCalcHistory === "function") renderCalcHistory();
+      } catch (e) {}
+    }
+
+    function clearToolHistory() {
+      localStorage.removeItem("sph_calc_history");
+      if (typeof renderCalcHistory === "function") {
+        renderCalcHistory();
+      } else {
+        document.getElementById("calcHistoryList").innerHTML = `<p style="font-size:12px; color:#64748B;">इतिहास साफ केला आहे.</p>`;
+      }
+    }
+
+    function autoTriggerCalc(id) {
+      const fnMap = {
+        emi: () => typeof calcEMI === "function" && calcEMI(),
+        eligibility: () => typeof calcEligibility === "function" && calcEligibility(),
+        affordability: () => typeof calcAffordability === "function" && calcAffordability(),
+        stampduty: () => runSyncedStampDuty(),
+        area: () => typeof calcAreaConvert === "function" && calcAreaConvert(),
+        pricesqft: () => typeof calcPricePerSqft === "function" && calcPricePerSqft(),
+        downpayment: () => typeof calcDownPayment === "function" && calcDownPayment(),
+        roi: () => typeof calcROI === "function" && calcROI(),
+        rentalyield: () => typeof calcRentalYield === "function" && calcRentalYield(),
+        rentvsbuy: () => typeof calcRentVsBuy === "function" && calcRentVsBuy(),
+        prepayment: () => typeof calcPrepayment === "function" && calcPrepayment(),
+        appreciation: () => typeof calcAppreciation === "function" && calcAppreciation(),
+        construction: () => typeof calcConstruction === "function" && calcConstruction(),
+        plotmeasure: () => typeof calcPlotMeasure === "function" && calcPlotMeasure(),
+        carpet: () => typeof calcCarpetArea === "function" && calcCarpetArea()
+      };
+      if (fnMap[id]) fnMap[id]();
+    }
+
     function switchCalc(id, cardEl) {
       document.querySelectorAll(".calc-pill-card").forEach(c => c.classList.remove("active"));
       document.querySelectorAll(".calc-panel").forEach(p => p.classList.remove("active"));
       if (cardEl) cardEl.classList.add("active");
       const panel = document.getElementById(`panel-${id}`);
       if (panel) panel.classList.add("active");
+      autoTriggerCalc(id);
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      await loadDynamicStampDutyRates();
-      renderCalcHistory();
+      await syncStampDutyFromAdmin();
+      if (typeof renderCalcHistory === "function") renderCalcHistory();
 
       // प्रॉपर्टी पेजवरून आलेली किंमत Auto-Fill करणे (?price=4200000#emi)
       const params = new URLSearchParams(window.location.search);
@@ -449,14 +658,16 @@
         document.getElementById("psPrice").value = propPrice;
       }
 
-      const hash = window.location.hash.replace("#", "");
+      const hash = window.location.hash.replace("#", "").trim();
       if (hash) {
         const targetCard = document.querySelector(`.calc-pill-card[data-calc="${hash}"]`);
-        if (targetCard) switchCalc(hash, targetCard);
+        if (targetCard) {
+          switchCalc(hash, targetCard);
+          return;
+        }
       }
 
-      // Default initial calculation
-      calcEMI();
+      autoTriggerCalc("emi");
     });
   </script>
 </body>
