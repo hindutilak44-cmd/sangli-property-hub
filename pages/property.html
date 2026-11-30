@@ -8,41 +8,151 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+    .owner-pill-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 16px;
+      margin-bottom: 8px;
+    }
+    .views-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 14px;
+    }
+    .emi-lux-card {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
+        linear-gradient(145deg, #090D16 0%, #162032 62%, #2C1D07 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 18px;
+      padding: 16px;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 26px rgba(9, 13, 22, 0.24);
+    }
+    .emi-lux-card h3 {
+      color: #FCD34D;
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-map-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #090D16, #1E293B);
+      border: 1px solid #D97706;
+      color: #FCD34D;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .modal-select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #F8FAFC;
+      font-size: 13px;
+      font-weight: 600;
+      color: #090D16;
+    }
+  </style>
 </head>
-<body style="padding-bottom:130px;">
+<body style="padding-bottom:135px;">
 
   <div id="app-header"></div>
 
   <main class="container" id="propertyMain">
-    <p style="padding:30px; text-align:center; font-weight:700;">प्रॉपर्टी माहिती लोड होत आहे...</p>
+    <p style="padding:36px 16px; text-align:center; font-weight:800; color:#475569;">
+      <i class="fa-solid fa-spinner fa-spin" style="color:#D97706;"></i> प्रॉपर्टी माहिती लोड होत आहे...
+    </p>
   </main>
 
   <!-- Mobile Sticky Bottom Bar -->
   <div class="sticky-contact-bar" id="stickyBar"></div>
 
+  <!-- Direct Lead Enquiry Modal -->
+  <div class="modal-overlay" id="enquiryModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15.5px; color:#090D16; font-weight:800;">
+          <i class="fa-solid fa-paper-plane" style="color:#D97706;"></i> थेट चौकशी करा (Free Callback)
+        </h3>
+        <button type="button" class="modal-close" onclick="closeModal('enquiryModal')">✕</button>
+      </div>
+      <form onsubmit="submitDirectEnquiry(event)">
+        <div class="form-group">
+          <label>तुमचे पूर्ण नाव *</label>
+          <input type="text" id="eqName" required placeholder="उदा. संदीप जाधव" />
+        </div>
+        <div class="form-group">
+          <label>मोबाईल / WhatsApp नंबर (10 अंकी) *</label>
+          <input type="tel" id="eqPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>तुमची चौकशी / प्रश्न (पर्यायी)</label>
+          <input type="text" id="eqNotes" placeholder="उदा. अंतिम किंमत, बँक लोन व ब्रोशर पाठवा" />
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" required checked />
+          <span>या प्रॉपर्टीची माहिती देण्यासाठी संबंधित बिल्डर / मालक / कन्सल्टंटने माझ्याशी संपर्क साधण्यास माझी संमती आहे.</span>
+        </label>
+        <button type="submit" class="btn-search-main">चौकशी पाठवा व कॉल मिळवा</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Site Visit Booking Modal -->
   <div class="modal-overlay" id="visitModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:15.5px; color:var(--primary-dark);"><i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट बुक करा</h3>
-        <button class="modal-close" onclick="closeModal('visitModal')">✕</button>
+        <h3 style="font-size:15.5px; color:#090D16; font-weight:800;">
+          <i class="fa-regular fa-calendar-check" style="color:#D97706;"></i> साईट व्हिजिट बुक करा
+        </h3>
+        <button type="button" class="modal-close" onclick="closeModal('visitModal')">✕</button>
       </div>
       <form onsubmit="submitSiteVisit(event)">
         <div class="form-group">
-          <label>तुमचे नाव</label>
+          <label>तुमचे पूर्ण नाव *</label>
           <input type="text" id="vName" required placeholder="उदा. संदीप जाधव" />
         </div>
         <div class="form-group">
-          <label>मोबाईल नंबर</label>
+          <label>मोबाईल नंबर (10 अंकी) *</label>
           <input type="tel" id="vPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
         </div>
         <div class="form-group">
-          <label>भेटीची तारीख</label>
+          <label>भेटीची तारीख *</label>
           <input type="date" id="vDate" required />
         </div>
         <div class="form-group">
-          <label>सोयीची वेळ</label>
-          <select id="vSlot" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+          <label>सोयीची वेळ *</label>
+          <select id="vSlot" class="modal-select">
             <option>सकाळी 10:00 ते 12:00</option>
             <option>दुपारी 12:00 ते 03:00</option>
             <option>संध्याकाळी 04:00 ते 07:00</option>
@@ -61,13 +171,15 @@
   <div class="modal-overlay" id="reportModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:15.5px; color:var(--danger);"><i class="fa-solid fa-flag"></i> चुकीच्या जाहिरातीची तक्रार</h3>
-        <button class="modal-close" onclick="closeModal('reportModal')">✕</button>
+        <h3 style="font-size:15.5px; color:#B91C1C; font-weight:800;">
+          <i class="fa-solid fa-flag"></i> चुकीच्या जाहिरातीची तक्रार
+        </h3>
+        <button type="button" class="modal-close" onclick="closeModal('reportModal')">✕</button>
       </div>
       <form onsubmit="submitReport(event)">
         <div class="form-group">
-          <label>तक्रारीचे कारण</label>
-          <select id="rReason" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+          <label>तक्रारीचे कारण *</label>
+          <select id="rReason" class="modal-select">
             <option>प्रॉपर्टी आधीच विकली गेली आहे (Sold Out)</option>
             <option>चुकीची किंमत किंवा चुकीची माहिती</option>
             <option>फोन नंबर लागत नाही / चुकीचा संपर्क</option>
@@ -78,7 +190,7 @@
           <label>अधिक माहिती (पर्यायी)</label>
           <input type="text" id="rNotes" placeholder="थोडक्यात कारण लिहा..." />
         </div>
-        <button type="submit" class="btn-search-main" style="background:var(--danger);">तक्रार नोंदवा</button>
+        <button type="submit" class="btn-search-main" style="background:linear-gradient(135deg,#EF4444,#B91C1C); color:#FFFFFF;">तक्रार नोंदवा</button>
       </form>
     </div>
   </div>
@@ -96,21 +208,70 @@
   <script src="../js/components.js"></script>
 
   <script>
+    const TALUKA_COORDS = {
+      Sangli: [16.8524, 74.5815],
+      Miraj: [16.8222, 74.6509],
+      Kupwad: [16.8850, 74.6311],
+      Islampur: [17.0489, 74.2651],
+      Vita: [17.2725, 74.5364],
+      Tasgaon: [17.0332, 74.6025],
+      Palus: [17.0974, 74.4479],
+      Kadegaon: [17.2995, 74.3278],
+      KavatheMahankal: [17.0018, 74.8634],
+      Shirala: [16.9877, 74.1292],
+      Atpadi: [17.4201, 74.9388],
+      Jat: [17.0480, 75.2173]
+    };
+
     let currentProp = null;
+    let galleryImages = [];
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function calcEmi(principal, annualRate = 8.75, years = 20) {
+      if (!principal || principal <= 0) return 0;
       const r = annualRate / 12 / 100;
       const n = years * 12;
       return Math.round((principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function prefillModalUser() {
+      const u = (window.SPH_AUTH && window.SPH_AUTH.getCurrentUser()) || JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (!u) return;
+      ["eqName", "vName"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value && u.name) el.value = u.name;
+      });
+      ["eqPhone", "vPhone"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value && u.phone) el.value = u.phone;
+      });
+    }
 
-    function setMainImg(src, thumb) {
-      document.getElementById("mainGalleryImg").src = src;
+    function openModal(id) {
+      prefillModalUser();
+      if (id === "visitModal") {
+        const dEl = document.getElementById("vDate");
+        if (dEl && !dEl.value) {
+          const tmr = new Date();
+          tmr.setDate(tmr.getDate() + 1);
+          dEl.value = tmr.toISOString().split("T")[0];
+        }
+      }
+      document.getElementById(id)?.classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
+
+    function setMainImgByIndex(idx, thumb) {
+      if (!galleryImages[idx]) return;
+      document.getElementById("mainGalleryImg").src = galleryImages[idx];
       document.querySelectorAll(".gallery-thumbs img").forEach(i => i.classList.remove("active"));
-      thumb.classList.add("active");
+      if (thumb) thumb.classList.add("active");
     }
 
     function toggleDetailSave(id, btn) {
@@ -151,17 +312,60 @@
       window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
 
+    async function submitDirectEnquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById("eqName").value.trim();
+      const phone = document.getElementById("eqPhone").value.trim();
+      const notes = document.getElementById("eqNotes").value.trim();
+
+      await window.SPH_DB.saveLead({
+        propertyId: currentProp.id,
+        propertyTitle: currentProp.title,
+        builderName: currentProp.builderName || "",
+        builderPhone: currentProp.phone || "",
+        customerName: name,
+        customerPhone: phone,
+        notes: notes || "थेट प्रॉपर्टी चौकशी (Callback Request)",
+        source: "Property Detail Enquiry",
+        customerConsent: true
+      });
+
+      alert("तुमची चौकशी संबंधित बिल्डर / मालकाकडे यशस्वीरीत्या पाठवली आहे! ते लवकरच तुम्हाला कॉल करतील.");
+      closeModal("enquiryModal");
+      e.target.reset();
+    }
+
     async function submitSiteVisit(e) {
       e.preventDefault();
+      const name = document.getElementById("vName").value.trim();
+      const phone = document.getElementById("vPhone").value.trim();
+      const visitDate = document.getElementById("vDate").value;
+      const visitSlot = document.getElementById("vSlot").value;
+
       await window.SPH_DB.saveSiteVisit({
         propertyId: currentProp.id,
         propertyTitle: currentProp.title,
-        customerName: document.getElementById("vName").value.trim(),
-        customerPhone: document.getElementById("vPhone").value.trim(),
-        visitDate: document.getElementById("vDate").value,
-        visitSlot: document.getElementById("vSlot").value,
+        builderName: currentProp.builderName || "",
+        customerName: name,
+        customerPhone: phone,
+        visitDate,
+        visitSlot,
         customerConsent: true
       });
+
+      // साईट व्हिजिटची नोंद लीड CRM मध्येही सिंक करा
+      await window.SPH_DB.saveLead({
+        propertyId: currentProp.id,
+        propertyTitle: currentProp.title,
+        builderName: currentProp.builderName || "",
+        customerName: name,
+        customerPhone: phone,
+        status: "Site Visit",
+        notes: `साईट व्हिजिट विनंती: ${visitDate} (${visitSlot})`,
+        source: "Site Visit Booking",
+        customerConsent: true
+      });
+
       alert("तुमची साईट व्हिजिट विनंती नोंदवली गेली आहे! संबंधित बिल्डर/मालक लवकरच पुष्टी करतील.");
       closeModal("visitModal");
       e.target.reset();
@@ -171,6 +375,7 @@
       e.preventDefault();
       await window.SPH_DB.saveReport({
         propertyId: currentProp.id,
+        propertyTitle: currentProp.title,
         reason: document.getElementById("rReason").value,
         notes: document.getElementById("rNotes").value.trim()
       });
@@ -185,61 +390,106 @@
       localStorage.setItem("sph_recent", JSON.stringify(recent));
     }
 
+    function getMergedPropertyUnits(prop) {
+      const storeUnits = JSON.parse(localStorage.getItem("sph_property_units") || "[]")
+        .filter(u => u.propertyId === prop.id)
+        .map(u => ({
+          unitNo: u.unitNo,
+          bhk: u.type || u.bhk || "-",
+          area: u.area || "-",
+          price: u.price || "-",
+          status: u.status || "Available"
+        }));
+      if (storeUnits.length) return storeUnits;
+      return Array.isArray(prop.units) ? prop.units : [];
+    }
+
+    function getOwnerRoleLabel(role) {
+      if (role === "landowner") return "🌾 थेट जमीन / प्लॉट मालक";
+      if (role === "consultant") return "🤝 प्रॉपर्टी कन्सल्टंट";
+      return "🏗️ व्हेरिफाईड बिल्डर / डेव्हलपर";
+    }
+
     async function renderPropertyDetail() {
       const params = new URLSearchParams(window.location.search);
       const id = params.get("id");
       const all = await window.SPH_DB.getProperties();
       currentProp = await window.SPH_DB.getPropertyById(id);
       const p = currentProp;
+
+      // View Count वाढवा व Recently Viewed मध्ये नोंदवा
+      await window.SPH_DB.incrementPropertyViews(p.id);
       trackRecentlyViewed(p.id);
+
+      galleryImages = Array.isArray(p.images) && p.images.length ? p.images : [p.img];
+      const fallbackCoord = TALUKA_COORDS[p.taluka] || [16.8524, 74.5815];
+      const lat = Number(p.lat) || fallbackCoord[0];
+      const lng = Number(p.lng) || fallbackCoord[1];
 
       document.title = `${p.title} | सांगली प्रॉपर्टी हब`;
       const saved = JSON.parse(localStorage.getItem("sph_saved") || "[]").includes(p.id);
       const compared = JSON.parse(localStorage.getItem("sph_compare") || "[]").includes(p.id);
-      const loan80 = Math.round(p.price * 0.8);
+      const priceNum = Number(p.price) || 0;
+      const loan80 = Math.round(priceNum * 0.8);
       const emiVal = calcEmi(loan80).toLocaleString("en-IN");
-      const waDirect = encodeURIComponent(`नमस्कार, मी Sangli Property Hub वर '${p.title}' (${p.id}) पाहिले. कृपया माहिती द्या.`);
+      const waDirect = encodeURIComponent(`नमस्कार, मी Sangli Property Hub वर '${p.title}' (${p.id}) पाहिले. कृपया सविस्तर माहिती व किंमत पाठवा.`);
+      const displayViews = (Number(p.views) || 0) + 1;
+      const isSold = Boolean(p.sold || p.availability === "Sold Out");
 
       // फ्लॅट व प्लॉटसाठी वेगळे तपशील
       const specsHtml = p.formType === "plot_land" ? `
-        <div class="spec-cell"><small>क्षेत्रफळ (Area)</small><strong>${p.areaText}</strong></div>
-        <div class="spec-cell"><small>दर (Rate)</small><strong>${p.pricePerSqft}</strong></div>
-        <div class="spec-cell"><small>झोन / NA प्रकार</small><strong>${p.zone || '-'}</strong></div>
-        <div class="spec-cell"><small>रस्ता व रुंदी</small><strong>${p.roadWidth || '-'}</strong></div>
-        <div class="spec-cell"><small>पाणी व वीज</small><strong>${p.waterElectricity || '-'}</strong></div>
-        <div class="spec-cell"><small>7/12 व कागदपत्रे</small><strong>${p.docStatus || '-'}</strong></div>
+        <div class="spec-cell"><small>क्षेत्रफळ (Area)</small><strong>${escHtml(p.areaText || '-')}</strong></div>
+        <div class="spec-cell"><small>अंदाजे दर</small><strong>${escHtml(p.pricePerSqft || p.priceText)}</strong></div>
+        <div class="spec-cell"><small>झोन / NA प्रकार</small><strong>${escHtml(p.zone || 'NA / Plot')}</strong></div>
+        <div class="spec-cell"><small>रस्ता व रुंदी</small><strong>${escHtml(p.roadWidth || 'तपशील कॉलवर')}</strong></div>
+        <div class="spec-cell"><small>पाणी व वीज</small><strong>${escHtml(p.waterElectricity || 'उपलब्ध')}</strong></div>
+        <div class="spec-cell"><small>7/12 व कागदपत्रे</small><strong>${escHtml(p.docStatus || 'प्रत्यक्ष भेटीत तपासा')}</strong></div>
       ` : `
-        <div class="spec-cell"><small>क्षेत्रफळ (Carpet/Built-up)</small><strong>${p.areaText}</strong></div>
-        <div class="spec-cell"><small>प्रति Sq.Ft. दर</small><strong>${p.pricePerSqft}</strong></div>
-        <div class="spec-cell"><small>BHK / बाथरूम</small><strong>${p.bhk} • ${p.bathrooms || 1} बाथरूम</strong></div>
-        <div class="spec-cell"><small>मजला (Floor)</small><strong>${p.floor || '-'}</strong></div>
-        <div class="spec-cell"><small>पार्किंग व मेन्टेनन्स</small><strong>${p.parking || '-'} (${p.maintenance || '-'})</strong></div>
-        <div class="spec-cell"><small>ताबा व दिशा</small><strong>${p.possession} • ${p.facing || '-'}</strong></div>
+        <div class="spec-cell"><small>क्षेत्रफळ (Carpet/Built-up)</small><strong>${escHtml(p.areaText || '-')}</strong></div>
+        <div class="spec-cell"><small>किंमत / दर</small><strong>${escHtml(p.pricePerSqft || p.priceText)}</strong></div>
+        <div class="spec-cell"><small>प्रकार / BHK</small><strong>${escHtml(p.bhk || p.type)} ${p.bathrooms ? '• ' + p.bathrooms + ' बाथरूम' : ''}</strong></div>
+        <div class="spec-cell"><small>मजला (Floor)</small><strong>${escHtml(p.floor || 'संपर्क साधा')}</strong></div>
+        <div class="spec-cell"><small>पार्किंग व मेन्टेनन्स</small><strong>${escHtml(p.parking || 'उपलब्ध')} ${p.maintenance ? '(' + escHtml(p.maintenance) + ')' : ''}</strong></div>
+        <div class="spec-cell"><small>ताबा व दिशा</small><strong>${escHtml(p.possession || 'उपलब्ध')} ${p.facing ? '• ' + escHtml(p.facing) : ''}</strong></div>
       `;
 
-      const unitsHtml = (p.units && p.units.length) ? `
+      const mergedUnits = getMergedPropertyUnits(p);
+      const unitsHtml = mergedUnits.length ? `
         <div class="info-box">
-          <h3><i class="fa-solid fa-table-cells"></i> युनिट उपलब्धता (Unit Inventory)</h3>
-          <table class="unit-table">
-            <thead><tr><th>युनिट</th><th>प्रकार</th><th>क्षेत्रफळ</th><th>किंमत</th><th>स्थिती</th></tr></thead>
-            <tbody>
-              ${p.units.map(u => `
-                <tr>
-                  <td><strong>${u.unitNo}</strong></td>
-                  <td>${u.bhk}</td>
-                  <td>${u.area}</td>
-                  <td>${u.price}</td>
-                  <td><span class="status-tag status-${u.status}">${u.status}</span></td>
-                </tr>`).join("")}
-            </tbody>
-          </table>
+          <h3><i class="fa-solid fa-table-cells"></i> युनिट उपलब्धता (Live Unit Inventory)</h3>
+          <div style="overflow-x:auto;">
+            <table class="unit-table">
+              <thead><tr><th>युनिट</th><th>प्रकार</th><th>क्षेत्रफळ</th><th>किंमत</th><th>स्थिती</th></tr></thead>
+              <tbody>
+                ${mergedUnits.map(u => `
+                  <tr>
+                    <td><strong>${escHtml(u.unitNo)}</strong></td>
+                    <td>${escHtml(u.bhk)}</td>
+                    <td>${escHtml(u.area)}</td>
+                    <td><strong>${escHtml(u.price)}</strong></td>
+                    <td><span class="status-tag status-${escHtml(u.status)}">${escHtml(u.status)}</span></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
         </div>` : "";
+
+      const amenities = Array.isArray(p.amenities) && p.amenities.length
+        ? p.amenities
+        : ["बँक लोन सहाय्य", "मुख्य रस्त्यापासून जवळ", "स्वच्छ कागदपत्रे"];
+
+      const nearbyHtml = (Array.isArray(p.nearby) && p.nearby.length)
+        ? `<div class="nearby-grid">${p.nearby.map(n => `<div class="nearby-item"><span>${escHtml(n.label)}</span><strong>${escHtml(n.dist)}</strong></div>`).join("")}</div>`
+        : "";
+
+      const verificationText = p.verificationNote
+        || "प्रत्यक्ष खरेदी व टोकन देण्यापूर्वी मूळ 7/12, NA ऑर्डर, MahaRERA नोंदणी आणि वकिलामार्फत टायटल सर्च (Search Report) करून घेणे आवश्यक आहे.";
 
       const similar = all.filter(x => x.id !== p.id).slice(0, 3);
 
       document.getElementById("propertyMain").innerHTML = `
-        <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
-          <a href="../index.html">होम</a> › <a href="./search.html">शोध</a> › <strong>${p.id}</strong>
+        <div style="margin-top:12px; font-size:12px; color:#475569; font-weight:700;">
+          <a href="../index.html">होम</a> › <a href="./search.html">शोध</a> › <strong style="color:#090D16;">${escHtml(p.id)}</strong>
         </div>
 
         <div class="detail-layout">
@@ -247,46 +497,49 @@
           <div>
             <div class="gallery-card" style="margin-bottom:14px;">
               <div class="gallery-main">
-                <img id="mainGalleryImg" src="${p.images[0]}" alt="${p.title}" />
+                <img id="mainGalleryImg" src="${escHtml(galleryImages[0])}" alt="${escHtml(p.title)}" />
                 <div class="prop-badges-top">
-                  ${p.featured ? '<span class="badge badge-featured">Featured</span>' : ''}
+                  ${isSold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
+                  ${p.featured ? '<span class="badge badge-featured">⭐ Featured</span>' : ''}
                   ${p.verified ? '<span class="badge badge-verified"><i class="fa-solid fa-check"></i> Verified</span>' : ''}
-                  <span class="badge badge-rera">${p.availability}</span>
+                  <span class="badge badge-rera">${escHtml(p.availability || 'Available')}</span>
                 </div>
               </div>
-              <div class="gallery-thumbs">
-                ${p.images.map((src, i) => `<img src="${src}" class="${i===0 ? 'active' : ''}" onclick="setMainImg('${src}', this)" />`).join("")}
-              </div>
+              ${galleryImages.length > 1 ? `
+                <div class="gallery-thumbs">
+                  ${galleryImages.map((src, i) => `<img src="${escHtml(src)}" class="${i === 0 ? 'active' : ''}" onclick="setMainImgByIndex(${i}, this)" alt="Photo ${i + 1}" />`).join("")}
+                </div>` : ''}
             </div>
 
             <div class="info-box">
-              <div class="prop-id-row" style="margin-bottom:6px;">
-                <span><strong>ID:</strong> ${p.id}</span>
-                <span><strong>Posted:</strong> ${p.postedDate} | <strong>Updated:</strong> ${p.updatedDate}</span>
+              <div class="prop-id-row" style="margin-bottom:8px; align-items:center;">
+                <span><strong>ID:</strong> ${escHtml(p.id)} • Updated: ${escHtml(p.updatedDate || 'Recent')}</span>
+                <span class="views-chip"><i class="fa-regular fa-eye" style="color:#D97706;"></i> ${displayViews} व्ह्यूज</span>
               </div>
-              <h1 style="font-size:20px; font-weight:800; margin-bottom:5px;">${p.title}</h1>
-              <div class="prop-loc" style="margin-bottom:12px;"><i class="fa-solid fa-location-dot"></i> ${p.location} (तालुका: ${p.taluka})</div>
+              <span class="owner-pill-detail">${getOwnerRoleLabel(p.ownerRole)}</span>
+              <h1 style="font-size:20px; font-weight:800; color:#090D16; margin-bottom:5px;">${escHtml(p.title)}</h1>
+              <div class="prop-loc" style="margin-bottom:12px;"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)} (तालुका: ${escHtml(p.taluka)})</div>
 
               <div class="price-hero-row">
                 <div>
-                  <div class="price-big">${p.priceText}</div>
-                  <div class="price-sub">${p.pricePerSqft} • ${p.negotiable}</div>
+                  <div class="price-big">${escHtml(p.priceText)}</div>
+                  <div class="price-sub">${escHtml(p.pricePerSqft || p.areaText)} • ${escHtml(p.negotiable || 'Negotiable')}</div>
                 </div>
-                <span class="badge badge-na">MahaRERA: ${p.reraNo}</span>
+                <span class="badge badge-na">MahaRERA: ${escHtml(p.reraNo || 'लागू नाही')}</span>
               </div>
 
               <div class="quick-icon-bar">
-                <button class="q-btn ${saved ? 'active' : ''}" onclick="toggleDetailSave('${p.id}', this)">
+                <button type="button" class="q-btn ${saved ? 'active' : ''}" onclick="toggleDetailSave('${escHtml(p.id)}', this)">
                   <i class="fa-solid fa-heart"></i> सेव्ह करा
                 </button>
-                <button class="q-btn ${compared ? 'active' : ''}" onclick="toggleCompare('${p.id}', this)">
+                <button type="button" class="q-btn ${compared ? 'active' : ''}" onclick="toggleCompare('${escHtml(p.id)}', this)">
                   <i class="fa-solid fa-scale-balanced"></i> तुलना
                 </button>
-                <button class="q-btn" onclick="shareOnWhatsApp()">
-                  <i class="fa-brands fa-whatsapp" style="color:#2E7D32;"></i> शेअर करा
+                <button type="button" class="q-btn" onclick="shareOnWhatsApp()">
+                  <i class="fa-brands fa-whatsapp" style="color:#15803D;"></i> शेअर करा
                 </button>
-                <button class="q-btn" onclick="openModal('reportModal')">
-                  <i class="fa-solid fa-flag" style="color:#C62828;"></i> तक्रार
+                <button type="button" class="q-btn" onclick="openModal('reportModal')">
+                  <i class="fa-solid fa-flag" style="color:#B91C1C;"></i> तक्रार
                 </button>
               </div>
             </div>
@@ -294,7 +547,7 @@
             <div class="info-box">
               <h3><i class="fa-solid fa-list-check"></i> प्रमुख तांत्रिक माहिती</h3>
               <div class="specs-grid">${specsHtml}</div>
-              <p style="margin-top:12px; font-size:13.5px; color:var(--text-dark);">${p.description}</p>
+              <p style="margin-top:12px; font-size:13.5px; color:#334155; line-height:1.65;">${escHtml(p.description || 'सविस्तर माहितीसाठी थेट कॉल किंवा WhatsApp वर संपर्क साधा.')}</p>
             </div>
 
             ${unitsHtml}
@@ -302,20 +555,17 @@
             <div class="info-box">
               <h3><i class="fa-solid fa-sparkles"></i> उपलब्ध सुविधा (Amenities)</h3>
               <div class="amenity-list">
-                ${p.amenities.map(a => `<span class="amenity-pill"><i class="fa-solid fa-check"></i> ${a}</span>`).join("")}
+                ${amenities.map(a => `<span class="amenity-pill"><i class="fa-solid fa-check"></i> ${escHtml(a)}</span>`).join("")}
               </div>
             </div>
 
             <div class="info-box">
               <h3><i class="fa-solid fa-map-location-dot"></i> लोकेशन मॅप व जवळपासच्या सुविधा</h3>
               <div id="detailMap"></div>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank"
-                 class="btn-search-main" style="margin-top:10px; background:var(--primary);">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" target="_blank" class="btn-map-nav">
                 <i class="fa-solid fa-diamond-turn-right"></i> Google Maps वर रस्ता पहा (Navigation)
               </a>
-              <div class="nearby-grid">
-                ${(p.nearby || []).map(n => `<div class="nearby-item"><span>${n.label}</span><strong>${n.dist}</strong></div>`).join("")}
-              </div>
+              ${nearbyHtml}
             </div>
           </div>
 
@@ -323,63 +573,74 @@
           <div>
             <div class="info-box" id="visit">
               <h3><i class="fa-solid fa-user-tie"></i> बिल्डर / मालक संपर्क</h3>
-              <p style="font-weight:800; font-size:15px; margin-bottom:4px;">${p.builderName}</p>
-              <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">जाहिरात वैधता (Expiry): ${p.expiryDate}</p>
-              <div style="display:grid; gap:8px;">
-                <a href="tel:${p.phone}" class="btn-action btn-call" style="padding:11px;"><i class="fa-solid fa-phone"></i> थेट कॉल करा</a>
-                <a href="https://wa.me/91${p.phone}?text=${waDirect}" target="_blank" class="btn-action btn-wa" style="padding:11px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp वर माहिती घ्या</a>
-                <button class="btn-search-main" onclick="openModal('visitModal')"><i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट बुक करा</button>
+              <p style="font-weight:800; font-size:15.5px; color:#090D16; margin-bottom:3px;">${escHtml(p.builderName || 'Sangli Property Hub Partner')}</p>
+              <p style="font-size:12px; color:#64748B; margin-bottom:12px;">
+                ${p.expiryDate ? `जाहिरात वैधता: ${escHtml(p.expiryDate)}` : `थेट संपर्क क्रमांक उपलब्ध`}
+              </p>
+              <div style="display:grid; gap:9px;">
+                <a href="tel:${escHtml(p.phone)}" class="btn-action btn-call" style="padding:11px;"><i class="fa-solid fa-phone"></i> थेट कॉल करा (${escHtml(p.phone)})</a>
+                <a href="https://wa.me/91${escHtml(p.phone)}?text=${waDirect}" target="_blank" class="btn-action btn-wa" style="padding:11px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp वर माहिती घ्या</a>
+                <button type="button" class="btn-search-main" onclick="openModal('visitModal')"><i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट बुक करा</button>
+                <button type="button" class="btn-action btn-enquire" style="padding:11px;" onclick="openModal('enquiryModal')"><i class="fa-solid fa-paper-plane"></i> थेट चौकशी पाठवा (Callback)</button>
               </div>
             </div>
 
-            <div class="info-box" style="border-left:4px solid var(--accent);">
+            <div class="emi-lux-card">
               <h3><i class="fa-solid fa-calculator"></i> अंदाजे होम लोन EMI</h3>
-              <p style="font-size:12.5px; color:var(--text-muted);">80% कर्ज (₹${(loan80/100000).toFixed(1)} लाख) • 8.75% व्याज • 20 वर्षे</p>
-              <div style="font-size:22px; font-weight:800; color:var(--accent); margin:6px 0;">₹${emiVal} / महिना*</div>
-              <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">*हा केवळ अंदाजे हिशोब आहे; प्रत्यक्ष दर बँकेनुसार बदलू शकतात.</p>
-              <a href="./tools.html?price=${p.price}#emi" class="btn-action btn-call" style="width:100%;">सविस्तर EMI व स्टॅम्प ड्युटी मोजा →</a>
+              <p style="font-size:12px; color:#CBD5E1;">80% कर्ज (${window.SPH_DB.formatPrice(loan80)}) • 8.75% व्याज • 20 वर्षे</p>
+              <div style="font-size:24px; font-weight:800; color:#FDE047; margin:7px 0;">₹${emiVal} / महिना*</div>
+              <p style="font-size:11px; color:#94A3B8; margin-bottom:11px;">*हा केवळ अंदाजे हिशोब आहे; प्रत्यक्ष दर बँकेनुसार बदलू शकतात.</p>
+              <a href="./tools.html?price=${priceNum}#emi" class="btn-search-main" style="padding:10px;">सविस्तर EMI व स्टॅम्प ड्युटी मोजा →</a>
             </div>
 
             <div class="info-box">
-              <h3><i class="fa-solid fa-shield-halved"></i> पडताळणी (Verification Status)</h3>
-              <div class="trust-notice">${p.verificationNote}</div>
+              <h3><i class="fa-solid fa-shield-halved"></i> पडताळणी व सुरक्षितता सूचना</h3>
+              <div class="trust-notice">${escHtml(verificationText)}</div>
             </div>
           </div>
         </div>
 
         <!-- Similar Properties -->
-        <section class="section-block" style="margin-top:20px;">
+        <section class="section-block" style="margin-top:22px;">
           <div class="section-header">
             <h3 class="section-title"><i class="fa-solid fa-houses"></i> अशाच इतर प्रॉपर्टीज</h3>
             <a href="./search.html" class="view-all-link">सर्व पहा →</a>
           </div>
           <div class="property-grid">
-            ${similar.map(s => `
-              <article class="prop-card">
-                <div class="prop-img-wrap" style="height:150px;">
-                  <a href="./property.html?id=${s.id}"><img src="${s.images[0]}" alt="${s.title}" /></a>
-                  <div class="prop-price-tag">${s.priceText}</div>
-                </div>
-                <div class="prop-body">
-                  <a href="./property.html?id=${s.id}" class="prop-title">${s.title}</a>
-                  <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${s.location}</div>
-                </div>
-              </article>`).join("")}
+            ${similar.map(s => {
+              const sImg = (Array.isArray(s.images) && s.images[0]) ? s.images[0] : s.img;
+              return `
+                <article class="prop-card">
+                  <div class="prop-img-wrap" style="height:155px;">
+                    <a href="./property.html?id=${escHtml(s.id)}"><img src="${escHtml(sImg)}" alt="${escHtml(s.title)}" loading="lazy" /></a>
+                    <div class="prop-price-tag">${escHtml(s.priceText)}</div>
+                  </div>
+                  <div class="prop-body">
+                    <a href="./property.html?id=${escHtml(s.id)}" class="prop-title">${escHtml(s.title)}</a>
+                    <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(s.location)}</div>
+                  </div>
+                </article>`;
+            }).join("")}
           </div>
         </section>
       `;
 
       // Sticky Mobile Bar
       document.getElementById("stickyBar").innerHTML = `
-        <a href="tel:${p.phone}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> कॉल</a>
-        <a href="https://wa.me/91${p.phone}?text=${waDirect}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-        <button class="btn-action btn-enquire" onclick="openModal('visitModal')"><i class="fa-regular fa-calendar"></i> साईट व्हिजिट</button>
+        <a href="tel:${escHtml(p.phone)}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> कॉल</a>
+        <a href="https://wa.me/91${escHtml(p.phone)}?text=${waDirect}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <button type="button" class="btn-action btn-enquire" onclick="openModal('visitModal')"><i class="fa-regular fa-calendar"></i> साईट व्हिजिट</button>
       `;
 
-      // Initialize Leaflet Map
-      const dMap = L.map("detailMap").setView([p.lat, p.lng], 14);
+      // Initialize Leaflet Map Safely
+      const dMap = L.map("detailMap").setView([lat, lng], 14);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(dMap);
-      L.marker([p.lat, p.lng]).addTo(dMap).bindPopup(`<strong>${p.title}</strong><br>${p.location}`).openPopup();
+      L.marker([lat, lng]).addTo(dMap).bindPopup(`<strong>${escHtml(p.title)}</strong><br/>${escHtml(p.location)}`).openPopup();
+
+      // URL मध्ये #visit असल्यास थेट व्हिजिट बॉक्सकडे स्क्रोल करा
+      if (window.location.hash === "#visit") {
+        setTimeout(() => document.getElementById("visit")?.scrollIntoView({ behavior: "smooth" }), 250);
+      }
     }
 
     document.addEventListener("DOMContentLoaded", renderPropertyDetail);
