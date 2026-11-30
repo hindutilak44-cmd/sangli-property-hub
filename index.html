@@ -10,6 +10,22 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="./css/common.css" />
   <style>
+    /* --- Admin Global Announcement Strip --- */
+    .global-announce-bar {
+      background: linear-gradient(90deg, #090D16 0%, #2C1D07 50%, #090D16 100%);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      text-align: center;
+      display: none;
+    }
+    .global-announce-bar i {
+      color: #FBBF24;
+      margin-right: 6px;
+    }
+
     /* --- 3D Luxury Homepage Exclusive Styles --- */
     .hero-stats-strip {
       display: grid;
@@ -76,6 +92,23 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 3px 0 #B45309, 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Card Badges Extras */
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+    .owner-tag-home {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #B45309;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      padding: 2px 7px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 5px;
     }
 
     /* --- VIP Builder Lobby Impress Card --- */
@@ -206,6 +239,9 @@
   <!-- Shared Header -->
   <div id="app-header"></div>
 
+  <!-- Admin-Controlled Global Announcement Bar -->
+  <div class="global-announce-bar" id="globalAnnounceBar"></div>
+
   <!-- 1. Hero + Location Selector + 3D Search Bar -->
   <section class="hero-section">
     <div class="container">
@@ -241,8 +277,8 @@
           <span>संपूर्ण सांगली जिल्हा</span>
         </div>
         <div class="hero-stat-pill">
-          <strong>RERA & NA</strong>
-          <span>खात्रीशीर प्रोजेक्ट्स</span>
+          <strong id="heroLiveCountStat">RERA & NA</strong>
+          <span>मंजूर व खात्रीशीर प्रोजेक्ट्स</span>
         </div>
         <div class="hero-stat-pill">
           <strong>थेट बिल्डर</strong>
@@ -252,23 +288,23 @@
 
       <div class="search-card">
         <div class="search-tabs">
-          <button class="search-tab active" onclick="setSearchTab(this, 'flat')" data-i18n="tabBuy">खरेदी (फ्लॅट/घर)</button>
-          <button class="search-tab" onclick="setSearchTab(this, 'plot')" data-i18n="tabPlot">NA प्लॉट / जमीन</button>
-          <button class="search-tab" onclick="setSearchTab(this, 'commercial')" data-i18n="tabCommercial">कमर्शियल / दुकान</button>
+          <button type="button" class="search-tab active" onclick="setSearchTab(this, 'flat')" data-i18n="tabBuy">खरेदी (फ्लॅट/घर)</button>
+          <button type="button" class="search-tab" onclick="setSearchTab(this, 'plot')" data-i18n="tabPlot">NA प्लॉट / जमीन</button>
+          <button type="button" class="search-tab" onclick="setSearchTab(this, 'commercial')" data-i18n="tabCommercial">कमर्शियल / दुकान</button>
         </div>
         <div class="search-inputs">
           <div class="search-field">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="heroKeyword" data-i18n-placeholder="searchPlaceholder" placeholder="विश्रामबाग, कुपवाड, मिरज, इस्लामपूर शोधा..." />
+            <input type="text" id="heroKeyword" data-i18n-placeholder="searchPlaceholder" placeholder="विश्रामबाग, कुपवाड, मिरज, इस्लामपूर शोधा..." onkeydown="if(event.key==='Enter') runHeroSearch()" />
           </div>
           <div class="search-field">
             <i class="fa-solid fa-indian-rupee-sign"></i>
             <select id="heroBudget">
               <option value="all" data-i18n="allBudget">सर्व बजेट</option>
               <option value="20">₹20 लाखांपर्यंत</option>
-              <option value="40">₹20 ते ₹40 लाख</option>
-              <option value="75">₹40 ते ₹75 लाख</option>
-              <option value="100">₹75 लाखांपुढे</option>
+              <option value="40">₹20 ते ₹45 लाख</option>
+              <option value="75">₹45 ते ₹75 लाख</option>
+              <option value="above75">₹75 लाखांपुढे</option>
             </select>
           </div>
           <div class="search-field">
@@ -281,7 +317,7 @@
               <option value="NA">NA Plot (गुंठे)</option>
             </select>
           </div>
-          <button class="btn-search-main" onclick="runHeroSearch()">
+          <button type="button" class="btn-search-main" onclick="runHeroSearch()">
             <i class="fa-solid fa-magnifying-glass"></i>
             <span data-i18n="searchBtn">प्रॉपर्टी शोधा</span>
           </button>
@@ -342,21 +378,23 @@
     <!-- Builder Launch Ads: Ticker + Poster Slider + 10-Sec Video Reels + Flash Popup -->
     <div id="sph-front-ads-root"></div>
 
-    <!-- 3. Featured & Verified Properties -->
+    <!-- 3. Featured & Approved Live Properties (Synced with SPH_DB) -->
     <section class="section-block">
       <div class="section-header">
-        <h3 class="section-title"><i class="fa-solid fa-crown"></i> <span data-i18n="secFeatured">फीचर्ड प्रोजेक्ट्स (Featured)</span></h3>
+        <h3 class="section-title"><i class="fa-solid fa-crown"></i> <span data-i18n="secFeatured">फीचर्ड व मंजूर प्रोजेक्ट्स (Featured)</span></h3>
         <a href="./pages/search.html" class="view-all-link" data-i18n="viewAll">सर्व पहा →</a>
       </div>
       <div class="property-grid" id="featuredPropertiesGrid">
-        <!-- JS मध्ये लोड होईल (पुढे थेट Firestore मधून येईल) -->
+        <p style="grid-column:1/-1; text-align:center; padding:24px; color:#475569; font-weight:700;">
+          <i class="fa-solid fa-spinner fa-spin" style="color:#D97706;"></i> प्रॉपर्टीज लोड होत आहेत...
+        </p>
       </div>
     </section>
 
     <!-- VIP Builder Lobby Partnership Showcase -->
     <section class="section-block">
       <div class="builder-vip-banner">
-        <div class="builder-vip-tag"><i class="fa-solid fa-crown"></i> FOR BUILDERS & NA DEVELOPERS</div>
+        <div class="builder-vip-tag"><i class="fa-solid fa-crown"></i> FOR BUILDERS, DEVELOPERS & CONSULTANTS</div>
         <h3>सांगलीतील प्रिमियम बिल्डर व प्लॉटिंग डेव्हलपर्ससाठी डिजिटल शोकेस</h3>
         <p>तुमचे फ्लॅट स्कीम्स, रो-हाऊस आणि NA लेआउट्स थेट खऱ्या खरेदीदारांपर्यंत पोहोचवा — झिरो कमिशन, हाय-क्वालिटी लीड्स.</p>
         <div class="builder-vip-perks">
@@ -395,7 +433,7 @@
         <a href="./pages/auth.html?role=builder" class="view-all-link">बिल्डर नोंदणी →</a>
       </div>
       <div class="chip-scroll">
-        <a href="./pages/search.html?q=कृष्णा" class="builder-card">
+        <a href="./pages/builder-profile.html?id=KR" class="builder-card">
           <div>
             <div class="builder-badge">KR</div>
             <h4>कृष्णा रिअॅल्टी ग्रुप</h4>
@@ -403,7 +441,7 @@
           </div>
           <span class="builder-card-cta">प्रोजेक्ट्स पहा <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./pages/search.html?q=सुवर्णनगरी" class="builder-card">
+        <a href="./pages/builder-profile.html?id=SV" class="builder-card">
           <div>
             <div class="builder-badge">SV</div>
             <h4>सुवर्णभूमी डेव्हलपर्स</h4>
@@ -411,7 +449,7 @@
           </div>
           <span class="builder-card-cta">लेआउट्स पहा <i class="fa-solid fa-arrow-right"></i></span>
         </a>
-        <a href="./pages/search.html?q=शांतीवन" class="builder-card">
+        <a href="./pages/builder-profile.html?id=SD" class="builder-card">
           <div>
             <div class="builder-badge">SD</div>
             <h4>सह्याद्री कन्स्ट्रक्शन्स</h4>
@@ -508,18 +546,22 @@
   <div class="modal-overlay" id="enquiryModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:15.5px; color:var(--primary-dark);" data-i18n="modalTitle">थेट बिल्डर / मालकाशी चौकशी करा</h3>
-        <button class="modal-close" onclick="closeEnquiryModal()">✕</button>
+        <h3 style="font-size:15.5px; color:#090D16; font-weight:800;" data-i18n="modalTitle">थेट बिल्डर / मालकाशी चौकशी करा</h3>
+        <button type="button" class="modal-close" onclick="closeEnquiryModal()">✕</button>
       </div>
-      <p id="modalPropName" style="font-size:12.5px; font-weight:700; color:var(--accent); margin-bottom:10px;"></p>
+      <p id="modalPropName" style="font-size:12.5px; font-weight:800; color:#B45309; margin-bottom:10px;"></p>
       <form onsubmit="submitEnquiry(event)">
         <div class="form-group">
-          <label data-i18n="labelName">तुमचे पूर्ण नाव</label>
+          <label data-i18n="labelName">तुमचे पूर्ण नाव *</label>
           <input type="text" id="enqName" required placeholder="उदा. अजित पाटील" />
         </div>
         <div class="form-group">
-          <label data-i18n="labelPhone">मोबाईल नंबर (10 अंकी)</label>
+          <label data-i18n="labelPhone">मोबाईल नंबर (10 अंकी) *</label>
           <input type="tel" id="enqPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>तुमची चौकशी (पर्यायी)</label>
+          <input type="text" id="enqNote" placeholder="उदा. किंमत, ब्रोशर किंवा साईट व्हिजिट माहिती" />
         </div>
         <label class="consent-row">
           <input type="checkbox" id="enqConsent" required checked />
@@ -534,78 +576,31 @@
   <div id="app-footer"></div>
   <div id="app-bottom-nav"></div>
 
-  <!-- Firebase Compat (Hybrid Ready) + Core Scripts -->
+  <!-- Firebase Compat + Core Scripts -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="./js/firebase-config.js"></script>
   <script src="./js/lang.js"></script>
+  <script src="./js/auth-guard.js"></script>
   <script src="./js/components.js"></script>
   <script src="./js/homepage-ads.js"></script>
   <script src="./js/growth-features.js"></script>
 
-  <!-- Homepage Logic (Demo Data -> Next step: Live Firestore) -->
+  <!-- Homepage Dynamic Logic (100% Synced with SPH_DB) -->
   <script>
     let selectedSearchType = "flat";
-    let activeEnquiryProp = { id: "", title: "" };
+    let liveApprovedProps = [];
+    let activeEnquiryProp = null;
 
-    // डेमो डेटा (Firebase जोडल्यावर हा थेट 'properties' कलेक्शनमधून लोड होईल)
-    const DEMO_PROPERTIES = [
-      {
-        id: "SPH-SGL-101",
-        title: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
-        location: "विश्रामबाग, सांगली",
-        taluka: "Sangli",
-        type: "flat",
-        price: 4200000,
-        priceText: "₹42 लाख",
-        area: "980 Sq.Ft.",
-        spec2: "2 BHK • Ready",
-        badge: "MahaRERA",
-        verified: true,
-        featured: true,
-        updated: "28 Nov 2026",
-        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85",
-        phone: "9423151668"
-      },
-      {
-        id: "SPH-SGL-102",
-        title: "सुवर्णनगरी NA प्लॉटिंग लेआउट",
-        location: "धामणी रोड, सांगली",
-        taluka: "Sangli",
-        type: "plot",
-        price: 1850000,
-        priceText: "₹18.5 लाख",
-        area: "2 गुंठे (2,178 Sq.Ft.)",
-        spec2: "R-Zone • 30ft रोड",
-        badge: "Collector NA",
-        verified: true,
-        featured: true,
-        updated: "27 Nov 2026",
-        img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
-        phone: "9423151668"
-      },
-      {
-        id: "SPH-MRJ-103",
-        title: "शांतीवन रो-हाऊस व कॉर्नर दुकाने",
-        location: "कुपवाड-मिरज रोड, मिरज",
-        taluka: "Miraj",
-        type: "rowhouse",
-        price: 5600000,
-        priceText: "₹56 लाख",
-        area: "1,350 Sq.Ft.",
-        spec2: "3 BHK Duplex • Parking",
-        badge: "MahaRERA",
-        verified: true,
-        featured: false,
-        updated: "26 Nov 2026",
-        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
-        phone: "9423151668"
-      }
-    ];
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function calcApproxEmi(price) {
-      const loan = price * 0.80; // 80% Loan
+      const p = Number(price) || 0;
+      if (p <= 0) return "0";
+      const loan = p * 0.80;
       const r = 8.75 / 12 / 100;
       const n = 20 * 12;
       const emi = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
@@ -614,6 +609,12 @@
 
     function getSavedIds() {
       return JSON.parse(localStorage.getItem("sph_saved") || "[]");
+    }
+
+    function getOwnerRoleLabel(role) {
+      if (role === "landowner") return "🌾 थेट जमीन / प्लॉट मालक";
+      if (role === "consultant") return "🤝 प्रॉपर्टी कन्सल्टंट";
+      return "🏗️ व्हेरिफाईड बिल्डर";
     }
 
     function toggleSave(id, btn) {
@@ -635,55 +636,73 @@
       const saved = getSavedIds();
 
       if (!list.length) {
-        grid.innerHTML = `<div style="background:#fff; padding:24px; border-radius:14px; text-align:center; grid-column:1/-1;">
-          <p style="font-weight:700; color:#5A6779;">या तालुक्यामध्ये सध्या डेमो प्रॉपर्टी नाही. कृपया 'संपूर्ण सांगली जिल्हा' निवडा.</p>
+        grid.innerHTML = `<div style="background:#FFFFFF; padding:26px 18px; border-radius:16px; border:1px solid #E2E8F0; border-top:3px solid #D97706; text-align:center; grid-column:1/-1;">
+          <p style="font-weight:800; color:#090D16; margin-bottom:6px;">या तालुक्यामध्ये सध्या कोणतीही मंजूर प्रॉपर्टी उपलब्ध नाही.</p>
+          <p style="font-size:12px; color:#475569; margin-bottom:12px;">कृपया 'संपूर्ण सांगली जिल्हा' निवडा किंवा खालील फॉर्ममध्ये तुमची गरज नोंदवा.</p>
+          <button type="button" class="btn-search-main" style="width:auto; padding:9px 18px;" onclick="document.getElementById('talukaSelect').value='all'; filterByTaluka();">सर्व सांगली प्रॉपर्टी पहा</button>
         </div>`;
         return;
       }
 
-      grid.innerHTML = list.map(p => {
+      // Featured प्रॉपर्टीज आधी दाखवा (कमाल 6 कार्ड्स होमपेजवर)
+      const ordered = [...list]
+        .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+        .slice(0, 6);
+
+      grid.innerHTML = ordered.map(p => {
         const isSaved = saved.includes(p.id);
+        const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+        const badgeText = p.formType === "plot_land"
+          ? (p.zone || "Collector NA")
+          : (p.reraNo && !p.reraNo.includes("लागू नाही") ? "MahaRERA" : "Direct Project");
+        const spec2 = p.formType === "plot_land"
+          ? (p.roadWidth || p.zone || "NA / Land")
+          : `${p.bhk || p.type} • ${p.possession || "Available"}`;
+        const isSold = Boolean(p.sold || p.availability === "Sold Out");
         const waMsg = encodeURIComponent(`नमस्कार, Sangli Property Hub वर तुमची प्रॉपर्टी पाहिली: ${p.title} (${p.id}). कृपया अधिक माहिती द्या.`);
+
         return `
           <article class="prop-card">
             <div class="prop-img-wrap">
-              <a href="./pages/property.html?id=${p.id}">
-                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+              <a href="./pages/property.html?id=${escHtml(p.id)}">
+                <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" loading="lazy" />
               </a>
               <div class="prop-badges-top">
+                ${isSold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
                 ${p.featured ? '<span class="badge badge-featured"><i class="fa-solid fa-crown"></i> Featured</span>' : ''}
                 ${p.verified ? '<span class="badge badge-verified"><i class="fa-solid fa-check"></i> Verified</span>' : ''}
-                <span class="badge ${p.type === 'plot' ? 'badge-na' : 'badge-rera'}">${p.badge}</span>
+                <span class="badge ${p.formType === 'plot_land' ? 'badge-na' : 'badge-rera'}">${escHtml(badgeText)}</span>
               </div>
-              <button class="btn-fav ${isSaved ? 'saved' : ''}" onclick="toggleSave('${p.id}', this)" aria-label="Save">
+              <button type="button" class="btn-fav ${isSaved ? 'saved' : ''}" onclick="toggleSave('${escHtml(p.id)}', this)" aria-label="Save">
                 <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
               </button>
-              <div class="prop-price-tag">${p.priceText}</div>
+              <div class="prop-price-tag">${escHtml(p.priceText)}</div>
             </div>
 
             <div class="prop-body">
               <div class="prop-id-row">
-                <span>ID: ${p.id}</span>
-                <span>Updated: ${p.updated}</span>
+                <span>ID: ${escHtml(p.id)}</span>
+                <span>Updated: ${escHtml(p.updatedDate || p.updated || "")}</span>
               </div>
-              <a href="./pages/property.html?id=${p.id}" class="prop-title">${p.title}</a>
-              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
+              <div><span class="owner-tag-home">${getOwnerRoleLabel(p.ownerRole)}</span></div>
+              <a href="./pages/property.html?id=${escHtml(p.id)}" class="prop-title">${escHtml(p.title)}</a>
+              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)}</div>
 
               <div class="prop-specs">
-                <span><i class="fa-solid fa-ruler-combined"></i> ${p.area}</span>
+                <span><i class="fa-solid fa-ruler-combined"></i> ${escHtml(p.areaText)}</span>
                 <span>•</span>
-                <span>${p.spec2}</span>
+                <span>${escHtml(spec2)}</span>
               </div>
 
               <div class="prop-emi-hint">
                 <span><i class="fa-solid fa-calculator"></i> अंदाजे EMI: ₹${calcApproxEmi(p.price)}/महिना</span>
-                <a href="./pages/tools.html?price=${p.price}#emi" style="text-decoration:underline;">गणना करा</a>
+                <a href="./pages/tools.html?price=${Number(p.price) || 0}#emi" style="text-decoration:underline;">गणना करा</a>
               </div>
 
               <div class="prop-actions">
-                <a href="tel:${p.phone}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> <span data-i18n="btnCall">कॉल</span></a>
-                <a href="https://wa.me/91${p.phone}?text=${waMsg}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                <button class="btn-action btn-enquire" onclick="openEnquiryModal('${p.id}', '${p.title}')">
+                <a href="tel:${escHtml(p.phone)}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> <span data-i18n="btnCall">कॉल</span></a>
+                <a href="https://wa.me/91${escHtml(p.phone)}?text=${waMsg}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <button type="button" class="btn-action btn-enquire" onclick="openEnquiryModal('${escHtml(p.id)}')">
                   <span data-i18n="btnEnquire">चौकशी करा</span>
                 </button>
               </div>
@@ -691,11 +710,17 @@
           </article>
         `;
       }).join("");
+
+      if (typeof window.applyLanguage === "function" && window.SPH_LANG === "en") {
+        window.applyLanguage("en");
+      }
     }
 
     function filterByTaluka() {
       const val = document.getElementById("talukaSelect").value;
-      const filtered = val === "all" ? DEMO_PROPERTIES : DEMO_PROPERTIES.filter(p => p.taluka === val);
+      const filtered = val === "all"
+        ? liveApprovedProps
+        : liveApprovedProps.filter(p => p.taluka === val);
       renderProperties(filtered);
     }
 
@@ -708,8 +733,9 @@
     function runHeroSearch() {
       const kw = encodeURIComponent(document.getElementById("heroKeyword").value.trim());
       const budget = document.getElementById("heroBudget").value;
+      const bhk = document.getElementById("heroConfig").value;
       const taluka = document.getElementById("talukaSelect").value;
-      window.location.href = `./pages/search.html?type=${selectedSearchType}&taluka=${taluka}&budget=${budget}&q=${kw}`;
+      window.location.href = `./pages/search.html?type=${selectedSearchType}&taluka=${taluka}&budget=${budget}&bhk=${encodeURIComponent(bhk)}&q=${kw}`;
     }
 
     function scrollToRequirement() {
@@ -719,9 +745,17 @@
       }
     }
 
-    function openEnquiryModal(id, title) {
-      activeEnquiryProp = { id, title };
-      document.getElementById("modalPropName").textContent = `${title} (${id})`;
+    function openEnquiryModal(propId) {
+      activeEnquiryProp = liveApprovedProps.find(p => p.id === propId) || { id: propId, title: "Sangli Property", builderName: "", phone: "" };
+      document.getElementById("modalPropName").textContent = `${activeEnquiryProp.title} (${activeEnquiryProp.id})`;
+
+      // लॉगिन युजरचे नाव व मोबाईल आपोआप भरा
+      const u = (window.SPH_AUTH && window.SPH_AUTH.getCurrentUser()) || JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (u) {
+        if (u.name && !document.getElementById("enqName").value) document.getElementById("enqName").value = u.name;
+        if (u.phone && !document.getElementById("enqPhone").value) document.getElementById("enqPhone").value = u.phone;
+      }
+
       document.getElementById("enquiryModal").classList.add("open");
     }
 
@@ -733,14 +767,18 @@
       e.preventDefault();
       const name = document.getElementById("enqName").value.trim();
       const phone = document.getElementById("enqPhone").value.trim();
+      const note = document.getElementById("enqNote").value.trim();
 
       if (window.SPH_DB && typeof window.SPH_DB.saveLead === "function") {
         await window.SPH_DB.saveLead({
-          id: "LD-" + Math.floor(100 + Math.random() * 899),
-          propertyId: activeEnquiryProp.id,
-          propertyTitle: activeEnquiryProp.title,
+          propertyId: activeEnquiryProp?.id || "",
+          propertyTitle: activeEnquiryProp?.title || "",
+          builderName: activeEnquiryProp?.builderName || "",
+          builderPhone: activeEnquiryProp?.phone || "",
           customerName: name,
           customerPhone: phone,
+          notes: note || "होमपेजवरून थेट चौकशी",
+          source: "Homepage Featured Card",
           customerConsent: true
         });
       }
@@ -750,8 +788,27 @@
       e.target.reset();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      renderProperties(DEMO_PROPERTIES);
+    function renderGlobalAnnouncement() {
+      if (!window.SPH_DB || typeof window.SPH_DB.getSiteSettings !== "function") return;
+      const settings = window.SPH_DB.getSiteSettings();
+      const bar = document.getElementById("globalAnnounceBar");
+      if (bar && settings && settings.announcement && settings.announcement.trim()) {
+        bar.innerHTML = `<i class="fa-solid fa-bullhorn"></i> ${escHtml(settings.announcement)}`;
+        bar.style.display = "block";
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      renderGlobalAnnouncement();
+      liveApprovedProps = await window.SPH_DB.getProperties();
+
+      // हिरो स्टॅटमध्ये लाईव्ह मंजूर प्रॉपर्टी संख्या दाखवा
+      const statEl = document.getElementById("heroLiveCountStat");
+      if (statEl && liveApprovedProps.length > 0) {
+        statEl.textContent = `${liveApprovedProps.length}+ लाईव्ह`;
+      }
+
+      renderProperties(liveApprovedProps);
     });
   </script>
 
