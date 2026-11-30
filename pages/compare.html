@@ -8,95 +8,128 @@
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
   <style>
+    /* --- 3D Luxury Hub Tabs --- */
     .hub-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 18px;
     }
     .hub-tab-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 6px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 11px 6px;
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #475569;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.04), 0 6px 14px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    .hub-tab-btn i {
+      color: #D97706;
     }
     .hub-tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 100%);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 5px 14px rgba(9, 13, 22, 0.26);
     }
+    .hub-tab-btn.active i {
+      color: #FDE047;
+    }
+
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+
+    /* --- 3D Luxury Compare Table --- */
     .compare-table-wrap {
       overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #D97706;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.05), 0 12px 26px rgba(15, 23, 42, 0.08);
     }
     .compare-table {
       width: 100%;
-      min-width: 560px;
+      min-width: 600px;
       border-collapse: collapse;
       font-size: 12.5px;
     }
     .compare-table th,
     .compare-table td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
+      padding: 12px;
+      border-bottom: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
       vertical-align: top;
       text-align: left;
+      color: #334155;
     }
     .compare-table th:first-child,
     .compare-table td:first-child {
-      background: var(--bg-body);
+      background: #0F172A;
       font-weight: 800;
-      color: var(--primary-dark);
-      width: 135px;
+      color: #FDE68A;
+      width: 140px;
       position: sticky;
       left: 0;
       z-index: 2;
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    .compare-table tbody tr:hover td:not(:first-child) {
+      background: #FFFBEB;
+    }
+    .cmp-prop-head {
+      background: #F8FAFC;
+      min-width: 175px;
     }
     .cmp-prop-head img {
       width: 100%;
-      height: 100px;
+      height: 105px;
       object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 6px;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      border: 1.5px solid #E2E8F0;
     }
     .cmp-remove {
-      background: #FFEBEE;
-      color: var(--danger);
-      border: none;
-      padding: 4px 8px;
-      border-radius: 6px;
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      padding: 4px 9px;
+      border-radius: 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 7px;
     }
     .empty-state {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 28px 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #D97706;
+      border-radius: 18px;
+      padding: 30px 18px;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
     .empty-state i {
-      font-size: 36px;
-      color: var(--accent);
+      font-size: 38px;
+      color: #D97706;
       margin-bottom: 10px;
+    }
+    .empty-state h3 {
+      color: #090D16;
+      font-size: 16.5px;
     }
   </style>
 </head>
@@ -106,20 +139,20 @@
 
   <section class="page-banner">
     <div class="container">
-      <h2><i class="fa-solid fa-scale-balanced"></i> सेव्ह प्रॉपर्टी आणि तुलना (Compare)</h2>
+      <h2><i class="fa-solid fa-scale-balanced" style="color:#FCD34D;"></i> सेव्ह प्रॉपर्टी आणि तुलना (Compare)</h2>
       <p>आवडलेल्या प्रॉपर्टी जतन करा आणि २ ते ४ प्रॉपर्टींची समोरासमोर तुलना करा</p>
     </div>
   </section>
 
   <main class="container">
     <div class="hub-tabs">
-      <button class="hub-tab-btn active" onclick="openTab('saved', this)">
+      <button type="button" class="hub-tab-btn active" onclick="openTab('saved', this)">
         <i class="fa-solid fa-heart"></i> सेव्ह (<span id="cntSaved">0</span>)
       </button>
-      <button class="hub-tab-btn" onclick="openTab('compare', this)">
+      <button type="button" class="hub-tab-btn" onclick="openTab('compare', this)">
         <i class="fa-solid fa-scale-balanced"></i> तुलना (<span id="cntCompare">0</span>)
       </button>
-      <button class="hub-tab-btn" onclick="openTab('recent', this)">
+      <button type="button" class="hub-tab-btn" onclick="openTab('recent', this)">
         <i class="fa-solid fa-clock-rotate-left"></i> अलीकडील (<span id="cntRecent">0</span>)
       </button>
     </div>
@@ -154,15 +187,39 @@
   <script>
     let allProps = [];
 
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function calcApproxEmi(price) {
+      const p = Number(price) || 0;
+      if (p <= 0) return "-";
+      const loan = p * 0.80;
+      const r = 8.75 / 12 / 100;
+      const n = 20 * 12;
+      const emi = (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      return "₹" + Math.round(emi).toLocaleString("en-IN") + " / महिना";
+    }
+
+    function getOwnerRoleLabel(role) {
+      if (role === "landowner") return "🌾 थेट जमीन / प्लॉट मालक";
+      if (role === "consultant") return "🤝 प्रॉपर्टी कन्सल्टंट";
+      return "🏗️ बिल्डर / डेव्हलपर";
+    }
+
     function openTab(name, btn) {
       document.querySelectorAll(".hub-tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`pane-${name}`).classList.add("active");
+      if (btn) btn.classList.add("active");
+      document.getElementById(`pane-${name}`)?.classList.add("active");
     }
 
     function getList(key) {
-      return JSON.parse(localStorage.getItem(key) || "[]");
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (e) {
+        return [];
+      }
     }
 
     function removeSaved(id) {
@@ -199,26 +256,39 @@
     }
 
     function cardMarkup(p, isSavedTab) {
+      const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+      const isSold = Boolean(p.sold || p.availability === "Sold Out");
       return `
         <article class="prop-card">
-          <div class="prop-img-wrap" style="height:165px;">
-            <a href="./property.html?id=${p.id}"><img src="${p.images[0]}" alt="${p.title}" /></a>
-            <div class="prop-price-tag">${p.priceText}</div>
+          <div class="prop-img-wrap" style="height:170px;">
+            <a href="./property.html?id=${escHtml(p.id)}">
+              <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" loading="lazy" />
+            </a>
+            <div class="prop-badges-top">
+              ${isSold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
+              ${p.verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+            </div>
+            <div class="prop-price-tag">${escHtml(p.priceText)}</div>
           </div>
           <div class="prop-body">
-            <div class="prop-id-row"><span>ID: ${p.id}</span><span>${p.updatedDate}</span></div>
-            <a href="./property.html?id=${p.id}" class="prop-title">${p.title}</a>
-            <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
+            <div class="prop-id-row">
+              <span>ID: ${escHtml(p.id)}</span>
+              <span>${escHtml(p.updatedDate || '')}</span>
+            </div>
+            <a href="./property.html?id=${escHtml(p.id)}" class="prop-title">${escHtml(p.title)}</a>
+            <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)}</div>
             <div class="prop-specs">
-              <span>${p.areaText}</span><span>•</span><span>${p.possession}</span>
+              <span><i class="fa-solid fa-ruler-combined" style="color:#D97706;"></i> ${escHtml(p.areaText)}</span>
+              <span>•</span>
+              <span>${escHtml(isSold ? 'Sold Out' : (p.possession || p.zone || 'Available'))}</span>
             </div>
             <div class="prop-actions" style="grid-template-columns:1fr 1fr;">
-              <button class="btn-action btn-call" onclick="addToCompare('${p.id}')">
+              <button type="button" class="btn-action btn-call" onclick="addToCompare('${escHtml(p.id)}')">
                 <i class="fa-solid fa-scale-balanced"></i> तुलना जोडा
               </button>
               ${isSavedTab
-                ? `<button class="btn-action" style="background:#FFEBEE; color:#C62828;" onclick="removeSaved('${p.id}')"><i class="fa-solid fa-trash"></i> काढा</button>`
-                : `<a href="./property.html?id=${p.id}" class="btn-action btn-enquire">माहिती पहा</a>`
+                ? `<button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C;" onclick="removeSaved('${escHtml(p.id)}')"><i class="fa-solid fa-trash"></i> काढा</button>`
+                : `<a href="./property.html?id=${escHtml(p.id)}" class="btn-action btn-enquire">माहिती पहा</a>`
               }
             </div>
           </div>
@@ -245,7 +315,7 @@
         : `<div class="empty-state" style="grid-column:1/-1;">
             <i class="fa-regular fa-heart"></i>
             <h3>अजून कोणतीही प्रॉपर्टी सेव्ह केलेली नाही</h3>
-            <p style="font-size:12.5px; color:var(--text-muted); margin:6px 0 14px;">आवडत्या फ्लॅट किंवा प्लॉटवरील ❤️ आयकॉन दाबून येथे जतन करा.</p>
+            <p style="font-size:12.5px; color:#475569; margin:6px 0 14px;">आवडत्या फ्लॅट किंवा प्लॉटवरील ❤️ आयकॉन दाबून येथे जतन करा.</p>
             <a href="./search.html" class="btn-search-main" style="max-width:220px; margin:0 auto;">प्रॉपर्टी शोधा</a>
           </div>`;
 
@@ -256,43 +326,59 @@
           <div class="empty-state">
             <i class="fa-solid fa-scale-balanced"></i>
             <h3>तुलनेसाठी २ ते ४ प्रॉपर्टी निवडा</h3>
-            <p style="font-size:12.5px; color:var(--text-muted); margin:6px 0 14px;">कोणत्याही प्रॉपर्टी पेजवरून 'तुलना' बटण दाबा किंवा खालील नमुना तुलना पहा.</p>
+            <p style="font-size:12.5px; color:#475569; margin:6px 0 14px;">कोणत्याही प्रॉपर्टी पेजवरून 'तुलना' बटण दाबा किंवा खालील नमुना तुलना पहा.</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-              <button class="btn-search-main" style="max-width:220px;" onclick="loadDemoCompare()">नमुना तुलना पहा (Demo)</button>
+              <button type="button" class="btn-search-main" style="max-width:220px;" onclick="loadDemoCompare()">नमुना तुलना पहा (Demo)</button>
               <a href="./search.html" class="btn-action btn-call" style="padding:10px 18px;">प्रॉपर्टी शोधा</a>
             </div>
           </div>`;
       } else {
         cArea.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
-            <span style="font-size:12.5px; font-weight:700; color:var(--text-muted);">${cmpList.length} प्रॉपर्टीची तुलना (कमाल 4)</span>
-            <button class="btn-pill" onclick="clearCompare()"><i class="fa-solid fa-trash"></i> यादी रिकामी करा</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:11px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:12.5px; font-weight:800; color:#475569;">${cmpList.length} प्रॉपर्टीची तुलना (कमाल 4)</span>
+            <button type="button" class="btn-pill" onclick="clearCompare()"><i class="fa-solid fa-trash"></i> यादी रिकामी करा</button>
           </div>
           <div class="compare-table-wrap">
             <table class="compare-table">
               <thead>
                 <tr>
                   <th>निकष (Criteria)</th>
-                  ${cmpList.map(p => `
-                    <th class="cmp-prop-head">
-                      <img src="${p.images[0]}" alt="${p.title}" />
-                      <a href="./property.html?id=${p.id}" style="color:var(--primary-dark); font-size:13px; display:block;">${p.title}</a>
-                      <button class="cmp-remove" onclick="removeCompare('${p.id}')">✕ काढा</button>
-                    </th>`).join("")}
+                  ${cmpList.map(p => {
+                    const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+                    const isSold = Boolean(p.sold || p.availability === "Sold Out");
+                    return `
+                      <th class="cmp-prop-head">
+                        <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" />
+                        ${isSold ? '<span class="badge badge-sold" style="margin-bottom:4px;">SOLD OUT</span>' : ''}
+                        <a href="./property.html?id=${escHtml(p.id)}" style="color:#090D16; font-size:13px; font-weight:800; display:block;">${escHtml(p.title)}</a>
+                        <button type="button" class="cmp-remove" onclick="removeCompare('${escHtml(p.id)}')">✕ काढा</button>
+                      </th>`;
+                  }).join("")}
                 </tr>
               </thead>
               <tbody>
-                <tr><td>किंमत (Price)</td>${cmpList.map(p => `<td><strong style="color:var(--primary-dark); font-size:15px;">${p.priceText}</strong><br><small>${p.negotiable || ''}</small></td>`).join("")}</tr>
-                <tr><td>प्रति Sq.Ft. / दर</td>${cmpList.map(p => `<td>${p.pricePerSqft || '-'}</td>`).join("")}</tr>
-                <tr><td>ठिकाण (Location)</td>${cmpList.map(p => `<td>${p.location} (${p.taluka})</td>`).join("")}</tr>
-                <tr><td>क्षेत्रफळ (Area)</td>${cmpList.map(p => `<td><strong>${p.areaText}</strong></td>`).join("")}</tr>
-                <tr><td>प्रकार / BHK / झोन</td>${cmpList.map(p => `<td>${p.formType === 'plot_land' ? (p.zone || 'Plot/Land') : (p.bhk || p.type)}</td>`).join("")}</tr>
-                <tr><td>ताबा (Possession)</td>${cmpList.map(p => `<td>${p.possession || '-'}</td>`).join("")}</tr>
-                <tr><td>पार्किंग / रस्ता</td>${cmpList.map(p => `<td>${p.formType === 'plot_land' ? (p.roadWidth || '-') : (p.parking || '-')}</td>`).join("")}</tr>
-                <tr><td>MahaRERA / कागदपत्रे</td>${cmpList.map(p => `<td>${p.formType === 'plot_land' ? (p.docStatus || '-') : (p.reraNo || '-')}</td>`).join("")}</tr>
-                <tr><td>पडताळणी (Verified)</td>${cmpList.map(p => `<td>${p.verified ? '<span class="badge badge-verified">Verified</span>' : '<span class="badge" style="background:#eee; color:#555;">Unverified</span>'}</td>`).join("")}</tr>
-                <tr><td>उपलब्धता</td>${cmpList.map(p => `<td>${p.availability || '-'}</td>`).join("")}</tr>
-                <tr><td>कृती (Action)</td>${cmpList.map(p => `<td><a href="./property.html?id=${p.id}" class="btn-action btn-enquire" style="text-align:center;">संपूर्ण पहा</a></td>`).join("")}</tr>
+                <tr><td>किंमत (Price)</td>${cmpList.map(p => `<td><strong style="color:#B45309; font-size:15.5px;">${escHtml(p.priceText)}</strong><br/><small>${escHtml(p.negotiable || '')}</small></td>`).join("")}</tr>
+                <tr><td>अंदाजे EMI (80% लोन)</td>${cmpList.map(p => `<td><strong>${calcApproxEmi(p.price)}</strong></td>`).join("")}</tr>
+                <tr><td>प्रति Sq.Ft. / दर</td>${cmpList.map(p => `<td>${escHtml(p.pricePerSqft || '-')}</td>`).join("")}</tr>
+                <tr><td>ठिकाण (Location)</td>${cmpList.map(p => `<td>${escHtml(p.location)} (${escHtml(p.taluka)})</td>`).join("")}</tr>
+                <tr><td>क्षेत्रफळ (Area)</td>${cmpList.map(p => `<td><strong>${escHtml(p.areaText)}</strong></td>`).join("")}</tr>
+                <tr><td>मालक / बिल्डर</td>${cmpList.map(p => `<td><strong>${escHtml(p.builderName || '-')}</strong><br/><small>${getOwnerRoleLabel(p.ownerRole)}</small></td>`).join("")}</tr>
+                <tr><td>प्रकार / BHK / झोन</td>${cmpList.map(p => `<td>${escHtml(p.formType === 'plot_land' ? (p.zone || 'Plot/Land') : (p.bhk || p.type))}</td>`).join("")}</tr>
+                <tr><td>ताबा (Possession)</td>${cmpList.map(p => `<td>${escHtml(p.possession || '-')}</td>`).join("")}</tr>
+                <tr><td>पार्किंग / रस्ता</td>${cmpList.map(p => `<td>${escHtml(p.formType === 'plot_land' ? (p.roadWidth || '-') : (p.parking || '-'))}</td>`).join("")}</tr>
+                <tr><td>MahaRERA / कागदपत्रे</td>${cmpList.map(p => `<td>${escHtml(p.formType === 'plot_land' ? (p.docStatus || '-') : (p.reraNo || '-'))}</td>`).join("")}</tr>
+                <tr><td>पडताळणी (Verified)</td>${cmpList.map(p => `<td>${p.verified ? '<span class="badge badge-verified">✓ Verified</span>' : '<span class="badge" style="background:#F1F5F9; color:#475569;">Unverified</span>'}</td>`).join("")}</tr>
+                <tr><td>उपलब्धता</td>${cmpList.map(p => `<td>${(p.sold || p.availability === 'Sold Out') ? '<span class="badge badge-sold">Sold Out</span>' : escHtml(p.availability || 'Available')}</td>`).join("")}</tr>
+                <tr>
+                  <td>कृती (Action)</td>
+                  ${cmpList.map(p => `
+                    <td>
+                      <div style="display:grid; gap:6px;">
+                        <a href="./property.html?id=${escHtml(p.id)}" class="btn-action btn-enquire" style="padding:7px 10px;">संपूर्ण पहा</a>
+                        <a href="tel:${escHtml(p.phone)}" class="btn-action btn-call" style="padding:7px 10px;"><i class="fa-solid fa-phone"></i> कॉल</a>
+                      </div>
+                    </td>`).join("")}
+                </tr>
               </tbody>
             </table>
           </div>`;
@@ -305,18 +391,19 @@
         : `<div class="empty-state" style="grid-column:1/-1;">
             <i class="fa-solid fa-clock-rotate-left"></i>
             <h3>अलीकडे पाहिलेली प्रॉपर्टी नाही</h3>
-            <p style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">तुम्ही पाहिलेल्या सर्व प्रॉपर्टी येथे आपोआप दिसतील.</p>
+            <p style="font-size:12.5px; color:#475569; margin-top:6px;">तुम्ही पाहिलेल्या सर्व प्रॉपर्टी येथे आपोआप दिसतील.</p>
           </div>`;
     }
 
     function loadDemoCompare() {
-      const ids = allProps.slice(0, 3).map(p => p.id);
+      const ids = allProps.filter(p => !p.sold).slice(0, 3).map(p => p.id);
       localStorage.setItem("sph_compare", JSON.stringify(ids));
       renderAllTabs();
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-      allProps = await window.SPH_DB.getProperties();
+      // सर्व मंजूर + सेव्ह प्रॉपर्टीज लोड करा जेणेकरून Sold Out प्रॉपर्टीही स्पष्ट दिसेल
+      allProps = await window.SPH_DB.getAllPropertiesForAdmin();
       renderAllTabs();
       if (window.location.hash === "#compare") {
         const cmpBtn = document.querySelectorAll(".hub-tab-btn")[1];
