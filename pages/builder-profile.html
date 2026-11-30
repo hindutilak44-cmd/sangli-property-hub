@@ -8,28 +8,66 @@
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
   <style>
+    /* --- Builder Switcher Strip --- */
+    .builder-switcher {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-top: 14px;
+      scrollbar-width: none;
+    }
+    .builder-switcher::-webkit-scrollbar { display: none; }
+    .bsw-pill {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 8px 14px;
+      border-radius: 22px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #334155;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    .bsw-pill:hover {
+      border-color: #D97706;
+      background: #FFFBEB;
+      color: #090D16;
+    }
+    .bsw-pill.active {
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 100%);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.24);
+    }
+
+    /* --- 3D Luxury Builder Hero Card --- */
     .builder-hero {
-      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 70%, #1976D2 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      margin: 14px 0 18px;
-      box-shadow: var(--shadow-md);
+      background:
+        radial-gradient(circle at 92% 10%, rgba(251, 191, 36, 0.26) 0%, transparent 48%),
+        linear-gradient(135deg, #090D16 0%, #162032 58%, #2C1D07 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin: 12px 0 18px;
+      box-shadow: 0 16px 36px rgba(9, 13, 22, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .bh-top {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .bh-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      background: #FFF8E1;
-      border: 2.5px solid #FFA000;
-      color: #F57C00;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #FDE047, #D97706);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      color: #090D16;
       font-size: 24px;
       font-weight: 800;
       display: flex;
@@ -37,64 +75,100 @@
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
     }
     .bh-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
+    .bh-rera-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #FDE68A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 14px;
+    }
     .bh-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 10px;
-      border-radius: 12px;
-      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(252, 211, 77, 0.28);
+      padding: 12px 10px;
+      border-radius: 14px;
+      margin-bottom: 16px;
       text-align: center;
     }
     .bh-stats strong {
       display: block;
       font-size: 16px;
-      color: #FFD54F;
+      font-weight: 800;
+      color: #FCD34D;
     }
     .bh-stats small {
       font-size: 11px;
-      color: #E3F2FD;
+      font-weight: 600;
+      color: #CBD5E1;
     }
     .bh-actions {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
-    .builder-switcher {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-top: 12px;
-      scrollbar-width: none;
+    .btn-bh-gold {
+      background: linear-gradient(135deg, #FDE047, #F59E0B);
+      color: #090D16;
+      border: none;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #B45309;
     }
-    .builder-switcher::-webkit-scrollbar { display: none; }
-    .bsw-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      color: var(--text-dark);
+    .btn-bh-glass {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #FDE68A;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .bsw-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .btn-bh-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
     }
+
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+    .empty-builder-proj {
+      grid-column: 1 / -1;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #D97706;
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      color: #475569;
+    }
+
     @media (min-width: 768px) {
-      .bh-actions {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .builder-hero { padding: 24px; }
+      .bh-actions { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
@@ -107,16 +181,20 @@
     <div class="builder-switcher" id="builderSwitcherBar"></div>
 
     <!-- Builder Branded Mini-Site Hero -->
-    <section class="builder-hero" id="builderHeroBox"></section>
+    <section class="builder-hero" id="builderHeroBox">
+      <p style="text-align:center; padding:18px; color:#FDE68A; font-weight:700;">
+        <i class="fa-solid fa-spinner fa-spin"></i> बिल्डर प्रोफाइल लोड होत आहे...
+      </p>
+    </section>
 
-    <!-- Builder Info & Verification Box -->
+    <!-- Builder Info & Office Box -->
     <section class="info-box" id="builderAboutBox"></section>
 
-    <!-- Only This Builder's Projects -->
+    <!-- Only This Builder's Approved Projects -->
     <section class="section-block">
       <div class="section-header">
         <h3 class="section-title"><i class="fa-solid fa-city"></i> <span id="builderProjHeading">या बिल्डरचे उपलब्ध प्रोजेक्ट्स</span></h3>
-        <a href="./search.html" class="view-all-link">इतर प्रोजेक्ट्स पहा →</a>
+        <a href="./search.html" class="view-all-link">सर्व सांगली प्रोजेक्ट्स →</a>
       </div>
       <div class="property-grid" id="builderProjectsGrid"></div>
     </section>
@@ -124,13 +202,45 @@
     <!-- Claim / Create Your Own Mini-Site CTA -->
     <section class="promo-banner" style="margin-bottom:20px;">
       <div>
-        <span class="badge badge-featured" style="margin-bottom:5px;">BUILDER MINI-SITE</span>
+        <span class="badge badge-featured" style="margin-bottom:6px;">BUILDER & CONSULTANT MINI-SITE</span>
         <h3>तुम्हालाही अशीच स्वतःची ब्रँडेड बिल्डर लिंक हवी आहे का?</h3>
         <p>सांगली प्रॉपर्टी हब वर तुमचे कंपनी प्रोफाइल व KYC पूर्ण करा आणि WhatsApp वर शेअर करता येणारी स्वतःची प्रोजेक्ट मिनी-साईट मिळवा.</p>
       </div>
       <a href="./auth.html?role=builder" class="btn-dark">बिल्डर नोंदणी करा</a>
     </section>
   </main>
+
+  <!-- Direct Builder Enquiry Modal -->
+  <div class="modal-overlay" id="builderEnqModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15.5px; font-weight:800; color:#090D16;">
+          <i class="fa-solid fa-paper-plane" style="color:#D97706;"></i> बिल्डरला थेट चौकशी पाठवा
+        </h3>
+        <button type="button" class="modal-close" onclick="closeBuilderEnq()">✕</button>
+      </div>
+      <p id="beBuilderLabel" style="font-size:12.5px; font-weight:800; color:#B45309; margin-bottom:10px;"></p>
+      <form onsubmit="submitBuilderEnquiry(event)">
+        <div class="form-group">
+          <label>तुमचे पूर्ण नाव *</label>
+          <input type="text" id="beName" required placeholder="उदा. संदीप जाधव" />
+        </div>
+        <div class="form-group">
+          <label>मोबाईल / WhatsApp नंबर (10 अंकी) *</label>
+          <input type="tel" id="bePhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>तुमची गरज / बजेट (पर्यायी)</label>
+          <input type="text" id="beNote" placeholder="उदा. 2 BHK फ्लॅट किंवा NA प्लॉट माहिती व ब्रोशर हवे आहे" />
+        </div>
+        <label class="consent-row">
+          <input type="checkbox" required checked />
+          <span>माझ्या चौकशीसाठी माझा संपर्क क्रमांक संबंधित बिल्डरसोबत शेअर करण्यास माझी संमती आहे.</span>
+        </label>
+        <button type="submit" class="btn-search-main">चौकशी पाठवा व कॉल मिळवा</button>
+      </form>
+    </div>
+  </div>
 
   <div id="app-footer"></div>
   <div id="app-bottom-nav"></div>
@@ -155,8 +265,7 @@
         phone: "9822000001",
         reraPromoter: "P53100048210",
         experience: "12+ वर्षे",
-        completed: "9 प्रोजेक्ट्स",
-        happyFamilies: "450+",
+        happyFamilies: "450+ कुटुंबे",
         kycVerified: true,
         about: "कृष्णा रिअॅल्टी ग्रुप मागील 12 वर्षांपासून सांगली, विश्रामबाग व कुपवाड परिसरात वेळेत ताबा, मजबूत बांधकाम दर्जा आणि पूर्ण MahaRERA पारदर्शकतेसह फ्लॅट्स व कमर्शियल संकुले साकारत आहे."
       },
@@ -170,7 +279,6 @@
         phone: "9822000002",
         reraPromoter: "Collector NA Layouts",
         experience: "10+ वर्षे",
-        completed: "6 NA लेआउट्स",
         happyFamilies: "600+ प्लॉटधारक",
         kycVerified: true,
         about: "सांगली जिल्ह्यातील धामणी रोड, विजयनगर आणि तासगाव रोडवर 30 फूट डांबरी रस्ते, वीज, पाणी व स्वतंत्र 7/12 उताऱ्यासह मंजूर कलेक्टर NA प्लॉटिंग प्रकल्प."
@@ -185,8 +293,7 @@
         phone: "9822000003",
         reraPromoter: "P53100051904",
         experience: "8+ वर्षे",
-        completed: "5 प्रोजेक्ट्स",
-        happyFamilies: "220+",
+        happyFamilies: "220+ कुटुंबे",
         kycVerified: true,
         about: "मिरज मेडिकल हब व सांगली परिसरात आधुनिक डिझाईन, स्वतंत्र पार्किंग आणि वास्तुशास्त्रानुसार रो-हाऊस व अपार्टमेंट्स निर्माण करणारा विश्वासार्ह ग्रुप."
       }
@@ -194,28 +301,70 @@
 
     let activeBuilder = DIRECTORY_BUILDERS[0];
 
-    function getBuildersList() {
-      const list = [...DIRECTORY_BUILDERS];
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getDefaultSupportPhone() {
+      if (window.SPH_DB && typeof window.SPH_DB.getSiteSettings === "function") {
+        return window.SPH_DB.getSiteSettings().waPhone || "9423151668";
+      }
+      return "9423151668";
+    }
+
+    function getBuildersList(approvedProps) {
+      const list = DIRECTORY_BUILDERS.map(b => ({ ...b }));
       const customProf = JSON.parse(localStorage.getItem("sph_builder_profile") || "null");
       const customKyc = JSON.parse(localStorage.getItem("sph_builder_kyc") || "{}");
+      const activePlan = window.SPH_DB.getActiveBuilderPlan();
+
+      // 1. लॉगिन केलेल्या बिल्डर/कन्सल्टंटचे स्वतःचे प्रोफाइल असल्यास ते सर्वात आधी जोडा
       if (customProf && customProf.company) {
+        const cleanComp = customProf.company.trim();
         list.unshift({
           id: "MY",
-          code: customProf.company.slice(0, 2).toUpperCase(),
+          code: cleanComp.slice(0, 2).toUpperCase(),
           logo: customProf.logo || "",
-          name: customProf.company,
-          matchKey: customProf.company,
-          tagline: "सांगली प्रॉपर्टी हब नोंदणीकृत डेव्हलपर",
+          name: cleanComp,
+          matchKey: cleanComp,
+          tagline: "सांगली प्रॉपर्टी हब अधिकृत पार्टनर व डेव्हलपर",
           address: customProf.address || "सांगली, महाराष्ट्र",
-          phone: customProf.phone || "9423151668",
-          reraPromoter: customKyc.rera || "KYC प्रक्रियेत",
-          experience: "Active Builder",
-          completed: "Verified Portal",
-          happyFamilies: "Sangli",
-          kycVerified: customKyc.status === "Verified",
-          about: customProf.about || "सांगली जिल्ह्यातील विश्वासार्ह रिअल इस्टेट डेव्हलपर."
+          phone: customProf.phone || getDefaultSupportPhone(),
+          reraPromoter: (customKyc.rera && customKyc.rera !== "-") ? customKyc.rera : "KYC प्रक्रियेत",
+          experience: activePlan?.name || "Active Partner",
+          happyFamilies: "Sangli District",
+          kycVerified: customKyc.status === "Verified" || Boolean(activePlan?.verifiedBadge),
+          about: customProf.about || "सांगली जिल्ह्यातील विश्वासार्ह रिअल इस्टेट डेव्हलपर / कन्सल्टंट."
         });
       }
+
+      // 2. अ‍ॅडमिनने Quick Upload केलेल्या इतर बिल्डर्सनाही आपोआप मिनी-साईट यादीत जोडा
+      (approvedProps || []).forEach(p => {
+        if (!p.builderName || p.ownerRole === "landowner") return;
+        const bName = p.builderName.trim();
+        const exists = list.some(b =>
+          b.name.toLowerCase().includes(bName.toLowerCase()) ||
+          bName.toLowerCase().includes((b.matchKey || "").toLowerCase())
+        );
+        if (!exists) {
+          const slugId = "B-" + Math.abs(bName.split("").reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 0)).toString().slice(0, 5);
+          list.push({
+            id: slugId,
+            code: bName.slice(0, 2).toUpperCase(),
+            name: bName,
+            matchKey: bName,
+            tagline: `${p.taluka || "सांगली"} परिसरातील मंजूर प्रॉपर्टी पार्टनर`,
+            address: p.location || "सांगली जिल्हा, महाराष्ट्र",
+            phone: p.phone || getDefaultSupportPhone(),
+            reraPromoter: (p.reraNo && !p.reraNo.includes("लागू नाही")) ? p.reraNo : "Verified Partner",
+            experience: "Active Partner",
+            happyFamilies: p.taluka || "Sangli",
+            kycVerified: Boolean(p.verified),
+            about: `${bName} यांचे सांगली प्रॉपर्टी हबवरील अधिकृत प्रोजेक्ट प्रोफाइल. सर्व मंजूर प्रॉपर्टीज व थेट संपर्क तपशील खाली पहा.`
+          });
+        }
+      });
+
       return list;
     }
 
@@ -240,19 +389,67 @@
       }
     }
 
+    function openBuilderEnq() {
+      document.getElementById("beBuilderLabel").textContent = `संपर्क: ${activeBuilder.name}`;
+      const u = (window.SPH_AUTH && window.SPH_AUTH.getCurrentUser()) || JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (u) {
+        if (u.name && !document.getElementById("beName").value) document.getElementById("beName").value = u.name;
+        if (u.phone && !document.getElementById("bePhone").value) document.getElementById("bePhone").value = u.phone;
+      }
+      document.getElementById("builderEnqModal").classList.add("open");
+    }
+
+    function closeBuilderEnq() {
+      document.getElementById("builderEnqModal").classList.remove("open");
+    }
+
+    async function submitBuilderEnquiry(e) {
+      e.preventDefault();
+      await window.SPH_DB.saveLead({
+        propertyId: "PROFILE-" + activeBuilder.id,
+        propertyTitle: `${activeBuilder.name} — मिनी-साईट चौकशी`,
+        builderName: activeBuilder.name,
+        builderPhone: activeBuilder.phone,
+        customerName: document.getElementById("beName").value.trim(),
+        customerPhone: document.getElementById("bePhone").value.trim(),
+        notes: document.getElementById("beNote").value.trim() || "बिल्डर मिनी-साईटवरून थेट चौकशी",
+        source: "Builder Mini-Site",
+        customerConsent: true
+      });
+      alert(`धन्यवाद! तुमची चौकशी '${activeBuilder.name}' कडे पाठवली आहे. ते लवकरच संपर्क साधतील.`);
+      closeBuilderEnq();
+      e.target.reset();
+    }
+
     async function initBuilderProfilePage() {
-      const builders = getBuildersList();
+      // फक्त अ‍ॅडमिन-मंजूर (Approved) व न काढलेल्या प्रॉपर्टीजच लोड करा
+      const approvedProps = await window.SPH_DB.getProperties();
+      const builders = getBuildersList(approvedProps);
+
       const params = new URLSearchParams(window.location.search);
       const reqId = params.get("id") || builders[0].id;
-      activeBuilder = builders.find((b) => b.id === reqId) || builders[0];
+      activeBuilder = builders.find(b => b.id === reqId) || builders[0];
       const b = activeBuilder;
 
       document.title = `${b.name} | सांगली प्रॉपर्टी हब`;
 
+      // संबंधित बिल्डरचे फक्त Approved प्रोजेक्ट्स फिल्टर करा
+      const myOwnRaw = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
+      const myOwnIds = new Set(myOwnRaw.map(x => x.id));
+      const keyLower = (b.matchKey || b.name || "").toLowerCase();
+
+      const builderProps = approvedProps.filter(p => {
+        const pBuilder = (p.builderName || "").toLowerCase();
+        if (b.id === "MY" && myOwnIds.has(p.id)) return true;
+        return keyLower && pBuilder.includes(keyLower);
+      });
+
+      const totalViews = builderProps.reduce((sum, p) => sum + (Number(p.views) || 0), 0);
+
       // 1. Switcher Strip
-      document.getElementById("builderSwitcherBar").innerHTML = builders.map((item) => `
-        <a href="./builder-profile.html?id=${item.id}" class="bsw-pill ${item.id === b.id ? 'active' : ''}">
-          ${item.kycVerified ? '<i class="fa-solid fa-circle-check" style="color:#4CAF50;"></i> ' : ''}${item.name}
+      document.getElementById("builderSwitcherBar").innerHTML = builders.map(item => `
+        <a href="./builder-profile.html?id=${escHtml(item.id)}" class="bsw-pill ${item.id === b.id ? 'active' : ''}">
+          ${item.kycVerified ? '<i class="fa-solid fa-circle-check" style="color:#16A34A;"></i> ' : ''}${escHtml(item.name)}
         </a>
       `).join("");
 
@@ -261,34 +458,39 @@
       document.getElementById("builderHeroBox").innerHTML = `
         <div class="bh-top">
           <div class="bh-logo">
-            ${b.logo ? `<img src="${b.logo}" alt="${b.name}" />` : b.code}
+            ${b.logo ? `<img src="${escHtml(b.logo)}" alt="${escHtml(b.name)}" />` : escHtml(b.code)}
           </div>
           <div style="flex:1; min-width:200px;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; align-items:center;">
               ${b.kycVerified
-                ? '<span class="badge badge-verified"><i class="fa-solid fa-shield-check"></i> KYC Verified Builder</span>'
+                ? '<span class="badge badge-verified"><i class="fa-solid fa-circle-check"></i> KYC Verified Builder</span>'
                 : '<span class="badge badge-featured">Registered Developer</span>'}
-              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">RERA: ${b.reraPromoter}</span>
+              <span class="bh-rera-pill">RERA: ${escHtml(b.reraPromoter)}</span>
             </div>
-            <h1 style="font-size:20px; font-weight:800; line-height:1.25;">${b.name}</h1>
-            <p style="font-size:12.5px; color:#E3F2FD; margin-top:3px;">${b.tagline}</p>
+            <h1 style="font-size:20px; font-weight:800; line-height:1.25; color:#FFFFFF;">${escHtml(b.name)}</h1>
+            <p style="font-size:12.5px; color:#CBD5E1; margin-top:3px;">${escHtml(b.tagline)}</p>
           </div>
         </div>
 
         <div class="bh-stats">
-          <div><strong>${b.experience}</strong><small>अनुभव</small></div>
-          <div><strong>${b.completed}</strong><small>प्रोजेक्ट्स</small></div>
-          <div><strong>${b.happyFamilies}</strong><small>समाधानी ग्राहक</small></div>
+          <div><strong>${builderProps.length}</strong><small>लाईव्ह प्रोजेक्ट्स</small></div>
+          <div><strong>${escHtml(b.experience)}</strong><small>अनुभव / प्लॅन</small></div>
+          <div><strong>${totalViews > 0 ? totalViews.toLocaleString("en-IN") + '+' : escHtml(b.happyFamilies)}</strong><small>${totalViews > 0 ? 'एकूण व्ह्यूज' : 'विश्वासार्हता'}</small></div>
         </div>
 
         <div class="bh-actions">
-          <a href="tel:${b.phone}" class="btn-action btn-call" style="padding:10px;"><i class="fa-solid fa-phone"></i> थेट कॉल करा</a>
-          <a href="https://wa.me/91${b.phone}?text=${waDirect}" target="_blank" class="btn-action btn-wa" style="padding:10px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-          <button class="btn-action" style="background:#FFF8E1; color:#794500; padding:10px;" onclick="shareBuilderMiniSite()">
-            <i class="fa-solid fa-share-nodes"></i> प्रोफाइल शेअर
+          <a href="tel:${escHtml(b.phone)}" class="btn-action btn-call" style="padding:10px;"><i class="fa-solid fa-phone"></i> थेट कॉल</a>
+          <a href="https://wa.me/91${escHtml(b.phone)}?text=${waDirect}" target="_blank" class="btn-action btn-wa" style="padding:10px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <button type="button" class="btn-bh-gold" onclick="openBuilderEnq()">
+            <i class="fa-solid fa-paper-plane"></i> चौकशी करा
           </button>
-          <button class="btn-action" style="background:rgba(255,255,255,0.2); color:#fff; padding:10px;" onclick="copyBuilderLink()">
-            <i class="fa-regular fa-copy"></i> लिंक कॉपी
+          <button type="button" class="btn-bh-glass" onclick="shareBuilderMiniSite()">
+            <i class="fa-solid fa-share-nodes"></i> शेअर करा
+          </button>
+        </div>
+        <div style="text-align:right; margin-top:10px;">
+          <button type="button" onclick="copyBuilderLink()" style="background:none; border:none; color:#FDE68A; font-size:11.5px; font-weight:700; cursor:pointer; text-decoration:underline;">
+            <i class="fa-regular fa-copy"></i> मिनी-साईट लिंक कॉपी करा
           </button>
         </div>
       `;
@@ -296,50 +498,67 @@
       // 3. About & Office Box
       document.getElementById("builderAboutBox").innerHTML = `
         <h3><i class="fa-solid fa-building-user"></i> कंपनीची माहिती व ऑफिस पत्ता</h3>
-        <p style="font-size:13.5px; margin-bottom:10px;">${b.about}</p>
-        <div style="font-size:12.5px; color:var(--text-muted); background:var(--bg-body); padding:10px; border-radius:8px;">
-          <i class="fa-solid fa-location-dot" style="color:var(--accent);"></i> <strong>ऑफिस:</strong> ${b.address}
+        <p style="font-size:13.5px; color:#334155; margin-bottom:11px; line-height:1.6;">${escHtml(b.about)}</p>
+        <div style="font-size:12.5px; color:#0F172A; background:#FFFBEB; border:1px solid #FDE68A; border-left:4px solid #D97706; padding:10px 12px; border-radius:10px;">
+          <i class="fa-solid fa-location-dot" style="color:#D97706;"></i> <strong>ऑफिस पत्ता:</strong> ${escHtml(b.address)}
         </div>
       `;
 
-      // 4. Filter Builder's Projects
-      const allDb = await window.SPH_DB.getProperties();
-      const customProjs = JSON.parse(localStorage.getItem("sph_builder_projects") || "[]");
-      const merged = [...customProjs, ...allDb].filter((p, idx, arr) => arr.findIndex(x => x.id === p.id) === idx);
+      // 4. Render Only This Builder's Approved Projects
+      document.getElementById("builderProjHeading").textContent = `${b.name} — मंजूर प्रोजेक्ट्स (${builderProps.length})`;
+      const grid = document.getElementById("builderProjectsGrid");
 
-      let builderProps = merged.filter((p) =>
-        (p.builderName || "").includes(b.matchKey) ||
-        (b.id === "MY" && customProjs.some(cp => cp.id === p.id))
-      );
-      if (!builderProps.length) builderProps = allDb.slice(0, 2);
+      if (!builderProps.length) {
+        grid.innerHTML = `
+          <div class="empty-builder-proj">
+            <i class="fa-solid fa-helmet-safety" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">या बिल्डरचे नवीन मंजूर प्रोजेक्ट्स लवकरच येत आहेत</h4>
+            <p style="font-size:12.5px; margin-bottom:14px;">तुम्ही थेट वरील कॉल / WhatsApp बटणावरून आगामी प्रोजेक्ट्सची माहिती घेऊ शकता.</p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-search-main" style="width:auto; padding:9px 18px;" onclick="openBuilderEnq()">थेट चौकशी पाठवा</button>
+              <a href="./search.html" class="btn-action btn-call" style="padding:9px 16px;">इतर सांगली प्रोजेक्ट्स पहा</a>
+            </div>
+          </div>`;
+        return;
+      }
 
-      document.getElementById("builderProjHeading").textContent = `${b.name} — उपलब्ध प्रोजेक्ट्स (${builderProps.length})`;
-      document.getElementById("builderProjectsGrid").innerHTML = builderProps.map((p) => `
-        <article class="prop-card">
-          <div class="prop-img-wrap" style="height:175px;">
-            <a href="./property.html?id=${p.id}">
-              <img src="${(p.images && p.images[0]) || p.img}" alt="${p.title}" loading="lazy" />
-            </a>
-            <div class="prop-badges-top">
-              ${p.verified ? '<span class="badge badge-verified">Verified</span>' : ''}
-              <span class="badge badge-rera">${p.availability || 'Available'}</span>
+      grid.innerHTML = builderProps.map(p => {
+        const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+        const isSold = Boolean(p.sold || p.availability === "Sold Out");
+        return `
+          <article class="prop-card">
+            <div class="prop-img-wrap" style="height:180px;">
+              <a href="./property.html?id=${escHtml(p.id)}">
+                <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" loading="lazy" />
+              </a>
+              <div class="prop-badges-top">
+                ${isSold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
+                ${p.featured ? '<span class="badge badge-featured">⭐ Featured</span>' : ''}
+                ${p.verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+                <span class="badge badge-rera">${escHtml(p.availability || 'Available')}</span>
+              </div>
+              <div class="prop-price-tag">${escHtml(p.priceText)}</div>
             </div>
-            <div class="prop-price-tag">${p.priceText}</div>
-          </div>
-          <div class="prop-body">
-            <div class="prop-id-row"><span>ID: ${p.id}</span><span>${p.updatedDate || ''}</span></div>
-            <a href="./property.html?id=${p.id}" class="prop-title">${p.title}</a>
-            <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
-            <div class="prop-specs">
-              <span>${p.areaText || p.area || '-'}</span><span>•</span><span>${p.possession || p.zone || ''}</span>
+            <div class="prop-body">
+              <div class="prop-id-row">
+                <span>ID: ${escHtml(p.id)}</span>
+                <span>${escHtml(p.updatedDate || '')}</span>
+              </div>
+              <a href="./property.html?id=${escHtml(p.id)}" class="prop-title">${escHtml(p.title)}</a>
+              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)}</div>
+              <div class="prop-specs">
+                <span><i class="fa-solid fa-ruler-combined" style="color:#D97706;"></i> ${escHtml(p.areaText || '-')}</span>
+                <span>•</span>
+                <span>${escHtml(p.possession || p.zone || '')}</span>
+              </div>
+              <div class="prop-actions" style="grid-template-columns:1fr 1.2fr;">
+                <a href="./property.html?id=${escHtml(p.id)}" class="btn-action btn-call">तपशील पहा</a>
+                <a href="./property.html?id=${escHtml(p.id)}#visit" class="btn-action btn-enquire">साईट व्हिजिट</a>
+              </div>
             </div>
-            <div class="prop-actions" style="grid-template-columns:1fr 1.2fr;">
-              <a href="./property.html?id=${p.id}" class="btn-action btn-call">तपशील पहा</a>
-              <a href="./property.html?id=${p.id}#visit" class="btn-action btn-enquire">साईट व्हिजिट</a>
-            </div>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
     document.addEventListener("DOMContentLoaded", initBuilderProfilePage);
