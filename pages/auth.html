@@ -67,7 +67,7 @@
       background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
       border: 2px solid #E2E8F0;
       border-radius: 16px;
-      padding: 14px 14px;
+      padding: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -120,12 +120,8 @@
       color: #475569;
       line-height: 1.35;
     }
-    .broad-role-btn.selected .broad-role-text strong {
-      color: #FCD34D;
-    }
-    .broad-role-btn.selected .broad-role-text span {
-      color: #E2E8F0;
-    }
+    .broad-role-btn.selected .broad-role-text strong { color: #FCD34D; }
+    .broad-role-btn.selected .broad-role-text span { color: #E2E8F0; }
     .broad-role-check {
       width: 26px;
       height: 26px;
@@ -210,9 +206,9 @@
       background: #FFFBEB;
       border-color: #D97706;
     }
-    .btn-google-hero:active {
-      transform: translateY(2px);
-    }
+    .btn-google-hero:active { transform: translateY(2px); }
+    .btn-google-hero:disabled { opacity: 0.65; cursor: wait; }
+
     .google-sub-note {
       text-align: center;
       font-size: 11px;
@@ -238,9 +234,7 @@
       background: #E2E8F0;
     }
 
-    .pass-wrap {
-      position: relative;
-    }
+    .pass-wrap { position: relative; }
     .pass-toggle {
       position: absolute;
       right: 10px;
@@ -345,7 +339,6 @@
         </div>
 
         <div class="broad-role-grid">
-          <!-- 1. Customer / Buyer -->
           <button type="button" class="broad-role-btn" data-role="customer" onclick="toggleBroadRole('customer', this)">
             <div class="broad-role-icon">🏠</div>
             <div class="broad-role-text">
@@ -355,7 +348,6 @@
             <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
           </button>
 
-          <!-- 2. Builder / Developer -->
           <button type="button" class="broad-role-btn" data-role="builder" onclick="toggleBroadRole('builder', this)">
             <div class="broad-role-icon">🏗️</div>
             <div class="broad-role-text">
@@ -365,7 +357,6 @@
             <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
           </button>
 
-          <!-- 3. Landowner / Plot Owner -->
           <button type="button" class="broad-role-btn" data-role="landowner" onclick="toggleBroadRole('landowner', this)">
             <div class="broad-role-icon">🌾</div>
             <div class="broad-role-text">
@@ -375,7 +366,6 @@
             <div class="broad-role-check"><i class="fa-solid fa-check"></i></div>
           </button>
 
-          <!-- 4. Property Consultant -->
           <button type="button" class="broad-role-btn" data-role="consultant" onclick="toggleBroadRole('consultant', this)">
             <div class="broad-role-icon">🤝</div>
             <div class="broad-role-text">
@@ -413,11 +403,10 @@
           <p style="font-size:12px; color:#475569;">तुम्ही निवडलेल्या भूमिकांसाठी झटपट लॉगिन करा:</p>
         </div>
 
-        <!-- Selected Role Badges -->
         <div class="selected-roles-strip" id="selectedRolesPreview"></div>
 
         <!-- Primary 1-Click Google Login -->
-        <button type="button" class="btn-google-hero" onclick="handleGoogleLogin()">
+        <button type="button" class="btn-google-hero" id="btnGoogleLogin" onclick="handleGoogleLogin()">
           <i class="fa-brands fa-google" style="color:#DB4437; font-size:19px;"></i>
           <span>Google ने झटपट लॉगिन करा (मोफत)</span>
         </button>
@@ -543,19 +532,22 @@
   <script src="../js/components.js"></script>
 
   <script>
-    // =========================================================================
-    // 🔒 सुपर अ‍ॅडमिन ईमेल लॉक — येथे फक्त तुमचा स्वतःचा अधिकृत Gmail आयडी टाका!
-    // =========================================================================
+    // 🔒 सुपर अ‍ॅडमिन ईमेल लॉक (js/auth-guard.js मध्येही हाच ईमेल ठेवा)
     const SUPER_ADMIN_EMAILS = [
       "prajyot44@gmail.com"
     ];
 
+    const STAFF_ADMIN_ROLES = ["property_moderator", "finance_admin", "support_admin"];
+
     const ROLE_META = {
-      customer:   { icon: "🏠", label: "ग्राहक (Buyer)" },
-      builder:    { icon: "🏗️", label: "बिल्डर / डेव्हलपर" },
-      landowner:  { icon: "🌾", label: "जमीन / प्लॉट मालक" },
-      consultant: { icon: "🤝", label: "प्रॉपर्टी कन्सल्टंट" },
-      super_admin:{ icon: "🛡️", label: "सुपर अ‍ॅडमिन" }
+      customer:           { icon: "🏠", label: "ग्राहक (Buyer)" },
+      builder:            { icon: "🏗️", label: "बिल्डर / डेव्हलपर" },
+      landowner:          { icon: "🌾", label: "जमीन / प्लॉट मालक" },
+      consultant:         { icon: "🤝", label: "प्रॉपर्टी कन्सल्टंट" },
+      super_admin:        { icon: "🛡️", label: "सुपर अ‍ॅडमिन" },
+      property_moderator: { icon: "🛡️", label: "प्रॉपर्टी मॉडरेटर" },
+      finance_admin:      { icon: "💰", label: "फायनान्स अ‍ॅडमिन" },
+      support_admin:      { icon: "🎧", label: "सपोर्ट अ‍ॅडमिन" }
     };
 
     const URL_PARAMS = new URLSearchParams(window.location.search);
@@ -572,7 +564,12 @@
     function isAuthorizedAdminEmail(email) {
       if (!email) return false;
       const clean = email.trim().toLowerCase();
-      return SUPER_ADMIN_EMAILS.some(e => e.trim().toLowerCase() === clean && !clean.includes("your_admin_email"));
+      if (!clean || clean.includes("your_admin_email")) return false;
+      const guardList = (window.SPH_AUTH && Array.isArray(window.SPH_AUTH.SUPER_ADMIN_EMAILS))
+        ? window.SPH_AUTH.SUPER_ADMIN_EMAILS
+        : [];
+      const merged = [...SUPER_ADMIN_EMAILS, ...guardList];
+      return merged.some(e => String(e || "").trim().toLowerCase() === clean);
     }
 
     function applyAdminLock(profile) {
@@ -584,13 +581,39 @@
       return profile;
     }
 
+    // नवीन डिव्हाइसवर लॉगिन केल्यास Firestore मधील प्लॅन व प्रोफाइल लोकलमध्ये रिस्टोअर करा
+    function hydrateUserLocalData(profile) {
+      if (!profile) return;
+      if (profile.activePlan) {
+        localStorage.setItem("sph_builder_plan", JSON.stringify(profile.activePlan));
+      }
+      if (profile.builderProfile) {
+        localStorage.setItem("sph_builder_profile", JSON.stringify(profile.builderProfile));
+      }
+      if (profile.name || profile.phone) {
+        const existingCust = JSON.parse(localStorage.getItem("sph_user_profile") || "{}");
+        localStorage.setItem("sph_user_profile", JSON.stringify({
+          ...existingCust,
+          name: profile.name || existingCust.name || "",
+          phone: profile.phone || existingCust.phone || "",
+          email: profile.email || existingCust.email || "",
+          taluka: profile.preferredTaluka || existingCust.taluka || "Sangli"
+        }));
+      }
+    }
+
     function getCurrentUser() {
-      return JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      try {
+        return JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      } catch (e) {
+        return null;
+      }
     }
 
     function saveCurrentUser(user) {
       const safeUser = applyAdminLock(user);
       localStorage.setItem("sph_current_user", JSON.stringify(safeUser));
+      hydrateUserLocalData(safeUser);
       return safeUser;
     }
 
@@ -627,9 +650,9 @@
       }
     }
 
-    function toggleBroadRole(role, btn) {
+    function toggleBroadRole(role) {
       if (selectedRoles.includes(role)) {
-        if (selectedRoles.length === 1) return; // किमान १ भूमिका निवडलेली राहील
+        if (selectedRoles.length === 1) return;
         selectedRoles = selectedRoles.filter(r => r !== role);
       } else {
         selectedRoles.push(role);
@@ -672,11 +695,17 @@
     }
 
     function getSafeLocalRedirect() {
-      if (!PENDING_REDIRECT) return "";
-      if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9=&_-]+)?$/.test(PENDING_REDIRECT)) {
-        return "./" + PENDING_REDIRECT;
+      const target = PENDING_REDIRECT || sessionStorage.getItem("sph_pending_redirect") || "";
+      sessionStorage.removeItem("sph_pending_redirect");
+      if (!target) return "";
+      if (/^[a-z0-9-]+\.html(\?[a-zA-Z0-9=&_-]+)?$/.test(target)) {
+        return "./" + target;
       }
       return "";
+    }
+
+    function hasAnyAdminRole(roles) {
+      return (roles || []).some(r => r === "super_admin" || STAFF_ADMIN_ROLES.includes(r));
     }
 
     function redirectAfterAuth(roles) {
@@ -685,13 +714,12 @@
         window.location.href = safeTarget;
         return;
       }
-      // जर युजरने एकापेक्षा जास्त भूमिका निवडल्या असतील तर त्याला डॅशबोर्ड निवडीची स्क्रीन दाखवा
       const nonCustomerRoles = roles.filter(r => r !== "customer");
       if (nonCustomerRoles.length > 1) {
         renderSessionView();
         return;
       }
-      if (roles.includes("super_admin")) {
+      if (hasAnyAdminRole(roles)) {
         window.location.href = "./admin-dashboard.html";
       } else if (roles.includes("builder")) {
         window.location.href = "./builder-dashboard.html";
@@ -725,7 +753,7 @@
       }).join("");
 
       const links = [];
-      if (roles.includes("super_admin")) {
+      if (hasAnyAdminRole(roles)) {
         links.push(`<a href="./admin-dashboard.html" class="portal-btn-broad admin-vip"><span>🛡️ सुपर अ‍ॅडमिन कंट्रोल रूम (Admin)</span><i class="fa-solid fa-arrow-right"></i></a>`);
       }
       if (roles.includes("builder")) {
@@ -760,6 +788,7 @@
       pendingGoogleProfile.name = document.getElementById("qpName").value.trim();
       pendingGoogleProfile.phone = document.getElementById("qpPhone").value.trim();
       pendingGoogleProfile.agencyName = document.getElementById("qpAgency").value.trim();
+      pendingGoogleProfile.status = pendingGoogleProfile.status || "Active";
       const saved = saveCurrentUser(pendingGoogleProfile);
 
       if (isFirebaseLive() && saved.uid) {
@@ -774,50 +803,74 @@
       redirectAfterAuth(saved.roles);
     }
 
-    /* --- Primary Google Login Handler --- */
+    async function finalizeFirebaseGoogleUser(fbUser, rolesToMerge) {
+      const docRef = firebase.firestore().collection("users").doc(fbUser.uid);
+      const doc = await docRef.get();
+
+      let profile;
+      if (doc.exists) {
+        const existing = doc.data();
+        if (existing.status === "Suspended") {
+          await firebase.auth().signOut();
+          localStorage.removeItem("sph_current_user");
+          alert("तुमचे खाते अ‍ॅडमिनकडून तात्पुरते स्थगित (Suspended) करण्यात आले आहे. कृपया सपोर्टशी संपर्क साधा.");
+          return;
+        }
+        profile = {
+          ...existing,
+          uid: fbUser.uid,
+          email: fbUser.email || existing.email || "",
+          roles: Array.from(new Set([...(existing.roles || ["customer"]), ...(rolesToMerge || ["customer"])]))
+        };
+      } else {
+        profile = {
+          uid: fbUser.uid,
+          name: fbUser.displayName || "",
+          email: fbUser.email || "",
+          phone: "",
+          status: "Active",
+          roles: [...(rolesToMerge || ["customer"])],
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      profile = applyAdminLock(profile);
+      if (!profile.phone || String(profile.phone).length < 10) {
+        openQuickProfileStep(profile);
+        return;
+      }
+
+      await docRef.set(profile, { merge: true });
+      const saved = saveCurrentUser(profile);
+      redirectAfterAuth(saved.roles);
+    }
+
+    /* --- Primary Google Login Handler (Popup + Auto Redirect Fallback for Mobile) --- */
     async function handleGoogleLogin() {
+      const gBtn = document.getElementById("btnGoogleLogin");
       if (isFirebaseLive()) {
+        if (gBtn) gBtn.disabled = true;
         try {
           const provider = new firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account" });
           const result = await firebase.auth().signInWithPopup(provider);
-          const u = result.user;
-          const docRef = firebase.firestore().collection("users").doc(u.uid);
-          const doc = await docRef.get();
-
-          let profile;
-          if (doc.exists) {
-            const existing = doc.data();
-            profile = {
-              ...existing,
-              uid: u.uid,
-              email: u.email || existing.email || "",
-              roles: Array.from(new Set([...(existing.roles || ["customer"]), ...selectedRoles]))
-            };
-          } else {
-            profile = {
-              uid: u.uid,
-              name: u.displayName || "",
-              email: u.email || "",
-              phone: "",
-              roles: [...selectedRoles],
-              createdAt: new Date().toISOString()
-            };
-          }
-
-          profile = applyAdminLock(profile);
-          if (!profile.phone || profile.phone.length < 10) {
-            openQuickProfileStep(profile);
+          await finalizeFirebaseGoogleUser(result.user, selectedRoles);
+        } catch (err) {
+          const code = err?.code || "";
+          if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+            sessionStorage.setItem("sph_pending_roles", JSON.stringify(selectedRoles));
+            if (PENDING_REDIRECT) sessionStorage.setItem("sph_pending_redirect", PENDING_REDIRECT);
+            const provider = new firebase.auth.GoogleAuthProvider();
+            await firebase.auth().signInWithRedirect(provider);
             return;
           }
-
-          await docRef.set(profile, { merge: true });
-          const saved = saveCurrentUser(profile);
-          redirectAfterAuth(saved.roles);
-        } catch (err) {
-          alert("Google लॉगिन त्रुटी: " + err.message + "\n(WhatsApp ब्राउझरमध्ये असल्यास कृपया खालील ईमेल लॉगिन वापरा किंवा Chrome मध्ये उघडा.)");
+          if (code !== "auth/popup-closed-by-user") {
+            alert("Google लॉगिन त्रुटी: " + err.message + "\n(WhatsApp ब्राउझरमध्ये असल्यास कृपया खालील ईमेल लॉगिन वापरा किंवा Chrome मध्ये उघडा.)");
+          }
+        } finally {
+          if (gBtn) gBtn.disabled = false;
         }
       } else {
-        // Demo Mode: खऱ्या Google Login सारखाच अनुभव (नाव व मोबाईल घेऊन डॅशबोर्ड उघडतो)
         const demoEmail = prompt("डेमो टेस्टसाठी तुमचा Gmail आयडी टाका:", "user@gmail.com");
         if (!demoEmail) return;
         const profile = applyAdminLock({
@@ -825,6 +878,7 @@
           name: "",
           email: demoEmail.trim(),
           phone: "",
+          status: "Active",
           roles: [...selectedRoles],
           createdAt: new Date().toISOString()
         });
@@ -845,14 +899,30 @@
       if (isFirebaseLive()) {
         try {
           const cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
-          profile = applyAdminLock({ uid: cred.user.uid, name, phone, email, roles, createdAt: new Date().toISOString() });
+          profile = applyAdminLock({
+            uid: cred.user.uid,
+            name,
+            phone,
+            email,
+            status: "Active",
+            roles,
+            createdAt: new Date().toISOString()
+          });
           await firebase.firestore().collection("users").doc(cred.user.uid).set(profile);
         } catch (err) {
           alert("नोंदणी त्रुटी: " + err.message);
           return;
         }
       } else {
-        profile = applyAdminLock({ uid: "demo-" + Date.now(), name, phone, email, roles, createdAt: new Date().toISOString() });
+        profile = applyAdminLock({
+          uid: "demo-" + Date.now(),
+          name,
+          phone,
+          email,
+          status: "Active",
+          roles,
+          createdAt: new Date().toISOString()
+        });
       }
 
       const saved = saveCurrentUser(profile);
@@ -871,9 +941,18 @@
           const cred = await firebase.auth().signInWithEmailAndPassword(email, pass);
           const docRef = firebase.firestore().collection("users").doc(cred.user.uid);
           const doc = await docRef.get();
-          const existing = doc.exists ? doc.data() : { uid: cred.user.uid, email, roles: [] };
+          const existing = doc.exists ? doc.data() : { uid: cred.user.uid, email, status: "Active", roles: [] };
+
+          if (existing.status === "Suspended") {
+            await firebase.auth().signOut();
+            localStorage.removeItem("sph_current_user");
+            alert("तुमचे खाते अ‍ॅडमिनकडून तात्पुरते स्थगित (Suspended) करण्यात आले आहे.");
+            return;
+          }
+
           const merged = applyAdminLock({
             ...existing,
+            uid: cred.user.uid,
             email,
             roles: Array.from(new Set([...(existing.roles || []), ...selectedRoles]))
           });
@@ -887,12 +966,12 @@
         }
       }
 
-      // Demo Mode Login (फक्त निवडलेल्या भूमिकांसाठीच प्रवेश — Admin साठी ईमेल मॅच आवश्यक)
       const saved = saveCurrentUser({
         uid: "demo-user-" + Date.now(),
         name: email.split("@")[0] || "सांगली वापरकर्ता",
-        email: email,
+        email,
         phone: "",
+        status: "Active",
         roles: [...selectedRoles]
       });
       redirectAfterAuth(saved.roles);
@@ -940,7 +1019,22 @@
       renderSessionView();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Mobile Redirect Google Login मधून परत आलेला निकाल हाताळा
+      if (isFirebaseLive()) {
+        try {
+          const redir = await firebase.auth().getRedirectResult();
+          if (redir && redir.user) {
+            const savedRoles = JSON.parse(sessionStorage.getItem("sph_pending_roles") || '["customer"]');
+            sessionStorage.removeItem("sph_pending_roles");
+            await finalizeFirebaseGoogleUser(redir.user, savedRoles);
+            return;
+          }
+        } catch (err) {
+          console.warn("Google redirect result warning:", err);
+        }
+      }
+
       const roleParam = URL_PARAMS.get("role");
       const user = getCurrentUser();
 
