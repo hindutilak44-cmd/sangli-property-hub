@@ -12,43 +12,152 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
+    .ap-tabs::-webkit-scrollbar { display: none; }
     .ap-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
       padding: 9px 14px;
       border-radius: 22px;
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #475569;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
     }
+    .ap-tab i { color: #D97706; margin-right: 4px; }
     .ap-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #1E293B, #090D16);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.24);
     }
+    .ap-tab.active i { color: #FCD34D; }
     .ap-pane { display: none; }
     .ap-pane.active { display: block; }
+
+    .ap-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .ap-filter-bar input,
+    .ap-filter-bar select {
+      padding: 8px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #090D16;
+      outline: none;
+    }
+    .ap-filter-bar input:focus,
+    .ap-filter-bar select:focus {
+      border-color: #D97706;
+      background: #FFFFFF;
+    }
+
+    .ap-thumb {
+      width: 60px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid #E2E8F0;
+      flex-shrink: 0;
+    }
+    .prop-cell-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
     .dup-alert {
-      background: #FFEBEE;
-      color: #C62828;
-      padding: 4px 8px;
+      background: #FEE2E2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      padding: 3px 8px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       display: inline-block;
       margin-top: 4px;
     }
+    .role-mini-tag {
+      display: inline-block;
+      background: #0F172A;
+      color: #FDE68A;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+    .toggle-badge-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .mini-toggle-btn {
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      padding: 4px 8px;
+      border-radius: 14px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-toggle-btn.on-gold {
+      background: linear-gradient(135deg, #FDE047, #F59E0B);
+      color: #090D16;
+      border-color: #D97706;
+    }
+    .mini-toggle-btn.on-green {
+      background: #DCFCE7;
+      color: #15803D;
+      border-color: #86EFAC;
+    }
+    .mini-toggle-btn.on-red {
+      background: #FEE2E2;
+      color: #B91C1C;
+      border-color: #FECACA;
+    }
     .audit-item {
-      border-left: 3px solid var(--primary);
-      background: var(--bg-body);
-      padding: 9px 12px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #D97706;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 9px;
       font-size: 12px;
+    }
+    .quick-check-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #090D16;
+    }
+    .quick-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .quick-check-row input {
+      accent-color: #D97706;
+      width: 16px;
+      height: 16px;
     }
   </style>
 </head>
@@ -59,36 +168,59 @@
   <!-- Admin Portal Navigation -->
   <div class="portal-nav">
     <div class="container portal-nav-inner">
-      <a href="./admin-dashboard.html" class="pnav-link"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन डॅशबोर्ड & KYC</a>
+      <a href="./admin-dashboard.html" class="pnav-link"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन कंट्रोल रूम</a>
       <a href="./admin-approvals.html" class="pnav-link active"><i class="fa-solid fa-clipboard-check"></i> प्रोजेक्ट मंजुरी & Audit</a>
       <a href="./admin-monetization.html" class="pnav-link"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती, प्लॅन्स & दर</a>
+      <a href="../index.html" class="pnav-link"><i class="fa-solid fa-globe"></i> लाईव्ह साईट पहा</a>
     </div>
   </div>
 
   <main class="container">
 
     <div class="ap-tabs">
-      <button class="ap-tab active" onclick="switchApTab('queue', this)"><i class="fa-solid fa-list-check"></i> प्रॉपर्टी मंजुरी रांग</button>
-      <button class="ap-tab" onclick="switchApTab('quick-upload', this)"><i class="fa-solid fa-bolt"></i> Admin Quick Upload & Transfer</button>
-      <button class="ap-tab" onclick="switchApTab('audit', this)"><i class="fa-solid fa-clock-rotate-left"></i> Audit Logs (नोंदी)</button>
+      <button class="ap-tab active" id="apTabQueue" onclick="switchApTab('queue', this)">
+        <i class="fa-solid fa-list-check"></i> प्रॉपर्टी मंजुरी रांग (<span id="pendingCountPill">0</span>)
+      </button>
+      <button class="ap-tab" id="apTabUpload" onclick="switchApTab('quick-upload', this)">
+        <i class="fa-solid fa-bolt"></i> Admin Quick Upload / Edit
+      </button>
+      <button class="ap-tab" id="apTabAudit" onclick="switchApTab('audit', this)">
+        <i class="fa-solid fa-clock-rotate-left"></i> Audit Logs (नोंदी)
+      </button>
     </div>
 
-    <!-- Pane 1: Approval Queue -->
+    <!-- =====================================================
+         PANE 1: UNIFIED APPROVAL QUEUE (Builder + Owner + Consultant)
+         ===================================================== -->
     <section id="ap-pane-queue" class="ap-pane active">
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-building-circle-check"></i> सर्व प्रॉपर्टी तपासणी व मंजुरी</h3>
-          <select id="apStatusFilter" class="btn-pill" onchange="renderApprovalQueue()">
-            <option value="all">सर्व लिस्टिंग्स (All)</option>
+          <h3><i class="fa-solid fa-building-circle-check"></i> सर्व प्रॉपर्टी तपासणी, मंजुरी व बॅज नियंत्रण</h3>
+          <button type="button" class="btn-action btn-enquire" style="padding:8px 13px;" onclick="startAdminNewUpload()">
+            <i class="fa-solid fa-plus"></i> थेट प्रॉपर्टी टाका
+          </button>
+        </div>
+
+        <div class="ap-filter-bar">
+          <input type="text" id="apSearchInput" placeholder="प्रोजेक्ट नाव, ID, परिसर किंवा मोबाईल शोधा..." style="flex:1; min-width:200px;" oninput="renderApprovalQueue()" />
+          <select id="apStatusFilter" onchange="renderApprovalQueue()">
+            <option value="all">सर्व स्थिती (All Status)</option>
             <option value="pending">Pending Review (प्रलंबित)</option>
             <option value="approved">Approved (लाईव्ह)</option>
             <option value="correction">Correction Requested</option>
             <option value="rejected">Rejected / Suspended</option>
           </select>
+          <select id="apRoleFilter" onchange="renderApprovalQueue()">
+            <option value="all">सर्व मालक प्रकार</option>
+            <option value="builder">🏗️ बिल्डर</option>
+            <option value="landowner">🌾 जमीन मालक</option>
+            <option value="consultant">🤝 कन्सल्टंट</option>
+            <option value="admin">🛡️ Admin Upload</option>
+          </select>
         </div>
 
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-          <i class="fa-solid fa-circle-info"></i> <strong>धोरण:</strong> बिल्डर किंवा जमीन मालकाचा डेटा गुपचूप बदलू नका; चूक असल्यास <strong>Correction Request</strong> पाठवा. प्रत्येक कृती आपोआप <strong>Audit Log</strong> मध्ये नोंदवली जाते.
+        <p style="font-size:12px; color:#475569; margin-bottom:12px;">
+          <i class="fa-solid fa-circle-info" style="color:#D97706;"></i> <strong>मंजुरी नियम:</strong> बिल्डर, जमीन मालक किंवा कन्सल्टंटने टाकलेली प्रॉपर्टी येथून <strong>Approve</strong> करताच ती होमपेज व सर्चवर लाईव्ह दिसू लागते. प्रत्येक कृती आपोआप <strong>Audit Log</strong> मध्ये नोंदवली जाते.
         </p>
 
         <div class="table-scroll">
@@ -97,8 +229,8 @@
               <tr>
                 <th>ID & तारीख</th>
                 <th>प्रॉपर्टी व मालक / क्रिएटर</th>
-                <th>किंमत व RERA/कागदपत्र</th>
-                <th>स्थिती</th>
+                <th>किंमत व कागदपत्रे</th>
+                <th>स्थिती व बॅज टॉगल</th>
                 <th>अ‍ॅडमिन कृती</th>
               </tr>
             </thead>
@@ -108,82 +240,129 @@
       </div>
     </section>
 
-    <!-- Pane 2: Admin Quick Upload + Builder Transfer History -->
+    <!-- =====================================================
+         PANE 2: ADMIN QUICK UPLOAD & DIRECT EDIT (All 12 Talukas + Photos)
+         ===================================================== -->
     <section id="ap-pane-quick-upload" class="ap-pane">
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-bolt"></i> Admin Quick Upload (ब्रोशरवरून २ मिनिटांत अपलोड)</h3>
-          <span class="pill-status pill-correction">Owner Transfer Tracking सह</span>
+          <h3 id="quickFormTitle"><i class="fa-solid fa-bolt"></i> Admin Quick Upload (ब्रोशर / WhatsApp वरून थेट लाईव्ह)</h3>
+          <button type="button" class="btn-pill" onclick="resetQuickUploadForm()">फॉर्म रिकामा करा</button>
         </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-          सुरुवातीला सांगलीतील बिल्डर्सचे प्रोजेक्ट्स तुम्ही स्वतः अपलोड करून लाईव्ह करू शकता आणि नंतर ते त्यांच्या खात्याला ट्रान्सफर (Claim) करता येतील—मूळ Creator व नवीन Owner चा संपूर्ण इतिहास जतन राहील.
+        <p style="font-size:12px; color:#475569; margin-bottom:13px;">
+          सुरुवातीला सांगली जिल्ह्यातील बिल्डर्स किंवा गावाकडील जमीन मालकांच्या प्रॉपर्टीज तुम्ही स्वतः अपलोड करून लाईव्ह करू शकता व नंतर त्या त्यांच्या खात्याला <strong>Transfer</strong> करता येतील.
         </p>
 
-        <form onsubmit="handleQuickUpload(event)">
+        <form id="adminQuickForm" onsubmit="handleQuickUpload(event)">
+          <input type="hidden" id="qEditId" />
           <div class="dash-form-grid">
             <div class="dash-field">
-              <label>प्रोजेक्ट / प्लॉटचे नाव *</label>
+              <label>प्रोजेक्ट / प्रॉपर्टीचे नाव *</label>
               <input type="text" id="qTitle" required placeholder="उदा. श्रीगणेश रेसिडेन्सी — 2 BHK विश्रामबाग" />
             </div>
             <div class="dash-field">
-              <label>प्रकार *</label>
+              <label>प्रॉपर्टी प्रकार *</label>
               <select id="qType">
-                <option value="flat">Flat Project</option>
-                <option value="plot">Collector NA Plot</option>
-                <option value="rowhouse">Row House</option>
-                <option value="commercial">Commercial Shop</option>
-                <option value="land">Agricultural Land</option>
+                <option value="flat">Flat Project (फ्लॅट्स)</option>
+                <option value="rowhouse">Row House / Bungalow</option>
+                <option value="plot">Collector NA Plot (NA प्लॉट)</option>
+                <option value="farmplot">Farm Plot (फार्म प्लॉट)</option>
+                <option value="land">Agricultural Land (शेतजमीन)</option>
+                <option value="commercial">Commercial Shop / Office</option>
+                <option value="resale">Resale Property</option>
+                <option value="upcoming">Upcoming Project</option>
               </select>
             </div>
             <div class="dash-field">
-              <label>तालुका *</label>
+              <label>तालुका (सर्व 12 तालुके) *</label>
               <select id="qTaluka">
                 <option value="Sangli">सांगली शहर</option>
                 <option value="Miraj">मिरज</option>
-                <option value="Kupwad">कुपवाड</option>
-                <option value="Islampur">इस्लामपूर</option>
-                <option value="Vita">विटा</option>
+                <option value="Kupwad">कुपवाड (MIDC)</option>
+                <option value="Islampur">इस्लामपूर / वाळवा</option>
+                <option value="Vita">विटा / खानापूर</option>
                 <option value="Tasgaon">तासगाव</option>
+                <option value="Palus">पलूस</option>
+                <option value="Kadegaon">कडेगाव</option>
+                <option value="KavatheMahankal">कवठेमहांकाळ</option>
+                <option value="Shirala">शिराळा</option>
+                <option value="Atpadi">आटपाडी</option>
+                <option value="Jat">जत</option>
               </select>
             </div>
             <div class="dash-field">
-              <label>परिसर / लोकेशन *</label>
-              <input type="text" id="qLoc" required placeholder="विश्रामबाग, सांगली" />
+              <label>परिसर / गाव व रस्ता *</label>
+              <input type="text" id="qLoc" required placeholder="उदा. विश्रामबाग / धामणी रोड, सांगली" />
             </div>
             <div class="dash-field">
-              <label>किंमत (₹) *</label>
-              <input type="number" id="qPrice" required placeholder="4500000" />
+              <label>किंमत (₹ पूर्ण अंकांत) *</label>
+              <input type="number" id="qPrice" required min="50000" placeholder="उदा. 4500000" />
             </div>
             <div class="dash-field">
-              <label>क्षेत्रफळ *</label>
-              <input type="text" id="qArea" required placeholder="1020 Sq.Ft. / 2 गुंठे" />
+              <label>क्षेत्रफळ व प्रकार (BHK / गुंठे) *</label>
+              <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:6px;">
+                <input type="text" id="qArea" required placeholder="1020 Sq.Ft. / 2 गुंठे" />
+                <input type="text" id="qBhk" placeholder="2BHK / NA" />
+              </div>
             </div>
             <div class="dash-field">
-              <label>बिल्डर / मालकाचे नाव *</label>
-              <input type="text" id="qBuilder" required placeholder="उदा. गणेश डेव्हलपर्स" />
+              <label>बिल्डर / मालक / कन्सल्टंटचे नाव *</label>
+              <input type="text" id="qBuilder" required placeholder="उदा. गणेश डेव्हलपर्स, सांगली" />
             </div>
             <div class="dash-field">
-              <label>बिल्डर मोबाईल नंबर *</label>
+              <label>संपर्क / WhatsApp नंबर (10 अंकी) *</label>
               <input type="tel" id="qPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
             </div>
-            <div class="dash-field full">
-              <label>MahaRERA / NA तपशील</label>
+            <div class="dash-field">
+              <label>मालक श्रेणी (Listing Role)</label>
+              <select id="qOwnerRole">
+                <option value="builder">🏗️ बिल्डर / डेव्हलपर</option>
+                <option value="landowner">🌾 थेट जमीन / प्लॉट मालक</option>
+                <option value="consultant">🤝 प्रॉपर्टी कन्सल्टंट</option>
+                <option value="admin">🛡️ Admin Managed</option>
+              </select>
+            </div>
+            <div class="dash-field">
+              <label>MahaRERA / NA ऑर्डर तपशील</label>
               <input type="text" id="qRera" placeholder="P531000XXXXX किंवा Collector NA" />
             </div>
+            <div class="dash-field">
+              <label>फोटो अपलोड (कमाल 5 फोटो — ऑटो कॉम्प्रेस)</label>
+              <input type="file" id="qPhotoFiles" accept="image/*" multiple onchange="handleQuickPhotos(this)" />
+              <small id="qPhotoNote">फोटो न निवडल्यास डिफॉल्ट HD फोटो किंवा URL वापरला जाईल.</small>
+              <div class="upload-preview-row" id="qPhotoPreviews"></div>
+            </div>
+            <div class="dash-field">
+              <label>प्रमुख सुविधा (Amenities) व फोटो URL (पर्यायी)</label>
+              <input type="text" id="qAmenities" placeholder="उदा. लिफ्ट, 30 फूट रस्ता, पार्किंग, बँक लोन" />
+              <input type="url" id="qImgUrl" placeholder="पर्यायी फोटो URL (https://...)" style="margin-top:6px;" />
+            </div>
+            <div class="dash-field full">
+              <label>सविस्तर वर्णन *</label>
+              <textarea id="qDesc" rows="3" required placeholder="प्रॉपर्टीची वैशिष्ट्ये, ताबा स्थिती, रस्ता रुंदी व बँक लोन माहिती लिहा..."></textarea>
+            </div>
           </div>
-          <button type="submit" class="btn-search-main" style="margin-top:12px;">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Quick Upload करून लाईव्ह करा
+
+          <div class="quick-check-row">
+            <label><input type="checkbox" id="qVerified" checked /> ✓ Verified Badge द्या</label>
+            <label><input type="checkbox" id="qFeatured" /> ⭐ होमपेज Featured मध्ये झळकवा</label>
+          </div>
+
+          <button type="submit" class="btn-search-main" id="qSubmitBtn" style="margin-top:14px;">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Quick Upload करून लगेच लाईव्ह करा
           </button>
         </form>
       </div>
     </section>
 
-    <!-- Pane 3: Audit Logs -->
+    <!-- =====================================================
+         PANE 3: PERMANENT ADMIN AUDIT LOGS
+         ===================================================== -->
     <section id="ap-pane-audit" class="ap-pane">
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-shield"></i> कायमस्वरूपी Admin Audit Trail</h3>
-          <span style="font-size:11.5px; color:var(--text-muted);">कोणत्या Admin ने, कधी, काय बदल केले</span>
+          <h3><i class="fa-solid fa-shield-halved"></i> कायमस्वरूपी Admin Audit Trail</h3>
+          <span class="pill-status pill-correction" id="auditCountBadge">0 नोंदी</span>
         </div>
         <div id="auditLogsWrap"></div>
       </div>
@@ -195,16 +374,16 @@
   <div class="modal-overlay" id="corrModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:15px; color:var(--primary-dark);">Correction Request पाठवा</h3>
+        <h3 style="font-size:15px; color:#090D16; font-weight:800;">Correction Request पाठवा</h3>
         <button class="modal-close" onclick="closeApModal('corrModal')">✕</button>
       </div>
-      <p id="corrTargetLabel" style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:10px;"></p>
+      <p id="corrTargetLabel" style="font-size:12px; font-weight:800; color:#B45309; margin-bottom:10px;"></p>
       <form onsubmit="submitCorrection(event)">
         <div class="form-group">
-          <label>बिल्डरला कोणती दुरुस्ती करायची आहे ते स्पष्ट लिहा *</label>
-          <input type="text" id="corrReason" required placeholder="उदा. स्पष्ट फोटो व अचूक MahaRERA क्रमांक टाका." />
+          <label>बिल्डर / मालकाला कोणती दुरुस्ती करायची आहे ते स्पष्ट लिहा *</label>
+          <input type="text" id="corrReason" required placeholder="उदा. स्पष्ट फोटो व अचूक MahaRERA / NA ऑर्डर क्रमांक टाका." />
         </div>
-        <button type="submit" class="btn-search-main">सूचना पाठवा</button>
+        <button type="submit" class="btn-search-main">दुरुस्ती सूचना पाठवा</button>
       </form>
     </div>
   </div>
@@ -213,14 +392,14 @@
   <div class="modal-overlay" id="transferModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="font-size:15px; color:var(--primary-dark);">बिल्डर खात्यावर मालकी ट्रान्सफर करा</h3>
+        <h3 style="font-size:15px; color:#090D16; font-weight:800;">बिल्डर / मालक खात्यावर मालकी ट्रान्सफर करा</h3>
         <button class="modal-close" onclick="closeApModal('transferModal')">✕</button>
       </div>
-      <p id="trTargetLabel" style="font-size:12px; font-weight:700; color:var(--accent); margin-bottom:10px;"></p>
+      <p id="trTargetLabel" style="font-size:12px; font-weight:800; color:#B45309; margin-bottom:10px;"></p>
       <form onsubmit="submitTransfer(event)">
         <div class="form-group">
-          <label>नवीन Owner (बिल्डर नाव / ईमेल / UID) *</label>
-          <input type="text" id="trNewOwner" required placeholder="उदा. krishna@builder.in (USR-01)" />
+          <label>नवीन Owner (ईमेल किंवा नाव / मोबाईल) *</label>
+          <input type="text" id="trNewOwner" required placeholder="उदा. krishna@gmail.com (98XXXXXXXX)" />
         </div>
         <button type="submit" class="btn-search-main">मालकी ट्रान्सफर नोंदवा</button>
       </form>
@@ -234,12 +413,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="../js/firebase-config.js"></script>
+  <script src="../js/image-compress.js"></script>
   <script src="../js/lang.js"></script>
   <script src="../js/auth-guard.js"></script>
   <script src="../js/components.js"></script>
 
   <script>
+    let cachedAdminProps = [];
     let activeTargetId = "";
+    let quickUploadedImages = [];
+
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
 
     function switchApTab(name, btn) {
       document.querySelectorAll(".ap-tab").forEach(b => b.classList.remove("active"));
@@ -249,9 +435,15 @@
       if (name === "audit") renderAuditLogs();
     }
 
-    function closeApModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeApModal(id) {
+      document.getElementById(id)?.classList.remove("open");
+    }
 
     function addAudit(action, target, details) {
+      if (window.SPH_DB && typeof window.SPH_DB.logAudit === "function") {
+        window.SPH_DB.logAudit(action, target, details, "super_admin");
+        return;
+      }
       const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
       logs.unshift({
         time: new Date().toLocaleString("en-IN"),
@@ -260,196 +452,363 @@
         target,
         details
       });
-      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 120)));
-    }
-
-    function getApprovalList() {
-      let list = JSON.parse(localStorage.getItem("sph_builder_projects") || "null");
-      if (!list) {
-        list = SPH_DEMO_PROPERTIES.map((p, i) => ({
-          ...p,
-          approvalStatus: i === 0 ? "approved" : i === 1 ? "pending" : "approved",
-          createdBy: "Builder Self",
-          ownerHistory: []
-        }));
-        localStorage.setItem("sph_builder_projects", JSON.stringify(list));
-      }
-      return list;
+      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 150)));
     }
 
     function isDuplicateCandidate(item, list) {
       return list.filter(x =>
         x.id !== item.id &&
-        ((x.title || "").toLowerCase() === (item.title || "").toLowerCase() ||
-         (x.location === item.location && x.price === item.price))
+        ((x.title || "").trim().toLowerCase() === (item.title || "").trim().toLowerCase() ||
+         (x.location && x.location === item.location && Number(x.price) === Number(item.price)))
       ).length > 0;
     }
 
-    function renderApprovalQueue() {
-      const list = getApprovalList();
-      const filter = document.getElementById("apStatusFilter").value;
-      const shown = filter === "all" ? list : list.filter(p => (p.approvalStatus || "pending") === filter);
+    function roleLabel(role) {
+      if (role === "landowner") return "🌾 Landowner";
+      if (role === "consultant") return "🤝 Consultant";
+      if (role === "admin") return "🛡️ Admin";
+      return "🏗️ Builder";
+    }
+
+    /* --- 1. Render Unified Approval Queue --- */
+    async function renderApprovalQueue() {
+      cachedAdminProps = await window.SPH_DB.getAllPropertiesForAdmin();
+      const pendingCnt = cachedAdminProps.filter(p => (p.approvalStatus || "pending") === "pending").length;
+      document.getElementById("pendingCountPill").textContent = pendingCnt;
+
+      const statusFilter = document.getElementById("apStatusFilter").value;
+      const roleFilter = document.getElementById("apRoleFilter").value;
+      const query = (document.getElementById("apSearchInput").value || "").trim().toLowerCase();
+
+      const shown = cachedAdminProps.filter(p => {
+        const st = p.approvalStatus || "pending";
+        const r = p.ownerRole || "builder";
+        if (statusFilter !== "all" && st !== statusFilter) return false;
+        if (roleFilter !== "all" && r !== roleFilter) return false;
+        if (query) {
+          const hay = `${p.id} ${p.title} ${p.location} ${p.taluka} ${p.builderName} ${p.phone}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
 
       const tbody = document.getElementById("approvalTableBody");
       if (!shown.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">या श्रेणीमध्ये सध्या कोणताही प्रोजेक्ट नाही.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:18px; color:#64748B;">या फिल्टरमध्ये सध्या कोणतीही प्रॉपर्टी नाही.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = shown.map(p => {
         const st = p.approvalStatus || "pending";
         const cls = st === "approved" ? "pill-approved" : st === "correction" ? "pill-correction" : st === "rejected" ? "pill-rejected" : "pill-pending";
-        const dup = isDuplicateCandidate(p, list);
+        const dup = isDuplicateCandidate(p, cachedAdminProps);
         const trInfo = (p.ownerHistory && p.ownerHistory.length)
-          ? `<div style="font-size:11px; color:var(--primary);">Transferred → ${p.ownerHistory[p.ownerHistory.length - 1].to}</div>`
+          ? `<div style="font-size:11px; color:#B45309; font-weight:700;">Transferred → ${escHtml(p.ownerHistory[p.ownerHistory.length - 1].to)}</div>`
           : "";
 
         return `
           <tr>
-            <td><strong>${p.id}</strong><br/><small>${p.updatedDate || ''}</small></td>
             <td>
-              <strong>${p.title}</strong><br/>
-              <small>${p.location} • Creator: ${p.createdBy || p.builderName || 'User'}</small>
-              ${trInfo}
-              ${dup ? '<div class="dup-alert"><i class="fa-solid fa-copy"></i> संभाव्य Duplicate लिस्टिंग</div>' : ''}
+              <strong>${escHtml(p.id)}</strong><br/>
+              <small style="color:#475569;">${escHtml(p.updatedDate || "")}</small><br/>
+              <small style="color:#64748B;">👁️ ${Number(p.views) || 0} views</small>
             </td>
             <td>
-              <strong>${p.priceText}</strong><br/>
-              <small>RERA/Docs: ${p.reraNo || p.docStatus || '-'}</small>
+              <div class="prop-cell-wrap">
+                <img src="${escHtml(p.img)}" class="ap-thumb" alt="Prop" />
+                <div>
+                  <strong>${escHtml(p.title)}</strong>
+                  <span class="role-mini-tag">${roleLabel(p.ownerRole)}</span><br/>
+                  <small style="color:#475569;">${escHtml(p.location)} (${escHtml(p.taluka)})</small><br/>
+                  <small style="color:#64748B;">मालक: ${escHtml(p.builderName || p.createdBy || "User")} • <a href="tel:${escHtml(p.phone)}" style="color:#B45309; font-weight:700;">${escHtml(p.phone)}</a></small>
+                  ${trInfo}
+                  ${dup ? '<div class="dup-alert"><i class="fa-solid fa-copy"></i> संभाव्य Duplicate लिस्टिंग</div>' : ''}
+                </div>
+              </div>
+            </td>
+            <td>
+              <strong>${escHtml(p.priceText)}</strong><br/>
+              <small>${escHtml(p.areaText)}</small><br/>
+              <small style="color:#475569;">RERA/Docs: ${escHtml(p.reraNo || p.docStatus || "-")}</small>
             </td>
             <td>
               <span class="pill-status ${cls}">${st.toUpperCase()}</span>
-              ${p.verified ? '<div style="font-size:11px; color:#2E7D32; font-weight:700; margin-top:3px;">✓ Verified Badge</div>' : ''}
+              <div class="toggle-badge-row">
+                <button type="button" class="mini-toggle-btn ${p.featured ? 'on-gold' : ''}" onclick="togglePropFlag('${escHtml(p.id)}', 'featured')">
+                  ⭐ Featured
+                </button>
+                <button type="button" class="mini-toggle-btn ${p.verified ? 'on-green' : ''}" onclick="togglePropFlag('${escHtml(p.id)}', 'verified')">
+                  ✓ Verified
+                </button>
+                <button type="button" class="mini-toggle-btn ${p.sold ? 'on-red' : ''}" onclick="togglePropFlag('${escHtml(p.id)}', 'sold')">
+                  ${p.sold ? '🔴 Sold Out' : 'Available'}
+                </button>
+              </div>
             </td>
             <td>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button class="btn-action btn-wa" style="padding:5px 9px; font-size:11.5px;" onclick="setPropStatus('${p.id}', 'approved', true)">Approve + Verify</button>
-                <button class="btn-action btn-call" style="padding:5px 9px; font-size:11.5px;" onclick="openCorrection('${p.id}', '${p.title}')">Correction</button>
-                <button class="btn-pill" style="font-size:11px;" onclick="openTransfer('${p.id}', '${p.title}')">Transfer</button>
-                <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:5px 9px; font-size:11.5px;" onclick="setPropStatus('${p.id}', 'rejected', false)">Reject</button>
+                <button type="button" class="btn-action btn-wa" style="padding:5px 9px; font-size:11.5px;" onclick="setPropStatus('${escHtml(p.id)}', 'approved', true)">Approve</button>
+                <button type="button" class="btn-action btn-call" style="padding:5px 9px; font-size:11.5px;" onclick="openCorrection('${escHtml(p.id)}')">Correction</button>
+                <button type="button" class="btn-pill" style="font-size:11px;" onclick="editPropertyInQuickForm('${escHtml(p.id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button type="button" class="btn-pill" style="font-size:11px;" onclick="openTransfer('${escHtml(p.id)}')">Transfer</button>
+                <a href="./property.html?id=${escHtml(p.id)}" target="_blank" class="btn-pill" style="font-size:11px;"><i class="fa-solid fa-eye"></i></a>
+                <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:5px 9px; font-size:11.5px;" onclick="setPropStatus('${escHtml(p.id)}', 'rejected', false)">Reject</button>
+                <button type="button" class="btn-action" style="background:#FEF2F2; color:#991B1B; padding:5px 8px; font-size:11.5px;" onclick="deletePropAdmin('${escHtml(p.id)}')" title="Delete">🗑️</button>
               </div>
             </td>
           </tr>`;
       }).join("");
     }
 
-    function setPropStatus(id, status, verified) {
-      const list = getApprovalList();
-      const item = list.find(x => x.id === id);
+    async function setPropStatus(id, status, verified) {
+      const item = cachedAdminProps.find(x => x.id === id);
       if (!item) return;
-      item.approvalStatus = status;
-      item.verified = verified;
-      if (status === "approved") item.correctionNote = "";
-      localStorage.setItem("sph_builder_projects", JSON.stringify(list));
-      addAudit("PROPERTY_" + status.toUpperCase(), `${id} (${item.title})`, `Status set to ${status}, Verified=${verified}`);
+      const patch = { approvalStatus: status, verified: Boolean(verified) };
+      if (status === "approved") patch.correctionNote = "";
+      await window.SPH_DB.updatePropertyFields(id, patch);
+      addAudit("PROPERTY_" + status.toUpperCase(), `${id} (${item.title})`, `Status=${status}, Verified=${verified}`);
       renderApprovalQueue();
     }
 
-    function openCorrection(id, title) {
+    async function togglePropFlag(id, flag) {
+      const item = cachedAdminProps.find(x => x.id === id);
+      if (!item) return;
+      const nextVal = !Boolean(item[flag]);
+      const patch = { [flag]: nextVal };
+      if (flag === "sold") {
+        patch.availability = nextVal ? "Sold Out" : "Available";
+      }
+      await window.SPH_DB.updatePropertyFields(id, patch);
+      addAudit("FLAG_TOGGLED", id, `${flag} changed to ${nextVal}`);
+      renderApprovalQueue();
+    }
+
+    async function deletePropAdmin(id) {
+      const item = cachedAdminProps.find(x => x.id === id);
+      if (!confirm(`तुम्हाला '${item?.title || id}' कायमची काढून टाकायची आहे का?`)) return;
+      await window.SPH_DB.updatePropertyFields(id, { deleted: true, approvalStatus: "rejected" });
+      addAudit("PROPERTY_DELETED", id, item?.title || "Deleted");
+      renderApprovalQueue();
+    }
+
+    /* --- 2. Correction & Transfer Modals --- */
+    function openCorrection(id) {
+      const item = cachedAdminProps.find(x => x.id === id);
       activeTargetId = id;
-      document.getElementById("corrTargetLabel").textContent = `${id} — ${title}`;
+      document.getElementById("corrTargetLabel").textContent = `${id} — ${item ? item.title : ""}`;
+      document.getElementById("corrReason").value = item?.correctionNote || "";
       document.getElementById("corrModal").classList.add("open");
     }
 
-    function submitCorrection(e) {
+    async function submitCorrection(e) {
       e.preventDefault();
       const reason = document.getElementById("corrReason").value.trim();
-      const list = getApprovalList();
-      const item = list.find(x => x.id === activeTargetId);
-      if (item) {
-        item.approvalStatus = "correction";
-        item.correctionNote = reason;
-        localStorage.setItem("sph_builder_projects", JSON.stringify(list));
-        addAudit("CORRECTION_REQUEST", activeTargetId, `Note sent to builder: ${reason}`);
-      }
+      await window.SPH_DB.updatePropertyFields(activeTargetId, {
+        approvalStatus: "correction",
+        correctionNote: reason
+      });
+      addAudit("CORRECTION_REQUEST", activeTargetId, `Note: ${reason}`);
       closeApModal("corrModal");
       e.target.reset();
       renderApprovalQueue();
-      alert("बिल्डरला Correction Request पाठवली आहे.");
+      alert("बिल्डर / मालकाला Correction Request पाठवली आहे.");
     }
 
-    function openTransfer(id, title) {
+    function openTransfer(id) {
+      const item = cachedAdminProps.find(x => x.id === id);
       activeTargetId = id;
-      document.getElementById("trTargetLabel").textContent = `${id} — ${title}`;
+      document.getElementById("trTargetLabel").textContent = `${id} — ${item ? item.title : ""}`;
       document.getElementById("transferModal").classList.add("open");
     }
 
-    function submitTransfer(e) {
+    async function submitTransfer(e) {
       e.preventDefault();
       const newOwner = document.getElementById("trNewOwner").value.trim();
-      const list = getApprovalList();
-      const item = list.find(x => x.id === activeTargetId);
-      if (item) {
-        item.ownerHistory = item.ownerHistory || [];
-        item.ownerHistory.push({
-          from: item.currentOwner || item.createdBy || "Admin Quick Upload",
-          to: newOwner,
-          at: new Date().toLocaleString("en-IN")
-        });
-        item.currentOwner = newOwner;
-        localStorage.setItem("sph_builder_projects", JSON.stringify(list));
-        addAudit("OWNERSHIP_TRANSFER", activeTargetId, `Transferred to ${newOwner}`);
-      }
+      const item = cachedAdminProps.find(x => x.id === activeTargetId);
+      const history = Array.isArray(item?.ownerHistory) ? [...item.ownerHistory] : [];
+      history.push({
+        from: item?.currentOwner || item?.createdBy || "Admin Quick Upload",
+        to: newOwner,
+        at: new Date().toLocaleString("en-IN")
+      });
+      await window.SPH_DB.updatePropertyFields(activeTargetId, {
+        ownerHistory: history,
+        currentOwner: newOwner,
+        ownerEmail: newOwner.includes("@") ? newOwner : (item?.ownerEmail || "")
+      });
+      addAudit("OWNERSHIP_TRANSFER", activeTargetId, `Transferred to ${newOwner}`);
       closeApModal("transferModal");
       e.target.reset();
       renderApprovalQueue();
       alert("मालकी ट्रान्सफर यशस्वी! Transfer History व Audit Log मध्ये नोंद झाली आहे.");
     }
 
-    function handleQuickUpload(e) {
-      e.preventDefault();
-      const priceNum = Number(document.getElementById("qPrice").value) || 0;
-      const priceText = priceNum >= 10000000
-        ? `₹${(priceNum / 10000000).toFixed(2)} कोटी`
-        : `₹${(priceNum / 100000).toFixed(1)} लाख`;
+    /* --- 3. Admin Quick Upload & Direct Property Edit --- */
+    function renderQuickPhotoPreviews() {
+      document.getElementById("qPhotoPreviews").innerHTML = quickUploadedImages
+        .map(src => `<img src="${escHtml(src)}" class="upload-thumb" alt="Preview" />`)
+        .join("");
+    }
 
-      const newProp = {
-        id: "SPH-ADM-" + Math.floor(700 + Math.random() * 290),
-        formType: ["plot", "land"].includes(document.getElementById("qType").value) ? "plot_land" : "flat_project",
-        type: document.getElementById("qType").value,
+    async function handleQuickPhotos(input) {
+      const files = [...input.files].slice(0, 5);
+      if (!files.length) return;
+      quickUploadedImages = [];
+      let origKB = 0, compKB = 0;
+
+      for (const file of files) {
+        try {
+          if (window.SPH_IMG && typeof window.SPH_IMG.compressImage === "function") {
+            const res = await window.SPH_IMG.compressImage(file, { maxWidth: 1100, maxSizeKB: 140 });
+            quickUploadedImages.push(res.dataUrl);
+            origKB += res.originalKB;
+            compKB += res.compressedKB;
+          } else {
+            const url = await new Promise((resolve, reject) => {
+              const r = new FileReader();
+              r.onload = () => resolve(r.result);
+              r.onerror = reject;
+              r.readAsDataURL(file);
+            });
+            quickUploadedImages.push(url);
+          }
+        } catch (err) {
+          alert(err.message || "फोटो कॉम्प्रेस त्रुटी");
+        }
+      }
+      renderQuickPhotoPreviews();
+      if (quickUploadedImages.length && origKB > 0) {
+        document.getElementById("qPhotoNote").textContent = `${quickUploadedImages.length} फोटो कॉम्प्रेस झाले: ${origKB} KB → ${compKB} KB`;
+      }
+    }
+
+    function resetQuickUploadForm() {
+      document.getElementById("adminQuickForm").reset();
+      document.getElementById("qEditId").value = "";
+      document.getElementById("quickFormTitle").innerHTML = '<i class="fa-solid fa-bolt"></i> Admin Quick Upload (ब्रोशर / WhatsApp वरून थेट लाईव्ह)';
+      document.getElementById("qSubmitBtn").innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Quick Upload करून लगेच लाईव्ह करा';
+      document.getElementById("qVerified").checked = true;
+      document.getElementById("qFeatured").checked = false;
+      document.getElementById("qPhotoNote").textContent = "फोटो न निवडल्यास डिफॉल्ट HD फोटो किंवा URL वापरला जाईल.";
+      quickUploadedImages = [];
+      renderQuickPhotoPreviews();
+    }
+
+    function startAdminNewUpload() {
+      resetQuickUploadForm();
+      switchApTab("quick-upload", document.getElementById("apTabUpload"));
+    }
+
+    function editPropertyInQuickForm(id) {
+      const p = cachedAdminProps.find(x => x.id === id);
+      if (!p) return;
+      switchApTab("quick-upload", document.getElementById("apTabUpload"));
+      document.getElementById("qEditId").value = p.id;
+      document.getElementById("quickFormTitle").innerHTML = `<i class="fa-solid fa-pen"></i> प्रॉपर्टी एडिट करा (${escHtml(p.id)})`;
+      document.getElementById("qSubmitBtn").innerHTML = '<i class="fa-solid fa-floppy-disk"></i> बदल सेव्ह करून लाईव्ह करा';
+      document.getElementById("qTitle").value = p.title || "";
+      document.getElementById("qType").value = p.type || "flat";
+      document.getElementById("qTaluka").value = p.taluka || "Sangli";
+      document.getElementById("qLoc").value = p.location || "";
+      document.getElementById("qPrice").value = p.price || "";
+      document.getElementById("qArea").value = p.areaText || "";
+      document.getElementById("qBhk").value = p.bhk || "";
+      document.getElementById("qBuilder").value = p.builderName || "";
+      document.getElementById("qPhone").value = p.phone || "";
+      document.getElementById("qOwnerRole").value = p.ownerRole || "builder";
+      document.getElementById("qRera").value = p.reraNo || "";
+      document.getElementById("qAmenities").value = Array.isArray(p.amenities) ? p.amenities.join(", ") : "";
+      document.getElementById("qDesc").value = p.description || "";
+      document.getElementById("qVerified").checked = Boolean(p.verified);
+      document.getElementById("qFeatured").checked = Boolean(p.featured);
+      quickUploadedImages = Array.isArray(p.images) ? [...p.images] : (p.img ? [p.img] : []);
+      renderQuickPhotoPreviews();
+    }
+
+    async function handleQuickUpload(e) {
+      e.preventDefault();
+      const editId = document.getElementById("qEditId").value;
+      const existing = editId ? cachedAdminProps.find(x => x.id === editId) : null;
+      const typeVal = document.getElementById("qType").value;
+      const isPlot = ["plot", "land", "farmplot"].includes(typeVal);
+      const priceNum = Number(document.getElementById("qPrice").value) || 0;
+      const urlInput = document.getElementById("qImgUrl").value.trim();
+
+      const fallbackImg = isPlot
+        ? "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
+        : "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85";
+
+      let finalImages = [...quickUploadedImages];
+      if (urlInput && !finalImages.includes(urlInput)) {
+        finalImages.unshift(urlInput);
+      }
+      if (!finalImages.length) {
+        finalImages = existing?.images?.length ? existing.images : [fallbackImg];
+      }
+
+      const amenitiesArr = document.getElementById("qAmenities").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const propData = {
+        ...(existing || {}),
+        id: editId || ("SPH-ADM-" + Math.floor(700 + Math.random() * 290)),
+        formType: isPlot ? "plot_land" : "flat_project",
+        type: typeVal,
+        ownerRole: document.getElementById("qOwnerRole").value,
         title: document.getElementById("qTitle").value.trim(),
         taluka: document.getElementById("qTaluka").value,
         location: document.getElementById("qLoc").value.trim(),
         price: priceNum,
-        priceText,
+        priceText: window.SPH_DB.formatPrice(priceNum),
         areaText: document.getElementById("qArea").value.trim(),
+        bhk: document.getElementById("qBhk").value.trim() || (isPlot ? "NA" : "2BHK"),
         builderName: document.getElementById("qBuilder").value.trim(),
         phone: document.getElementById("qPhone").value.trim(),
         reraNo: document.getElementById("qRera").value.trim() || "तपशील प्रलंबित",
+        amenities: amenitiesArr.length ? amenitiesArr : (existing?.amenities || ["बँक लोन उपलब्ध", "मुख्य रस्त्याजवळ"]),
+        description: document.getElementById("qDesc").value.trim(),
         approvalStatus: "approved",
-        verified: true,
-        createdBy: "Admin Quick Upload",
-        currentOwner: "Unclaimed (Admin)",
-        ownerHistory: [],
+        verified: document.getElementById("qVerified").checked,
+        featured: document.getElementById("qFeatured").checked,
+        availability: existing?.availability || "Available",
+        createdBy: existing?.createdBy || "Admin Quick Upload",
+        currentOwner: existing?.currentOwner || "Unclaimed (Admin)",
+        ownerHistory: existing?.ownerHistory || [],
         updatedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-        images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70"]
+        images: finalImages,
+        img: finalImages[0]
       };
 
-      const list = getApprovalList();
-      list.unshift(newProp);
-      localStorage.setItem("sph_builder_projects", JSON.stringify(list));
-      addAudit("ADMIN_QUICK_UPLOAD", newProp.id, `Created "${newProp.title}" for ${newProp.builderName}`);
+      await window.SPH_DB.saveProperty(propData);
+      addAudit(editId ? "ADMIN_PROP_EDITED" : "ADMIN_QUICK_UPLOAD", propData.id, `${propData.title} (${propData.builderName})`);
 
-      alert(`Quick Upload यशस्वी! (${newProp.id}) आता मंजुरी यादीत दिसत असून नंतर बिल्डरला Transfer करता येईल.`);
-      e.target.reset();
+      alert(editId
+        ? `प्रॉपर्टी (${propData.id}) यशस्वीरीत्या अपडेट झाली!`
+        : `Quick Upload यशस्वी! (${propData.id}) आता थेट होमपेज आणि सर्चवर लाईव्ह झाली आहे.`);
+
+      resetQuickUploadForm();
       renderApprovalQueue();
-      switchApTab("queue", document.querySelectorAll(".ap-tab")[0]);
+      switchApTab("queue", document.getElementById("apTabQueue"));
     }
 
+    /* --- 4. Render Audit Logs --- */
     function renderAuditLogs() {
       const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
+      document.getElementById("auditCountBadge").textContent = `${logs.length} नोंदी`;
       const wrap = document.getElementById("auditLogsWrap");
       if (!logs.length) {
-        wrap.innerHTML = `<p style="font-size:12.5px; color:var(--text-muted);">अजून कोणतीही Admin कृती नोंदवलेली नाही. कोणताही प्रोजेक्ट Approve किंवा Transfer करताच इथे कायमस्वरूपी नोंद दिसेल.</p>`;
+        wrap.innerHTML = `<p style="font-size:12.5px; color:#64748B;">अजून कोणतीही Admin कृती नोंदवलेली नाही. कोणताही प्रोजेक्ट Approve, Edit किंवा Transfer करताच इथे कायमस्वरूपी नोंद दिसेल.</p>`;
         return;
       }
       wrap.innerHTML = logs.map(l => `
         <div class="audit-item">
-          <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--primary-dark);">
-            <span>[${l.action}] ${l.target}</span>
-            <span style="color:var(--text-muted); font-weight:600;">${l.time}</span>
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-weight:800; color:#090D16;">
+            <span><span style="color:#B45309;">[${escHtml(l.action)}]</span> ${escHtml(l.target)}</span>
+            <span style="color:#64748B; font-weight:600;">${escHtml(l.time)}</span>
           </div>
-          <div style="margin-top:3px; color:var(--text-dark);">${l.details} <small style="color:var(--accent);">(${l.adminRole})</small></div>
+          <div style="margin-top:4px; color:#334155;">${escHtml(l.details)} <small style="color:#B45309; font-weight:700;">(${escHtml(l.adminRole)})</small></div>
         </div>
       `).join("");
     }
