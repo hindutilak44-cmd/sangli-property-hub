@@ -1,17 +1,33 @@
 /* =========================================================
    Sangli Property Hub - Growth & Revenue Features Module
    Theme: 3D HD Architectural Luxury (Obsidian + Champagne Gold)
+   - Live Firestore Sync for Locality Price Trends (platform_settings/locality_rates)
+   - Connected to Central SPH_DB.saveReverseLead() & Global Support Settings
    1) "मला प्रॉपर्टी हवी आहे" (Reverse Hot Lead Form)
    2) सांगली परिसर निहाय सरासरी दर तक्ता (Auto-Synced with Admin)
    ========================================================= */
 (function () {
   const DEFAULT_SUPPORT_PHONE = "9423151668";
 
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function getSupportPhone() {
     try {
+      if (window.SPH_DB && typeof window.SPH_DB.getSiteSettings === "function") {
+        const s = window.SPH_DB.getSiteSettings();
+        if (s && s.waPhone && /^[0-9]{10}$/.test(String(s.waPhone).trim())) {
+          return String(s.waPhone).trim();
+        }
+      }
       const settings = JSON.parse(localStorage.getItem("sph_site_settings") || "null");
-      if (settings && settings.waPhone && /^[0-9]{10}$/.test(settings.waPhone.trim())) {
-        return settings.waPhone.trim();
+      if (settings && settings.waPhone && /^[0-9]{10}$/.test(String(settings.waPhone).trim())) {
+        return String(settings.waPhone).trim();
       }
     } catch (e) {}
     return DEFAULT_SUPPORT_PHONE;
@@ -39,14 +55,49 @@
     ]
   };
 
-  function getLivePriceTrends() {
+  let activePriceTrends = null;
+
+  function getCachedPriceTrends() {
     try {
       const saved = JSON.parse(localStorage.getItem("sph_locality_rates") || "null");
       if (saved && Array.isArray(saved.flats) && Array.isArray(saved.plots)) {
         return saved;
       }
     } catch (e) {}
-    return SANGLI_PRICE_TRENDS;
+    return JSON.parse(JSON.stringify(SANGLI_PRICE_TRENDS));
+  }
+
+  async function loadLivePriceTrends() {
+    let data = getCachedPriceTrends();
+
+    // Live Firebase असल्यास Firestore मधून ताजे अ‍ॅडमिन दर आणा
+    if (
+      window.SPH_DB &&
+      typeof window.SPH_DB.isLive === "function" &&
+      window.SPH_DB.isLive() &&
+      typeof firebase !== "undefined" &&
+      firebase.firestore
+    ) {
+      try {
+        const doc = await firebase
+          .firestore()
+          .collection("platform_settings")
+          .doc("locality_rates")
+          .get();
+        if (doc.exists) {
+          const remote = doc.data() || {};
+          if (Array.isArray(remote.flats) && Array.isArray(remote.plots)) {
+            data = remote;
+            localStorage.setItem("sph_locality_rates", JSON.stringify(data));
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore locality_rates fallback:", err);
+      }
+    }
+
+    activePriceTrends = data;
+    return data;
   }
 
   function injectGrowthStyles() {
@@ -126,9 +177,7 @@
         flex-direction: column;
         gap: 4px;
       }
-      .req-field.full {
-        grid-column: 1 / -1;
-      }
+      .req-field.full { grid-column: 1 / -1; }
       .req-field label {
         font-size: 11.5px;
         font-weight: 800;
@@ -238,9 +287,7 @@
         font-weight: 800;
         font-size: 12px;
       }
-      .trends-table tbody tr:hover {
-        background: #FFFBEB;
-      }
+      .trends-table tbody tr:hover { background: #FFFBEB; }
       .trend-pill {
         display: inline-block;
         padding: 3px 9px;
@@ -303,16 +350,16 @@
   function renderTrendsRows(mode) {
     const tbody = document.getElementById("sphTrendsBody");
     if (!tbody) return;
-    const liveRates = getLivePriceTrends();
+    const liveRates = activePriceTrends || getCachedPriceTrends();
     const rows = liveRates[mode] || SANGLI_PRICE_TRENDS.flats;
     const typeParam = mode === "plots" ? "plot" : "flat";
 
     tbody.innerHTML = rows.map((r) => `
       <tr>
-        <td><strong style="color:#090D16;">${r.area}</strong></td>
-        <td><strong style="color:#0F172A;">${r.rate}</strong></td>
-        <td><span class="trend-pill trend-${r.trendCls || 'up'}">${r.trend}</span></td>
-        <td style="color:#15803D; font-weight:800;">${r.growth}</td>
+        <td><strong style="color:#090D16;">${escHtml(r.area)}</strong></td>
+        <td><strong style="color:#0F172A;">${escHtml(r.rate)}</strong></td>
+        <td><span class="trend-pill trend-${escHtml(r.trendCls || 'up')}">${escHtml(r.trend)}</span></td>
+        <td style="color:#15803D; font-weight:800;">${escHtml(r.growth)}</td>
         <td>
           <a href="./pages/search.html?type=${typeParam}&loc=${encodeURIComponent(r.locKey || r.area)}"
              style="color:#B45309; font-weight:800; white-space:nowrap;">पहा →</a>
@@ -343,27 +390,22 @@
       createdAt: new Date().toISOString()
     };
 
-    // 1. Save to Reverse Leads Store
-    const revList = JSON.parse(localStorage.getItem("sph_reverse_leads") || "[]");
-    revList.unshift(payload);
-    localStorage.setItem("sph_reverse_leads", JSON.stringify(revList));
+    // 1. केंद्रीय SPH_DB द्वारे सेव्ह करा (Local + Live Firestore 'reverse_leads')
+    if (window.SPH_DB && typeof window.SPH_DB.saveReverseLead === "function") {
+      await window.SPH_DB.saveReverseLead(payload);
+    } else {
+      const revList = JSON.parse(localStorage.getItem("sph_reverse_leads") || "[]");
+      revList.unshift(payload);
+      localStorage.setItem("sph_reverse_leads", JSON.stringify(revList));
+    }
 
-    // 2. Mirror into shared Service Enquiries
+    // 2. Service Enquiries यादीतही मिरर ठेवा (Admin Monetization मध्ये दिसण्यासाठी)
     const srvList = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
     srvList.unshift({
       ...payload,
       serviceType: `[खरेदीदार गरज] ${payload.propertyType} • ${payload.talukaArea} (${payload.budget})`
     });
     localStorage.setItem("sph_service_enquiries", JSON.stringify(srvList));
-
-    // 3. Save to Firestore when Live
-    if (window.SPH_DB && typeof window.SPH_DB.isLive === "function" && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
-      try {
-        await firebase.firestore().collection("reverse_leads").add(payload);
-      } catch (err) {
-        console.warn("Firestore reverse_leads fallback:", err);
-      }
-    }
 
     const supportPhone = getSupportPhone();
     const waText = encodeURIComponent(
@@ -380,10 +422,10 @@
     const box = document.getElementById("reqSuccessBox");
     box.style.display = "block";
     box.innerHTML = `
-      <strong><i class="fa-solid fa-circle-check"></i> धन्यवाद ${payload.customerName}! तुमची गरज (${payload.id}) नोंदवली गेली आहे.</strong><br/>
+      <strong><i class="fa-solid fa-circle-check"></i> धन्यवाद ${escHtml(payload.customerName)}! तुमची गरज (${escHtml(payload.id)}) नोंदवली गेली आहे.</strong><br/>
       तुमच्या बजेटनुसार योग्य फ्लॅट/प्लॉट पर्याय लवकरच पाठवले जातील.
       <div style="margin-top:8px;">
-        <a href="https://wa.me/91${supportPhone}?text=${waText}" target="_blank"
+        <a href="https://wa.me/91${escHtml(supportPhone)}?text=${waText}" target="_blank"
            class="btn-action btn-wa" style="padding:8px 12px; display:inline-flex;">
           <i class="fa-brands fa-whatsapp"></i> थेट WhatsApp वरही पाठवा
         </a>
@@ -392,7 +434,18 @@
     e.target.reset();
   };
 
-  function renderGrowthFeatures() {
+  function prefillLoggedInBuyer() {
+    try {
+      const u = (window.SPH_AUTH && window.SPH_AUTH.getCurrentUser()) || JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (!u) return;
+      const nameEl = document.getElementById("reqName");
+      const phoneEl = document.getElementById("reqPhone");
+      if (nameEl && !nameEl.value && u.name) nameEl.value = u.name;
+      if (phoneEl && !phoneEl.value && u.phone) phoneEl.value = u.phone;
+    } catch (e) {}
+  }
+
+  async function renderGrowthFeatures() {
     const mount = getOrCreateMountPoint();
     if (!mount) return;
     injectGrowthStyles();
@@ -481,10 +534,10 @@
         </div>
 
         <div class="trends-tabs">
-          <button class="trend-tab-btn active" onclick="switchSphTrendTab('flats', this)">
+          <button type="button" class="trend-tab-btn active" onclick="switchSphTrendTab('flats', this)">
             <i class="fa-solid fa-building"></i> फ्लॅट्स (प्रति Sq.Ft. दर)
           </button>
-          <button class="trend-tab-btn" onclick="switchSphTrendTab('plots', this)">
+          <button type="button" class="trend-tab-btn" onclick="switchSphTrendTab('plots', this)">
             <i class="fa-solid fa-map-location-dot"></i> NA प्लॉट्स (प्रति गुंठा दर)
           </button>
         </div>
@@ -510,6 +563,8 @@
       </section>
     `;
 
+    prefillLoggedInBuyer();
+    await loadLivePriceTrends();
     renderTrendsRows("flats");
   }
 
