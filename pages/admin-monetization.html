@@ -12,50 +12,142 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      margin-bottom: 14px;
-      padding-bottom: 4px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      scrollbar-width: none;
     }
+    .mn-tabs::-webkit-scrollbar { display: none; }
     .mn-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
       padding: 9px 14px;
       border-radius: 22px;
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: #475569;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
     }
+    .mn-tab i { color: #D97706; margin-right: 4px; }
     .mn-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #1E293B, #090D16);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.24);
     }
+    .mn-tab.active i { color: #FCD34D; }
     .mn-pane { display: none; }
     .mn-pane.active { display: block; }
+
+    /* Dynamic Plan & Ad Pricing Editor Cards (Mobile-Friendly) */
+    .plan-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .plan-edit-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+      border: 1.5px solid #E2E8F0;
+      border-left: 4px solid #D97706;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .plan-edit-card.ad-pkg {
+      border-left-color: #0F172A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+    .plan-edit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .plan-edit-head strong {
+      font-size: 14px;
+      color: #090D16;
+    }
+    .plan-edit-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .plan-edit-mini-grid .full {
+      grid-column: 1 / -1;
+    }
+    .plan-check-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .plan-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .plan-check-row input {
+      accent-color: #D97706;
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Booking Request Card */
+    .booking-req-card {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid #D97706;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
     .rate-row {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr 1fr;
       gap: 8px;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      border-bottom: 1px solid #E2E8F0;
       font-size: 12.5px;
     }
     .rate-row input {
       width: 100%;
-      padding: 7px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg-body);
+      padding: 7px 8px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #F8FAFC;
+      font-weight: 700;
+    }
+    .rate-row input:focus {
+      border-color: #D97706;
+      background: #FFFFFF;
+      outline: none;
     }
     .loc-chip-admin {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 5px 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #090D16;
+      padding: 5px 11px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
@@ -69,22 +161,23 @@
       cursor: pointer;
     }
     .click-badge {
-      background: #E8F5E9;
-      color: #1B5E20;
-      padding: 3px 9px;
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #15803D;
+      padding: 4px 10px;
       border-radius: 14px;
       font-size: 11.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
     .front-ad-thumb {
-      width: 68px;
-      height: 46px;
-      border-radius: 6px;
+      width: 72px;
+      height: 48px;
+      border-radius: 8px;
       object-fit: cover;
-      border: 1px solid var(--border);
+      border: 1.5px solid #F59E0B;
     }
     .toggle-inline {
       display: inline-flex;
@@ -92,8 +185,32 @@
       gap: 8px;
       font-size: 13px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #090D16;
       cursor: pointer;
+    }
+    .toggle-inline input {
+      accent-color: #D97706;
+      width: 16px;
+      height: 16px;
+    }
+    .sticky-save-bar {
+      position: sticky;
+      bottom: 72px;
+      z-index: 40;
+      background: linear-gradient(135deg, #090D16, #1E293B);
+      border: 1.5px solid #D97706;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 28px rgba(9, 13, 22, 0.35);
+    }
+    @media (min-width: 768px) {
+      .plan-edit-grid { grid-template-columns: repeat(2, 1fr); }
+      .sticky-save-bar { bottom: 16px; }
     }
   </style>
 </head>
@@ -104,16 +221,18 @@
   <!-- Admin Portal Navigation -->
   <div class="portal-nav">
     <div class="container portal-nav-inner">
-      <a href="./admin-dashboard.html" class="pnav-link"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन डॅशबोर्ड & KYC</a>
+      <a href="./admin-dashboard.html" class="pnav-link"><i class="fa-solid fa-shield-halved"></i> अ‍ॅडमिन कंट्रोल रूम</a>
       <a href="./admin-approvals.html" class="pnav-link"><i class="fa-solid fa-clipboard-check"></i> प्रोजेक्ट मंजुरी & Audit</a>
       <a href="./admin-monetization.html" class="pnav-link active"><i class="fa-solid fa-indian-rupee-sign"></i> जाहिराती, प्लॅन्स & दर</a>
+      <a href="../index.html" class="pnav-link"><i class="fa-solid fa-globe"></i> लाईव्ह साईट पहा</a>
     </div>
   </div>
 
   <main class="container">
 
     <div class="mn-tabs">
-      <button class="mn-tab active" onclick="switchMnTab('front-launch', this)"><i class="fa-solid fa-fire"></i> फ्रंट-पेज फ्लॅश, पोस्टर्स & रील्स</button>
+      <button class="mn-tab active" onclick="switchMnTab('plans-pricing', this)"><i class="fa-solid fa-crown"></i> प्लॅन्स व जाहिरात दरपत्रक</button>
+      <button class="mn-tab" onclick="switchMnTab('front-launch', this)"><i class="fa-solid fa-fire"></i> फ्रंट-पेज फ्लॅश, पोस्टर्स & रील्स</button>
       <button class="mn-tab" onclick="switchMnTab('ads', this)"><i class="fa-solid fa-rectangle-ad"></i> लोकल बॅनर जाहिराती</button>
       <button class="mn-tab" onclick="switchMnTab('stamp', this)"><i class="fa-solid fa-stamp"></i> स्टॅम्प ड्युटी दर</button>
       <button class="mn-tab" onclick="switchMnTab('locations', this)"><i class="fa-solid fa-map-pin"></i> तालुके व कूपन्स</button>
@@ -121,23 +240,60 @@
     </div>
 
     <!-- =====================================================
-         NEW PANE 0: Front-Page Flash Popup, Poster Slider & 10-Sec Reels Manager
+         PANE 0 (NEW): MASTER PLAN & AD PRICING EDITOR
+         Synced with builder-plans.html & builder-projects.html
          ===================================================== -->
-    <section id="mn-pane-front-launch" class="mn-pane active">
+    <section id="mn-pane-plans-pricing" class="mn-pane active">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-gem"></i> बिल्डर व कन्सल्टंट सबस्क्रिप्शन प्लॅन्स दरपत्रक</h3>
+          <button type="button" class="btn-pill" onclick="resetDefaultPlanCatalog()"><i class="fa-solid fa-rotate-left"></i> डिफॉल्ट दर</button>
+        </div>
+        <p style="font-size:12px; color:#475569; margin-bottom:14px;">
+          येथे बदललेले <strong>दर (₹), वैधता (दिवस) आणि कमाल प्रोजेक्ट मर्यादा (Max Projects)</strong> थेट <strong>builder-plans.html</strong> वर दिसतील आणि <strong>builder-projects.html</strong> मध्ये खऱ्या अर्थाने लागू होतील.
+        </p>
+
+        <div class="plan-edit-grid" id="subPlansEditorWrap"></div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <h3><i class="fa-solid fa-bullhorn"></i> होमपेज जाहिरात पॅकेजेस दरपत्रक (Flash / Poster / Reels)</h3>
+        </div>
+        <div class="plan-edit-grid" id="adPackagesEditorWrap"></div>
+
+        <div class="sticky-save-bar">
+          <span style="color:#FDE68A; font-size:12px; font-weight:700;">
+            <i class="fa-solid fa-circle-info"></i> केलेले बदल सेव्ह करताच संपूर्ण पोर्टलवर लागू होतील
+          </span>
+          <button type="button" class="btn-search-main" style="width:auto; padding:10px 20px;" onclick="saveAllPlanCatalog()">
+            <i class="fa-solid fa-floppy-disk"></i> सर्व प्लॅन व जाहिरात दर सेव्ह करा
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANE 1: Front-Page Flash Popup, Poster Slider & 10-Sec Reels Manager
+         ===================================================== -->
+    <section id="mn-pane-front-launch" class="mn-pane">
 
       <!-- Incoming Builder Launch Ad Booking Requests -->
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-bell" style="color:var(--accent);"></i> बिल्डर्सकडून आलेल्या जाहिरात बुकिंग विनंत्या</h3>
-          <span style="font-size:11.5px; color:var(--text-muted);">builder-plans.html मधून पेड बुकिंग</span>
+          <h3><i class="fa-solid fa-bell"></i> बिल्डर्सकडून आलेल्या जाहिरात बुकिंग विनंत्या</h3>
+          <span class="pill-status pill-pending" id="bookingPendingBadge">0 प्रलंबित</span>
         </div>
+        <p style="font-size:12px; color:#475569; margin-bottom:10px;">
+          UPI पेमेंट तपासून <strong>"Approve & Live करा"</strong> दाबताच ती जाहिरात थेट होमपेजवरील संबंधित स्लॉटमध्ये (Flash / Poster / Reel) आपोआप लाईव्ह होईल.
+        </p>
         <div id="adBookingRequestsWrap"></div>
       </div>
 
       <!-- A) Mega Flash Launch Popup Control -->
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-bolt" style="color:#D84315;"></i> 1. होमपेज मेगा फ्लॅश पॉपअप व टिकर नियंत्रण</h3>
+          <h3><i class="fa-solid fa-bolt"></i> 1. होमपेज मेगा फ्लॅश पॉपअप व टिकर नियंत्रण</h3>
           <span class="click-badge" id="flashClickStat"><i class="fa-solid fa-computer-mouse"></i> 0 Clicks</span>
         </div>
         <form onsubmit="saveFlashPopupConfig(event)">
@@ -180,7 +336,7 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-            <button type="submit" class="btn-search-main" style="max-width:260px;"><i class="fa-solid fa-floppy-disk"></i> फ्लॅश पॉपअप सेव्ह व लाईव्ह करा</button>
+            <button type="submit" class="btn-search-main" style="max-width:270px;"><i class="fa-solid fa-floppy-disk"></i> फ्लॅश पॉपअप सेव्ह व लाईव्ह करा</button>
             <button type="button" class="btn-pill" onclick="resetFlashSessionPreview()">फ्लॅश प्रिव्ह्यू रीसेट करा</button>
           </div>
         </form>
@@ -189,9 +345,9 @@
       <!-- B) Hero Launch Poster Slider Manager -->
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-images" style="color:var(--primary);"></i> 2. होमपेज पोस्टर स्लायडर मॅनेजर (Poster Carousel)</h3>
+          <h3><i class="fa-solid fa-images"></i> 2. होमपेज पोस्टर स्लायडर मॅनेजर (Poster Carousel)</h3>
         </div>
-        <form onsubmit="addPosterSlide(event)" style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
+        <form onsubmit="addPosterSlide(event)" style="background:#FFFBEB; border:1px solid #FDE68A; padding:12px; border-radius:12px; margin-bottom:14px;">
           <div class="dash-form-grid">
             <div class="dash-field">
               <label>टॅग (उदा. MEGA LAUNCH / COLLECTOR NA) *</label>
@@ -237,10 +393,10 @@
       <!-- C) 10-Second Builder Video Reels Manager -->
       <div class="dash-card">
         <div class="dash-card-head">
-          <h3><i class="fa-solid fa-clapperboard" style="color:var(--accent);"></i> 3. 10-सेकंद बिल्डर व्हिडिओ रील्स मॅनेजर</h3>
-          <span style="font-size:11.5px; color:var(--text-muted);">Cloudinary MP4 किंवा YouTube Shorts Embed URL वापरा</span>
+          <h3><i class="fa-solid fa-clapperboard"></i> 3. 10-सेकंद बिल्डर व्हिडिओ रील्स मॅनेजर</h3>
+          <span style="font-size:11.5px; color:#475569;">Cloudinary MP4 किंवा YouTube Shorts URL वापरा</span>
         </div>
-        <form onsubmit="addVideoReel(event)" style="background:var(--bg-body); padding:12px; border-radius:10px; margin-bottom:14px;">
+        <form onsubmit="addVideoReel(event)" style="background:#FFFBEB; border:1px solid #FDE68A; padding:12px; border-radius:12px; margin-bottom:14px;">
           <div class="dash-form-grid">
             <div class="dash-field">
               <label>बिल्डर / ग्रुपचे नाव *</label>
@@ -265,9 +421,9 @@
               </div>
             </div>
             <div class="dash-field">
-              <label>व्हिडिओ लिंक (Cloudinary MP4 किंवा YouTube Embed URL) *</label>
-              <input type="url" id="rlVideoUrl" required placeholder="https://res.cloudinary.com/.../reel.mp4 किंवा https://www.youtube.com/embed/..." />
-              <small>टीप: YouTube Shorts साठी <code>https://www.youtube.com/embed/VIDEO_ID</code> फॉरमॅट वापरा.</small>
+              <label>व्हिडिओ लिंक (Cloudinary MP4 किंवा YouTube Shorts URL) *</label>
+              <input type="url" id="rlVideoUrl" required placeholder="https://res.cloudinary.com/.../reel.mp4 किंवा https://youtube.com/shorts/..." />
+              <small>टीप: YouTube Shorts ची साधी लिंक टाकल्यास ती आपोआप Embed फॉरमॅटमध्ये रूपांतरित होईल.</small>
             </div>
             <div class="dash-field">
               <label>थंबनेल फोटो URL किंवा गॅलरीतून निवडा *</label>
@@ -293,7 +449,7 @@
 
     </section>
 
-    <!-- Pane 1: Local Business Banner Advertisement Manager -->
+    <!-- Pane 2: Local Business Banner Advertisement Manager -->
     <section id="mn-pane-ads" class="mn-pane">
       <div class="dash-card">
         <div class="dash-card-head">
@@ -357,14 +513,14 @@
       </div>
     </section>
 
-    <!-- Pane 2: Dynamic Maharashtra Stamp Duty Rates Control -->
+    <!-- Pane 3: Dynamic Maharashtra Stamp Duty Rates Control -->
     <section id="mn-pane-stamp" class="mn-pane">
       <div class="dash-card">
         <div class="dash-card-head">
           <h3><i class="fa-solid fa-stamp"></i> महाराष्ट्र स्टॅम्प ड्युटी दर नियंत्रण (Dynamic Settings)</h3>
-          <span style="font-size:11.5px; color:var(--text-muted);">Firestore: <code>platform_settings/stamp_duty_rates</code></span>
+          <span class="pill-status pill-correction">Auto-Sync → tools.html</span>
         </div>
-        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+        <p style="font-size:12px; color:#475569; margin-bottom:12px;">
           येथून बदललेले दर थेट <strong>tools.html</strong> मधील Stamp Duty Calculator मध्ये लागू होतात. शासनाचा नवीन जीआर आल्यास कोड न बदलता येथून दर अपडेट करा.
         </p>
 
@@ -388,7 +544,7 @@
             </div>
           </div>
 
-          <div style="font-weight:800; font-size:12px; color:var(--primary-dark); display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:8px; padding-bottom:6px; border-bottom:2px solid var(--border);">
+          <div style="font-weight:800; font-size:12px; color:#090D16; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:8px; padding-bottom:6px; border-bottom:2px solid #D97706;">
             <span>स्थानिक क्षेत्र</span><span>पुरुष (%)</span><span>महिला (%)</span><span>संयुक्त (%)</span>
           </div>
           <div class="rate-row">
@@ -417,18 +573,18 @@
       </div>
     </section>
 
-    <!-- Pane 3: Master Locations & Discount Coupons -->
+    <!-- Pane 4: Master Locations & Discount Coupons -->
     <section id="mn-pane-locations" class="mn-pane">
       <div class="dash-grid-2">
         <div class="dash-card">
           <div class="dash-card-head">
             <h3><i class="fa-solid fa-location-dot"></i> Master Location Management</h3>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+          <p style="font-size:12px; color:#475569; margin-bottom:10px;">
             भविष्यात नवीन गावे, परिसर किंवा कोल्हापूर/सातारा जिल्हे येथे थेट जोडा:
           </p>
           <div style="display:flex; gap:6px; margin-bottom:12px;">
-            <input type="text" id="newLocInput" placeholder="उदा. सांगली - बुधगाव / कोल्हापूर" style="flex:1; padding:9px; border:1px solid var(--border); border-radius:8px;" />
+            <input type="text" id="newLocInput" placeholder="उदा. सांगली - बुधगाव / कोल्हापूर" style="flex:1; padding:9px; border:1px solid #CBD5E1; border-radius:10px;" />
             <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="addMasterLocation()">+ जोडा</button>
           </div>
           <div id="masterLocList"></div>
@@ -439,8 +595,8 @@
             <h3><i class="fa-solid fa-ticket"></i> डिस्काउंट कूपन्स (Promo Codes)</h3>
           </div>
           <div style="display:grid; grid-template-columns:1.2fr 1fr auto; gap:6px; margin-bottom:12px;">
-            <input type="text" id="cpCode" placeholder="कोड (उदा. DIWALI25)" style="padding:9px; border:1px solid var(--border); border-radius:8px; text-transform:uppercase;" />
-            <input type="number" id="cpPct" placeholder="सूट %" style="padding:9px; border:1px solid var(--border); border-radius:8px;" />
+            <input type="text" id="cpCode" placeholder="कोड (उदा. DIWALI25)" style="padding:9px; border:1px solid #CBD5E1; border-radius:10px; text-transform:uppercase;" />
+            <input type="number" id="cpPct" placeholder="सूट %" style="padding:9px; border:1px solid #CBD5E1; border-radius:10px;" />
             <button class="btn-action btn-wa" style="padding:9px 12px;" onclick="addCoupon()">जोडा</button>
           </div>
           <div id="couponsListWrap"></div>
@@ -448,7 +604,7 @@
       </div>
     </section>
 
-    <!-- Pane 4: Complaints, Lead Disputes, Home Loan Leads & Revenue -->
+    <!-- Pane 5: Complaints, Lead Disputes, Home Loan Leads & Revenue -->
     <section id="mn-pane-disputes" class="mn-pane">
       <div class="dash-card">
         <div class="dash-card-head">
@@ -494,6 +650,10 @@
   <script src="../js/components.js"></script>
 
   <script>
+    function escAttr(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
     function switchMnTab(name, btn) {
       document.querySelectorAll(".mn-tab").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".mn-pane").forEach(p => p.classList.remove("active"));
@@ -502,13 +662,161 @@
     }
 
     function writeAudit(action, target, details) {
+      if (window.SPH_DB && typeof window.SPH_DB.logAudit === "function") {
+        window.SPH_DB.logAudit(action, target, details, "super_admin");
+        return;
+      }
       const logs = JSON.parse(localStorage.getItem("sph_audit_logs") || "[]");
-      logs.unshift({ time: new Date().toLocaleString("en-IN"), adminRole: "finance_admin", action, target, details });
-      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 120)));
+      logs.unshift({ time: new Date().toLocaleString("en-IN"), adminRole: "super_admin", action, target, details });
+      localStorage.setItem("sph_audit_logs", JSON.stringify(logs.slice(0, 150)));
+    }
+
+    function getDefaultSupportPhone() {
+      if (window.SPH_DB && typeof window.SPH_DB.getSiteSettings === "function") {
+        return window.SPH_DB.getSiteSettings().waPhone || "9423151668";
+      }
+      return "9423151668";
     }
 
     // =================================================================
-    // 0. FRONT-PAGE FLASH POPUP, POSTER SLIDER & 10-SEC REELS MANAGER
+    // 0. MASTER PLAN & AD PRICING EDITOR (Synced with SPH_DB)
+    // =================================================================
+    function getPlanCatalogSafe() {
+      if (window.SPH_DB && typeof window.SPH_DB.getPlanCatalog === "function") {
+        return window.SPH_DB.getPlanCatalog();
+      }
+      return JSON.parse(localStorage.getItem("sph_plan_catalog") || "null") || window.SPH_DEFAULT_PLAN_CATALOG || { subscriptions: [], adPackages: [] };
+    }
+
+    function renderPlanPricingEditor() {
+      const cat = getPlanCatalogSafe();
+      const subWrap = document.getElementById("subPlansEditorWrap");
+      const adWrap = document.getElementById("adPackagesEditorWrap");
+
+      subWrap.innerHTML = (cat.subscriptions || []).map((p, idx) => `
+        <div class="plan-edit-card">
+          <div class="plan-edit-head">
+            <strong><i class="fa-solid fa-crown" style="color:#D97706;"></i> ${escAttr(p.name)}</strong>
+            <span class="pill-status pill-correction">ID: ${escAttr(p.id)}</span>
+          </div>
+          <div class="plan-edit-mini-grid">
+            <div class="dash-field">
+              <label>प्लॅनचे नाव *</label>
+              <input type="text" id="sub_name_${idx}" value="${escAttr(p.name)}" />
+            </div>
+            <div class="dash-field">
+              <label>टॅग / बॅज</label>
+              <input type="text" id="sub_badge_${idx}" value="${escAttr(p.badge)}" />
+            </div>
+            <div class="dash-field">
+              <label>किंमत (₹) *</label>
+              <input type="number" id="sub_price_${idx}" value="${Number(p.price) || 0}" min="0" />
+            </div>
+            <div class="dash-field">
+              <label>वैधता (दिवस) *</label>
+              <input type="number" id="sub_days_${idx}" value="${Number(p.days) || 30}" min="1" />
+            </div>
+            <div class="dash-field">
+              <label>कमाल प्रोजेक्ट्स (Upload Limit)</label>
+              <input type="number" id="sub_max_${idx}" value="${Number(p.maxProjects) || 2}" min="1" />
+            </div>
+            <div class="dash-field">
+              <label>Featured स्लॉट्स / रील्स</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="number" id="sub_feat_${idx}" value="${Number(p.featuredSlots) || 0}" min="0" title="Featured Slots" />
+                <input type="number" id="sub_reels_${idx}" value="${Number(p.reelsIncluded) || 0}" min="0" title="Reels Included" />
+              </div>
+            </div>
+            <div class="dash-field full">
+              <label>थोडक्यात वैशिष्ट्ये (Builder Plans पेजवर दिसेल)</label>
+              <input type="text" id="sub_desc_${idx}" value="${escAttr(p.desc)}" />
+            </div>
+          </div>
+          <div class="plan-check-row">
+            <label><input type="checkbox" id="sub_ver_${idx}" ${p.verifiedBadge ? "checked" : ""} /> Verified Builder Badge</label>
+            <label><input type="checkbox" id="sub_leads_${idx}" ${p.directLeads !== false ? "checked" : ""} /> Direct WhatsApp Leads</label>
+          </div>
+        </div>
+      `).join("");
+
+      adWrap.innerHTML = (cat.adPackages || []).map((a, idx) => `
+        <div class="plan-edit-card ad-pkg">
+          <div class="plan-edit-head">
+            <strong><i class="fa-solid fa-fire" style="color:#D97706;"></i> ${escAttr(a.name)}</strong>
+            <span class="pill-status pill-pending">Slot: ${escAttr(a.slot)}</span>
+          </div>
+          <div class="plan-edit-mini-grid">
+            <div class="dash-field full">
+              <label>जाहिरात पॅकेजचे नाव *</label>
+              <input type="text" id="adp_name_${idx}" value="${escAttr(a.name)}" />
+            </div>
+            <div class="dash-field">
+              <label>जाहिरात दर (₹) *</label>
+              <input type="number" id="adp_price_${idx}" value="${Number(a.price) || 0}" min="0" />
+            </div>
+            <div class="dash-field">
+              <label>कालावधी (दिवस) *</label>
+              <input type="number" id="adp_days_${idx}" value="${Number(a.days) || 15}" min="1" />
+            </div>
+            <div class="dash-field full">
+              <label>तपशील (Description)</label>
+              <input type="text" id="adp_desc_${idx}" value="${escAttr(a.desc)}" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveAllPlanCatalog() {
+      const cat = getPlanCatalogSafe();
+
+      cat.subscriptions = (cat.subscriptions || []).map((p, idx) => ({
+        ...p,
+        name: document.getElementById(`sub_name_${idx}`)?.value.trim() || p.name,
+        badge: document.getElementById(`sub_badge_${idx}`)?.value.trim() || "",
+        price: Math.max(0, Number(document.getElementById(`sub_price_${idx}`)?.value) || 0),
+        days: Math.max(1, Number(document.getElementById(`sub_days_${idx}`)?.value) || 30),
+        maxProjects: Math.max(1, Number(document.getElementById(`sub_max_${idx}`)?.value) || 2),
+        featuredSlots: Math.max(0, Number(document.getElementById(`sub_feat_${idx}`)?.value) || 0),
+        reelsIncluded: Math.max(0, Number(document.getElementById(`sub_reels_${idx}`)?.value) || 0),
+        desc: document.getElementById(`sub_desc_${idx}`)?.value.trim() || "",
+        verifiedBadge: Boolean(document.getElementById(`sub_ver_${idx}`)?.checked),
+        directLeads: Boolean(document.getElementById(`sub_leads_${idx}`)?.checked)
+      }));
+
+      cat.adPackages = (cat.adPackages || []).map((a, idx) => ({
+        ...a,
+        name: document.getElementById(`adp_name_${idx}`)?.value.trim() || a.name,
+        price: Math.max(0, Number(document.getElementById(`adp_price_${idx}`)?.value) || 0),
+        days: Math.max(1, Number(document.getElementById(`adp_days_${idx}`)?.value) || 15),
+        desc: document.getElementById(`adp_desc_${idx}`)?.value.trim() || ""
+      }));
+
+      if (window.SPH_DB && typeof window.SPH_DB.savePlanCatalog === "function") {
+        await window.SPH_DB.savePlanCatalog(cat);
+      } else {
+        localStorage.setItem("sph_plan_catalog", JSON.stringify(cat));
+      }
+
+      writeAudit("PLAN_PRICING_UPDATED", "sph_plan_catalog", "Updated subscription & ad package rates");
+      renderPlanPricingEditor();
+      alert("सर्व सबस्क्रिप्शन प्लॅन्स व जाहिरात पॅकेजेसचे नवीन दर यशस्वीरीत्या सेव्ह झाले! आता builder-plans.html वर अद्ययावत दर दिसतील.");
+    }
+
+    async function resetDefaultPlanCatalog() {
+      if (!confirm("सर्व प्लॅन्स व जाहिरातींचे दर पुन्हा डिफॉल्ट किमतींवर आणायचे का?")) return;
+      const def = JSON.parse(JSON.stringify(window.SPH_DEFAULT_PLAN_CATALOG || { subscriptions: [], adPackages: [] }));
+      if (window.SPH_DB && typeof window.SPH_DB.savePlanCatalog === "function") {
+        await window.SPH_DB.savePlanCatalog(def);
+      } else {
+        localStorage.setItem("sph_plan_catalog", JSON.stringify(def));
+      }
+      renderPlanPricingEditor();
+      alert("डिफॉल्ट दरपत्रक पुन्हा सेट झाले आहे.");
+    }
+
+    // =================================================================
+    // 1. FRONT-PAGE FLASH POPUP, POSTER SLIDER & 10-SEC REELS MANAGER
     //    Synced directly with js/homepage-ads.js via 'sph_front_ads'
     // =================================================================
     const DEFAULT_ADMIN_FRONT_ADS = {
@@ -518,7 +826,7 @@
         badge: "🔥 नवीन साईट लॉन्च • सांगली",
         title: "सुवर्ण टॉवर्स — 2 & 3 BHK प्री-लॉन्च ऑफर!",
         subtitle: "विश्रामबाग, सांगली • बुकिंगवर ₹1.5 लाखांपर्यंत विशेष सूट",
-        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=75",
+        img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85",
         ctaText: "ऑफर व ब्रोशर मिळवा",
         phone: "9423151668",
         link: "./pages/property.html?id=SPH-SGL-101"
@@ -529,7 +837,7 @@
           tag: "MEGA LAUNCH",
           title: "कृष्णा हाइट्स — विश्रामबाग 2 BHK रेडी फ्लॅट्स",
           sub: "MahaRERA मंजूर • 90% बँक लोन • आजच साईट व्हिजिट बुक करा",
-          img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=75",
+          img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=85",
           phone: "9423151668",
           link: "./pages/property.html?id=SPH-SGL-101"
         },
@@ -538,7 +846,7 @@
           tag: "COLLECTOR NA",
           title: "सुवर्णनगरी NA प्लॉटिंग — धामणी रोड, सांगली",
           sub: "2 ते 4 गुंठे स्वतंत्र 7/12 • 30 फूट डांबरी रस्ता • ₹18.5 लाखांपासून",
-          img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=75",
+          img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85",
           phone: "9423151668",
           link: "./pages/property.html?id=SPH-SGL-102"
         },
@@ -547,7 +855,7 @@
           tag: "COMMERCIAL",
           title: "गोल्डन प्लाझा — कुपवाड फाटा रोड-टच दुकाने",
           sub: "व्यावसायिक गाळे व ऑफिसेस • मर्यादित युनिट्स शिल्लक",
-          img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=75",
+          img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85",
           phone: "9423151668",
           link: "./pages/property.html?id=SPH-KPD-104"
         }
@@ -559,7 +867,7 @@
           builder: "कृष्णा रिअॅल्टी",
           title: "2 BHK सॅम्पल फ्लॅट टूर — विश्रामबाग",
           price: "₹42 लाख",
-          thumb: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=500&q=75",
+          thumb: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=85",
           videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
           phone: "9423151668",
           propLink: "./pages/property.html?id=SPH-SGL-101"
@@ -570,7 +878,7 @@
           builder: "सुवर्णभूमी NA",
           title: "धामणी रोड NA लेआउट ड्रोन व्ह्यू",
           price: "₹18.5 लाख",
-          thumb: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=500&q=75",
+          thumb: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=600&q=85",
           videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
           phone: "9423151668",
           propLink: "./pages/property.html?id=SPH-SGL-102"
@@ -581,7 +889,7 @@
           builder: "सह्याद्री ग्रुप",
           title: "मिरज 3 BHK डुप्लेक्स रो-हाऊस लॉन्च",
           price: "₹56 लाख",
-          thumb: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=75",
+          thumb: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=85",
           videoUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
           phone: "9423151668",
           propLink: "./pages/property.html?id=SPH-MRJ-103"
@@ -600,29 +908,65 @@
 
     async function saveFrontAdsStore(data) {
       localStorage.setItem("sph_front_ads", JSON.stringify(data));
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
         await firebase.firestore().collection("platform_settings").doc("front_page_ads").set(data, { merge: true });
       }
+    }
+
+    function getUnifiedAdBookings() {
+      const primary = JSON.parse(localStorage.getItem("sph_ad_bookings") || "[]");
+      const legacy = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
+      const map = new Map();
+      [...primary, ...legacy].forEach((b, i) => {
+        const key = b.id || b.reqId || ("BK-" + i);
+        map.set(key, { ...b, id: key });
+      });
+      return Array.from(map.values());
+    }
+
+    function saveUnifiedAdBookings(list) {
+      localStorage.setItem("sph_ad_bookings", JSON.stringify(list));
+      localStorage.setItem("sph_ad_booking_requests", JSON.stringify(list));
     }
 
     function getAdClicks() {
       return JSON.parse(localStorage.getItem("sph_ad_clicks") || "{}");
     }
 
+    function normalizeVideoUrl(url) {
+      let vidUrl = (url || "").trim();
+      if (vidUrl.includes("youtube.com/shorts/")) {
+        const vidId = vidUrl.split("youtube.com/shorts/")[1].split(/[?&]/)[0];
+        return `https://www.youtube.com/embed/${vidId}`;
+      }
+      if (vidUrl.includes("youtu.be/")) {
+        const vidId = vidUrl.split("youtu.be/")[1].split(/[?&]/)[0];
+        return `https://www.youtube.com/embed/${vidId}`;
+      }
+      return vidUrl;
+    }
+
     async function compressAdImage(fileInput, urlFieldId, previewImgId) {
       const file = fileInput.files[0];
       if (!file) return;
       try {
-        const res = await window.SPH_IMG.compressImage(file, { maxWidth: 1000, maxSizeKB: 130 });
-        document.getElementById(urlFieldId).value = res.dataUrl;
-        const img = document.getElementById(previewImgId);
-        if (img) {
-          img.src = res.dataUrl;
-          img.style.display = "block";
+        if (window.SPH_IMG && typeof window.SPH_IMG.compressImage === "function") {
+          const res = await window.SPH_IMG.compressImage(file, { maxWidth: 1000, maxSizeKB: 130 });
+          document.getElementById(urlFieldId).value = res.dataUrl;
+          const img = document.getElementById(previewImgId);
+          if (img) { img.src = res.dataUrl; img.style.display = "block"; }
+          alert(`पोस्टर कॉम्प्रेस यशस्वी: ${res.originalKB} KB → ${res.compressedKB} KB`);
+        } else {
+          const reader = new FileReader();
+          reader.onload = () => {
+            document.getElementById(urlFieldId).value = reader.result;
+            const img = document.getElementById(previewImgId);
+            if (img) { img.src = reader.result; img.style.display = "block"; }
+          };
+          reader.readAsDataURL(file);
         }
-        alert(`पोस्टर कॉम्प्रेस यशस्वी: ${res.originalKB} KB → ${res.compressedKB} KB`);
       } catch (err) {
-        alert(err.message);
+        alert(err.message || "इमेज अपलोड त्रुटी");
       }
     }
 
@@ -683,12 +1027,6 @@
     async function addVideoReel(e) {
       e.preventDefault();
       const store = getFrontAdsStore();
-      let vidUrl = document.getElementById("rlVideoUrl").value.trim();
-      // Auto-convert YouTube Shorts watch URL into embed URL
-      if (vidUrl.includes("youtube.com/shorts/")) {
-        const vidId = vidUrl.split("youtube.com/shorts/")[1].split(/[?&]/)[0];
-        vidUrl = `https://www.youtube.com/embed/${vidId}`;
-      }
       const item = {
         id: "RL-" + Math.floor(10 + Math.random() * 89),
         builder: document.getElementById("rlBuilder").value.trim(),
@@ -697,7 +1035,7 @@
         duration: document.getElementById("rlDur").value.trim() || "0:10",
         phone: document.getElementById("rlPhone").value.trim(),
         propLink: document.getElementById("rlPropLink").value.trim() || "./pages/search.html",
-        videoUrl: vidUrl,
+        videoUrl: normalizeVideoUrl(document.getElementById("rlVideoUrl").value),
         thumb: document.getElementById("rlThumbUrl").value.trim()
       };
       store.reels.unshift(item);
@@ -717,14 +1055,89 @@
       renderFrontLaunchManager();
     }
 
-    function markBookingPublished(idx) {
-      const reqs = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
-      if (reqs[idx]) {
-        reqs[idx].status = "Published Live";
-        localStorage.setItem("sph_ad_booking_requests", JSON.stringify(reqs));
-        writeAudit("AD_BOOKING_PUBLISHED", reqs[idx].reqId, reqs[idx].packageName);
-        renderFrontLaunchManager();
+    // 1-Click Approve & Auto-Publish Booked Ad directly onto Homepage!
+    async function approveAndPublishBooking(bookingId) {
+      const list = getUnifiedAdBookings();
+      const req = list.find(b => b.id === bookingId);
+      if (!req) return;
+
+      const store = getFrontAdsStore();
+      const phone = (req.phone || getDefaultSupportPhone()).replace(/\D/g, "").slice(-10) || getDefaultSupportPhone();
+      const pkgLower = String(req.slot || req.packageName || "").toLowerCase();
+      const fallbackImg = DEFAULT_ADMIN_FRONT_ADS.posters[0].img;
+      const assetUrl = (req.adAsset || "").trim();
+      const isHttpUrl = assetUrl.startsWith("http") || assetUrl.startsWith("data:image");
+
+      if (pkgLower.includes("flash") || pkgLower.includes("फ्लॅश")) {
+        store.flashPopup = {
+          id: "FL-" + Math.floor(10 + Math.random() * 89),
+          active: true,
+          badge: "🔥 NEW LAUNCH • " + (req.builderName || "सांगली"),
+          title: req.adTitle || "नवीन प्रॉपर्टी लॉन्च ऑफर",
+          subtitle: req.adSub || (req.builderName + " • थेट बुकिंग ऑफर"),
+          img: isHttpUrl ? assetUrl : fallbackImg,
+          ctaText: "ऑफर व ब्रोशर मिळवा",
+          phone,
+          link: req.propLink || "./pages/search.html"
+        };
+      } else if (pkgLower.includes("reel") || pkgLower.includes("रील")) {
+        store.reels.unshift({
+          id: "RL-" + Math.floor(10 + Math.random() * 89),
+          duration: "0:10",
+          builder: req.builderName || "Verified Builder",
+          title: req.adTitle || "साईट लॉन्च रील",
+          price: req.priceText || "कॉल करा",
+          thumb: req.thumbUrl || fallbackImg,
+          videoUrl: isHttpUrl ? normalizeVideoUrl(assetUrl) : DEFAULT_ADMIN_FRONT_ADS.reels[0].videoUrl,
+          phone,
+          propLink: req.propLink || "./pages/search.html"
+        });
+      } else {
+        store.posters.unshift({
+          id: "PS-" + Math.floor(10 + Math.random() * 89),
+          tag: "SPONSORED LAUNCH",
+          title: req.adTitle || (req.builderName + " — नवीन प्रोजेक्ट"),
+          sub: req.adSub || "MahaRERA / NA Verified • थेट बिल्डर संपर्क",
+          img: isHttpUrl ? assetUrl : fallbackImg,
+          phone,
+          link: req.propLink || "./pages/search.html"
+        });
       }
+
+      await saveFrontAdsStore(store);
+
+      // Update booking status
+      req.status = "Published Live";
+      req.publishedAt = new Date().toISOString();
+      saveUnifiedAdBookings(list);
+
+      // Record Paid Invoice if not already recorded
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      const invCode = req.invoiceNo || ("INV-" + bookingId);
+      if (!invoices.some(inv => inv.invNo === invCode)) {
+        invoices.unshift({
+          invNo: invCode,
+          item: `${req.packageName || 'Ad Package'} — ${req.builderName || 'Builder'}`,
+          date: new Date().toLocaleDateString("en-IN"),
+          amount: Number(req.amount) || 0,
+          ref: req.utr || "Verified",
+          status: "Paid"
+        });
+        localStorage.setItem("sph_invoices", JSON.stringify(invoices));
+      }
+
+      writeAudit("AD_BOOKING_PUBLISHED_LIVE", bookingId, `${req.packageName} -> Live on Homepage`);
+      renderFrontLaunchManager();
+      renderDisputesAndFinance();
+      alert("जाहिरात यशस्वीरीत्या मंजूर होऊन थेट होमपेजवर लाईव्ह झाली आहे!");
+    }
+
+    function rejectAdBooking(bookingId) {
+      if (!confirm("ही जाहिरात विनंती नाकारायची/काढायची आहे का?")) return;
+      const list = getUnifiedAdBookings().filter(b => b.id !== bookingId);
+      saveUnifiedAdBookings(list);
+      writeAudit("AD_BOOKING_REJECTED", bookingId, "Removed by admin");
+      renderFrontLaunchManager();
     }
 
     function renderFrontLaunchManager() {
@@ -732,21 +1145,30 @@
       const clicks = getAdClicks();
 
       // 1. Booking Requests from builder-plans.html
-      const reqs = JSON.parse(localStorage.getItem("sph_ad_booking_requests") || "[]");
+      const reqs = getUnifiedAdBookings();
+      const pendingCount = reqs.filter(r => r.status !== "Published Live").length;
+      document.getElementById("bookingPendingBadge").textContent = `${pendingCount} प्रलंबित`;
+
       const reqWrap = document.getElementById("adBookingRequestsWrap");
       reqWrap.innerHTML = reqs.length
-        ? reqs.map((r, i) => `
-          <div style="border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px;">
+        ? reqs.map(r => `
+          <div class="booking-req-card">
             <div>
-              <strong>${r.packageName}</strong> — <span style="color:var(--primary-dark);">${r.builderName}</span>
-              <div style="font-size:11.5px; color:var(--text-muted);">शीर्षक: ${r.adTitle} • लिंक/संपर्क: ${r.adAsset} • पावती: ${r.invoiceNo} (₹${r.amount})</div>
+              <strong style="color:#090D16;">${escAttr(r.packageName || "Ad Package")}</strong> —
+              <span style="color:#B45309; font-weight:800;">${escAttr(r.builderName || "Builder")}</span>
+              <div style="font-size:11.5px; color:#475569; margin-top:3px;">
+                शीर्षक: <strong>${escAttr(r.adTitle || "-")}</strong> • मोबाईल: ${escAttr(r.phone || "-")} • शुल्क: <strong>₹${Number(r.amount || 0).toLocaleString("en-IN")}</strong>
+                ${r.utr ? ` • UTR: ${escAttr(r.utr)}` : ""}
+              </div>
+              ${r.adAsset ? `<div style="font-size:11px; color:#64748B; margin-top:2px; word-break:break-all;">लिंक/मीडिया: ${escAttr(r.adAsset)}</div>` : ""}
             </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="pill-status ${r.status === 'Published Live' ? 'pill-approved' : 'pill-pending'}">${r.status}</span>
-              ${r.status !== 'Published Live' ? `<button class="btn-action btn-wa" style="padding:5px 10px; font-size:11.5px;" onclick="markBookingPublished(${i})">Live मार्क करा</button>` : ''}
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="pill-status ${r.status === 'Published Live' ? 'pill-approved' : 'pill-pending'}">${escAttr(r.status || 'Pending')}</span>
+              ${r.status !== 'Published Live' ? `<button class="btn-action btn-wa" style="padding:6px 11px; font-size:11.5px;" onclick="approveAndPublishBooking('${escAttr(r.id)}')"><i class="fa-solid fa-rocket"></i> Approve & Live करा</button>` : ''}
+              <button class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:6px 10px; font-size:11.5px;" onclick="rejectAdBooking('${escAttr(r.id)}')">✕</button>
             </div>
           </div>`).join("")
-        : `<p style="font-size:12px; color:var(--text-muted);">बिल्डरने 'builder-plans.html' मधून कोणतेही लॉन्च पॅकेज बुक करताच त्याची विनंती येथे दिसेल.</p>`;
+        : `<p style="font-size:12px; color:#64748B;">बिल्डरने 'builder-plans.html' मधून कोणतेही लॉन्च जाहिरात पॅकेज बुक करताच त्याची विनंती येथे दिसेल.</p>`;
 
       // 2. Populate Flash Form
       const fl = store.flashPopup || DEFAULT_ADMIN_FRONT_ADS.flashPopup;
@@ -755,33 +1177,33 @@
       document.getElementById("flTitle").value = fl.title || "";
       document.getElementById("flSub").value = fl.subtitle || "";
       document.getElementById("flImgUrl").value = fl.img || "";
-      document.getElementById("flPhone").value = fl.phone || "";
+      document.getElementById("flPhone").value = fl.phone || getDefaultSupportPhone();
       document.getElementById("flCta").value = fl.ctaText || "";
       document.getElementById("flLink").value = fl.link || "";
       document.getElementById("flashClickStat").innerHTML = `<i class="fa-solid fa-computer-mouse"></i> ${clicks[fl.id] || 0} Clicks`;
 
       // 3. Render Posters Table
-      document.getElementById("postersAdminBody").innerHTML = store.posters.map(p => `
+      document.getElementById("postersAdminBody").innerHTML = (store.posters || []).map(p => `
         <tr>
-          <td><img src="${p.img}" class="front-ad-thumb" alt="Poster" /></td>
-          <td><span class="badge badge-featured">${p.tag}</span> <strong>${p.title}</strong><br/><small style="color:var(--text-muted);">${p.sub}</small></td>
-          <td>${p.phone}<br/><small>${p.id}</small></td>
+          <td><img src="${escAttr(p.img)}" class="front-ad-thumb" alt="Poster" /></td>
+          <td><span class="badge badge-featured">${escAttr(p.tag)}</span> <strong>${escAttr(p.title)}</strong><br/><small style="color:#475569;">${escAttr(p.sub)}</small></td>
+          <td>${escAttr(p.phone)}<br/><small>${escAttr(p.id)}</small></td>
           <td><span class="click-badge"><i class="fa-solid fa-computer-mouse"></i> ${clicks[p.id] || 0} Clicks</span></td>
-          <td><button class="btn-pill" style="color:var(--danger);" onclick="deletePosterSlide('${p.id}')">काढा</button></td>
+          <td><button class="btn-pill" style="color:#FCA5A5;" onclick="deletePosterSlide('${escAttr(p.id)}')">काढा</button></td>
         </tr>`).join("");
 
       // 4. Render Reels Table
-      document.getElementById("reelsAdminBody").innerHTML = store.reels.map(r => `
+      document.getElementById("reelsAdminBody").innerHTML = (store.reels || []).map(r => `
         <tr>
-          <td><img src="${r.thumb}" class="front-ad-thumb" alt="Reel" /></td>
-          <td><strong>${r.builder}</strong> — ${r.title}<br/><small style="color:var(--text-muted);">${r.id} • ${r.phone}</small></td>
-          <td><strong>${r.price}</strong><br/><small><i class="fa-solid fa-video"></i> ${r.duration}</small></td>
+          <td><img src="${escAttr(r.thumb)}" class="front-ad-thumb" alt="Reel" /></td>
+          <td><strong>${escAttr(r.builder)}</strong> — ${escAttr(r.title)}<br/><small style="color:#475569;">${escAttr(r.id)} • ${escAttr(r.phone)}</small></td>
+          <td><strong>${escAttr(r.price)}</strong><br/><small><i class="fa-solid fa-video"></i> ${escAttr(r.duration)}</small></td>
           <td><span class="click-badge"><i class="fa-solid fa-play"></i> ${clicks[r.id] || 0} Views/Clicks</span></td>
-          <td><button class="btn-pill" style="color:var(--danger);" onclick="deleteVideoReel('${r.id}')">काढा</button></td>
+          <td><button class="btn-pill" style="color:#FCA5A5;" onclick="deleteVideoReel('${escAttr(r.id)}')">काढा</button></td>
         </tr>`).join("");
     }
 
-    // --- 1. Local Business Banner Ads Manager ---
+    // --- 2. Local Business Banner Ads Manager ---
     function getAds() {
       let ads = JSON.parse(localStorage.getItem("sph_local_ads") || "null");
       if (!ads) {
@@ -809,9 +1231,22 @@
       };
       ads.unshift(item);
       localStorage.setItem("sph_local_ads", JSON.stringify(ads));
+
+      // Also log revenue invoice
+      const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
+      invoices.unshift({
+        invNo: "INV-" + Math.floor(10000 + Math.random() * 89999),
+        item: `Banner Ad (${item.slot}) — ${item.client}`,
+        date: new Date().toLocaleDateString("en-IN"),
+        amount: item.amount,
+        status: "Paid"
+      });
+      localStorage.setItem("sph_invoices", JSON.stringify(invoices));
+
       writeAudit("AD_CREATED", item.client, `${item.slot} (₹${item.amount})`);
       e.target.reset();
       renderAds();
+      renderDisputesAndFinance();
       alert("नवीन जाहिरात यशस्वीरीत्या सक्रिय झाली आहे!");
     }
 
@@ -835,21 +1270,21 @@
       const ads = getAds();
       document.getElementById("adsTableBody").innerHTML = ads.map(a => `
         <tr>
-          <td><strong>${a.client}</strong><br/><small>${a.id}</small></td>
-          <td>${a.slot}</td>
-          <td><small>${a.start} ते ${a.end}</small></td>
-          <td><strong>₹${a.amount.toLocaleString("en-IN")}</strong></td>
+          <td><strong>${escAttr(a.client)}</strong><br/><small>${escAttr(a.id)}</small></td>
+          <td>${escAttr(a.slot)}</td>
+          <td><small>${escAttr(a.start)} ते ${escAttr(a.end)}</small></td>
+          <td><strong>₹${Number(a.amount || 0).toLocaleString("en-IN")}</strong></td>
           <td><span class="pill-status ${a.active ? 'pill-approved' : 'pill-pending'}">${a.active ? 'Active' : 'Paused'}</span></td>
           <td>
             <div style="display:flex; gap:5px;">
-              <button class="btn-pill" onclick="toggleAd('${a.id}')">${a.active ? 'Pause' : 'Resume'}</button>
-              <button class="btn-pill" style="color:var(--danger);" onclick="deleteAd('${a.id}')">काढा</button>
+              <button class="btn-pill" onclick="toggleAd('${escAttr(a.id)}')">${a.active ? 'Pause' : 'Resume'}</button>
+              <button class="btn-pill" style="color:#FCA5A5;" onclick="deleteAd('${escAttr(a.id)}')">काढा</button>
             </div>
           </td>
         </tr>`).join("");
     }
 
-    // --- 2. Stamp Duty Dynamic Config ---
+    // --- 3. Stamp Duty Dynamic Config ---
     function loadStampForm() {
       const saved = JSON.parse(localStorage.getItem("sph_stamp_config") || "null");
       if (!saved) return;
@@ -901,14 +1336,24 @@
       };
 
       localStorage.setItem("sph_stamp_config", JSON.stringify(cfg));
-      if (window.SPH_DB.isLive() && typeof firebase !== "undefined") {
+      if (window.SPH_DB && typeof window.SPH_DB.saveSiteSettings === "function") {
+        await window.SPH_DB.saveSiteSettings({
+          stampDuty: {
+            male: cfg.rates.municipal_corp.male,
+            female: cfg.rates.municipal_corp.female,
+            joint: cfg.rates.municipal_corp.joint,
+            regFee: cfg.regPercent
+          }
+        });
+      }
+      if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined") {
         await firebase.firestore().collection("platform_settings").doc("stamp_duty_rates").set(cfg, { merge: true });
       }
       writeAudit("STAMP_DUTY_UPDATED", "platform_settings", `Effective: ${cfg.effectiveDate}`);
       alert("स्टॅम्प ड्युटीचे नवीन दर सेव्ह झाले आहेत! आता कॅल्क्युलेटरमध्ये अद्ययावत दर दिसतील.");
     }
 
-    // --- 3. Master Locations & Coupons ---
+    // --- 4. Master Locations & Coupons ---
     function getMasterLocs() {
       let locs = JSON.parse(localStorage.getItem("sph_master_locations") || "null");
       if (!locs) {
@@ -968,50 +1413,50 @@
     function renderLocationsAndCoupons() {
       const locs = getMasterLocs();
       document.getElementById("masterLocList").innerHTML = locs.map((l, i) => `
-        <span class="loc-chip-admin">${l} <button onclick="removeMasterLocation(${i})">✕</button></span>
+        <span class="loc-chip-admin">${escAttr(l)} <button onclick="removeMasterLocation(${i})">✕</button></span>
       `).join("");
 
       const coupons = getCoupons();
       document.getElementById("couponsListWrap").innerHTML = coupons.map((c, i) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:var(--bg-body); border-radius:8px; margin-bottom:6px; font-size:12.5px;">
-          <span><strong>${c.code}</strong> — ${c.pct}% सूट</span>
-          <button class="btn-pill" style="color:var(--danger);" onclick="removeCoupon(${i})">काढा</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 11px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; margin-bottom:7px; font-size:12.5px;">
+          <span><strong style="color:#090D16;">${escAttr(c.code)}</strong> — <strong style="color:#15803D;">${c.pct}% सूट</strong></span>
+          <button class="btn-pill" style="color:#FCA5A5;" onclick="removeCoupon(${i})">काढा</button>
         </div>
       `).join("");
     }
 
-    // --- 4. Service Leads, Reports & Finance ---
+    // --- 5. Service Leads, Reports & Finance ---
     function renderDisputesAndFinance() {
       const srvLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
       document.getElementById("serviceLeadsAdminWrap").innerHTML = srvLeads.length
         ? srvLeads.map(s => `
-          <div style="padding:10px; border-bottom:1px solid var(--border); font-size:12.5px;">
-            <strong style="color:var(--primary-dark);">${s.serviceType}</strong> — ${s.customerName} (<a href="tel:${s.phone}" style="color:var(--accent);">${s.phone}</a>)
+          <div style="padding:10px; border-bottom:1px solid #E2E8F0; font-size:12.5px;">
+            <strong style="color:#090D16;">${escAttr(s.serviceType)}</strong> — ${escAttr(s.customerName)} (<a href="tel:${escAttr(s.phone)}" style="color:#B45309; font-weight:800;">${escAttr(s.phone)}</a>)
             ${s.loanAmount ? ` • कर्ज: ₹${Number(s.loanAmount).toLocaleString("en-IN")}` : ''}
           </div>`).join("")
-        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणतीही होम लोन किंवा सर्व्हिस चौकशी प्रलंबित नाही.</p>`;
+        : `<p style="font-size:12.5px; color:#64748B;">सध्या कोणतीही होम लोन किंवा सर्व्हिस चौकशी प्रलंबित नाही.</p>`;
 
       const reports = JSON.parse(localStorage.getItem("sph_reports") || "[]");
       document.getElementById("reportsAdminWrap").innerHTML = reports.length
         ? reports.map((r, i) => `
-          <div style="padding:10px; border-left:3px solid var(--danger); background:#FFF5F5; border-radius:6px; margin-bottom:8px; font-size:12.5px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div><strong>Property: ${r.propertyId}</strong> — ${r.reason}<br/><small>${r.notes || ''}</small></div>
+          <div style="padding:10px 12px; border:1px solid #FECACA; border-left:4px solid #DC2626; background:#FEF2F2; border-radius:10px; margin-bottom:8px; font-size:12.5px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><strong>Property: ${escAttr(r.propertyId)}</strong> — ${escAttr(r.reason)}<br/><small>${escAttr(r.notes || '')}</small></div>
             <button class="btn-pill" onclick="resolveReport(${i})">निराकरण झाले</button>
           </div>`).join("")
-        : `<p style="font-size:12.5px; color:var(--text-muted);">सध्या कोणत्याही जाहिरातीबद्दल तक्रार नाही.</p>`;
+        : `<p style="font-size:12.5px; color:#64748B;">सध्या कोणत्याही जाहिरातीबद्दल तक्रार नाही.</p>`;
 
       const invoices = JSON.parse(localStorage.getItem("sph_invoices") || "[]");
       const tbody = document.getElementById("adminFinanceBody");
       tbody.innerHTML = invoices.length
         ? invoices.map(inv => `
           <tr>
-            <td><strong>${inv.invNo}</strong></td>
-            <td>${inv.item}</td>
-            <td>${inv.date}</td>
-            <td><strong>₹${inv.amount.toLocaleString("en-IN")}</strong></td>
-            <td><span class="pill-status pill-approved">${inv.status}</span></td>
+            <td><strong>${escAttr(inv.invNo)}</strong></td>
+            <td>${escAttr(inv.item)}</td>
+            <td>${escAttr(inv.date)}</td>
+            <td><strong>₹${Number(inv.amount || 0).toLocaleString("en-IN")}</strong></td>
+            <td><span class="pill-status pill-approved">${escAttr(inv.status)}</span></td>
           </tr>`).join("")
-        : `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">अजून कोणतेही पेमेंट नोंदवलेले नाही.</td></tr>`;
+        : `<tr><td colspan="5" style="text-align:center; color:#64748B;">अजून कोणतेही पेमेंट नोंदवलेले नाही.</td></tr>`;
     }
 
     function resolveReport(idx) {
@@ -1023,6 +1468,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      renderPlanPricingEditor();
       renderFrontLaunchManager();
       renderAds();
       loadStampForm();
