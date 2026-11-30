@@ -8,87 +8,188 @@
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
   <style>
+    /* --- 3D Luxury Customer KPI Cards --- */
     .dash-stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 11px;
+      margin-bottom: 18px;
     }
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1px solid #E2E8F0;
+      border-top: 4px solid #0F172A;
+      border-radius: 16px;
       padding: 14px;
-      box-shadow: var(--shadow-sm);
-      border-top: 3px solid var(--primary);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.04), 0 10px 22px rgba(15, 23, 42, 0.07);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s;
     }
-    .stat-card.gold { border-top-color: var(--accent); }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #D97706;
+    }
+    .stat-card.gold {
+      border-top-color: #D97706;
+    }
     .stat-card small {
       font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 700;
-      display: block;
+      color: #475569;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stat-card small i {
+      color: #D97706;
     }
     .stat-card strong {
-      font-size: 22px;
-      color: var(--primary-dark);
+      font-size: 24px;
+      color: #090D16;
       font-weight: 800;
+      line-height: 1.1;
     }
+
+    /* --- Luxury Navigation Tabs --- */
     .dash-tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
     }
+    .dash-tabs::-webkit-scrollbar { display: none; }
     .dash-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
       border-radius: 24px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-weight: 800;
+      color: #475569;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    .dash-tab i {
+      color: #D97706;
+      margin-right: 4px;
     }
     .dash-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 100%);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.24);
     }
+    .dash-tab.active i {
+      color: #FDE047;
+    }
+
     .dash-pane { display: none; }
     .dash-pane.active { display: block; }
+
+    /* --- Record Cards --- */
     .record-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #D97706;
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 11px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 10px;
     }
+    .record-card.req-hot {
+      border-left-color: #16A34A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%);
+    }
     .record-meta {
       font-size: 12px;
-      color: var(--text-muted);
+      color: #475569;
       margin-top: 4px;
+      line-height: 1.5;
     }
+    .type-mini-pill {
+      display: inline-block;
+      background: #0F172A;
+      color: #FDE68A;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-bottom: 5px;
+    }
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+
+    /* --- Empty State Card --- */
+    .empty-dash-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #D97706;
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    /* --- Profile Select & Luxury Multi-Role Box --- */
+    .prof-select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #F8FAFC;
+      font-size: 13px;
+      font-weight: 600;
+      color: #090D16;
+      outline: none;
+    }
+    .prof-select:focus {
+      border-color: #D97706;
+      background: #FFFFFF;
+    }
+
     .role-switch-box {
-      background: linear-gradient(135deg, #E3F2FD, #FFF8E1);
-      border: 1px solid #BBDEFB;
-      border-radius: var(--radius-md);
-      padding: 16px;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.24) 0%, transparent 48%),
+        linear-gradient(135deg, #090D16 0%, #162032 62%, #2C1D07 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: 18px;
+      padding: 18px 16px;
       margin-top: 16px;
+      color: #FFFFFF;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(9, 13, 22, 0.25);
     }
+    .role-switch-box h4 {
+      color: #FCD34D;
+      font-size: 15.5px;
+      margin-bottom: 4px;
+    }
+    .role-switch-box p {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+    .role-switch-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     @media (min-width: 768px) {
       .dash-stats { grid-template-columns: repeat(4, 1fr); }
     }
@@ -100,41 +201,52 @@
 
   <section class="page-banner">
     <div class="container">
-      <h2><i class="fa-solid fa-user-circle"></i> माझा ग्राहक डॅशबोर्ड</h2>
-      <p>पाठवलेल्या चौकशा, साईट व्हिजिट बुकिंग, सेव्ह केलेले शोध व अलर्ट्स येथे पहा</p>
+      <h2><i class="fa-solid fa-user-circle" style="color:#FCD34D;"></i> माझा ग्राहक डॅशबोर्ड</h2>
+      <p id="custWelcomeLine">पाठवलेल्या चौकशा, प्रॉपर्टी गरजा, साईट व्हिजिट्स, सेव्ह प्रॉपर्टीज व शोध अलर्ट्स येथे पहा</p>
     </div>
   </section>
 
   <main class="container">
-    <!-- Summary Metrics -->
+    <!-- Summary Metrics (Click to jump to tab) -->
     <div class="dash-stats">
-      <div class="stat-card">
-        <small>पाठवलेल्या चौकशा (Enquiries)</small>
+      <div class="stat-card" onclick="openDashTabByKey('enquiries')">
+        <small><i class="fa-solid fa-envelope-open-text"></i> चौकशा व गरजा</small>
         <strong id="stEnq">0</strong>
       </div>
-      <div class="stat-card gold">
-        <small>साईट व्हिजिट्स (Site Visits)</small>
+      <div class="stat-card gold" onclick="openDashTabByKey('visits')">
+        <small><i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट्स</small>
         <strong id="stVisits">0</strong>
       </div>
-      <div class="stat-card">
-        <small>सेव्ह प्रॉपर्टी (Favorites)</small>
+      <div class="stat-card" onclick="openDashTabByKey('saved')">
+        <small><i class="fa-solid fa-heart"></i> सेव्ह प्रॉपर्टीज</small>
         <strong id="stSaved">0</strong>
       </div>
-      <div class="stat-card gold">
-        <small>सेव्ह शोध अलर्ट्स (Alerts)</small>
+      <div class="stat-card gold" onclick="openDashTabByKey('alerts')">
+        <small><i class="fa-regular fa-bell"></i> सेव्ह शोध अलर्ट्स</small>
         <strong id="stAlerts">0</strong>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
     <div class="dash-tabs">
-      <button class="dash-tab active" onclick="switchDashTab('enquiries', this)"><i class="fa-solid fa-envelope-open-text"></i> माझ्या चौकशा</button>
-      <button class="dash-tab" onclick="switchDashTab('visits', this)"><i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट्स</button>
-      <button class="dash-tab" onclick="switchDashTab('alerts', this)"><i class="fa-regular fa-bell"></i> सेव्ह शोध व अलर्ट्स</button>
-      <button class="dash-tab" onclick="switchDashTab('profile', this)"><i class="fa-solid fa-id-card"></i> माझी प्रोफाइल</button>
+      <button type="button" class="dash-tab active" data-tab="enquiries" onclick="switchDashTab('enquiries', this)">
+        <i class="fa-solid fa-envelope-open-text"></i> माझ्या चौकशा व गरजा
+      </button>
+      <button type="button" class="dash-tab" data-tab="visits" onclick="switchDashTab('visits', this)">
+        <i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट्स
+      </button>
+      <button type="button" class="dash-tab" data-tab="saved" onclick="switchDashTab('saved', this)">
+        <i class="fa-solid fa-heart"></i> सेव्ह प्रॉपर्टीज
+      </button>
+      <button type="button" class="dash-tab" data-tab="alerts" onclick="switchDashTab('alerts', this)">
+        <i class="fa-regular fa-bell"></i> सेव्ह शोध अलर्ट्स
+      </button>
+      <button type="button" class="dash-tab" data-tab="profile" onclick="switchDashTab('profile', this)">
+        <i class="fa-solid fa-id-card"></i> माझी प्रोफाइल
+      </button>
     </div>
 
-    <!-- Pane 1: Enquiries -->
+    <!-- Pane 1: Enquiries & Reverse Buyer Requirements -->
     <section id="pane-enquiries" class="dash-pane active">
       <div id="enquiriesList"></div>
     </section>
@@ -144,54 +256,72 @@
       <div id="visitsList"></div>
     </section>
 
-    <!-- Pane 3: Saved Searches & Alerts -->
+    <!-- Pane 3: Saved Properties (Favorites) -->
+    <section id="pane-saved" class="dash-pane">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h3 style="font-size:15px; font-weight:800; color:#090D16;">तुम्ही सेव्ह केलेल्या प्रॉपर्टीज</h3>
+        <a href="./compare.html" class="btn-pill save-search"><i class="fa-solid fa-scale-balanced"></i> तुलना (Compare) पहा</a>
+      </div>
+      <div class="property-grid" id="savedPropsGrid"></div>
+    </section>
+
+    <!-- Pane 4: Saved Searches & Alerts -->
     <section id="pane-alerts" class="dash-pane">
       <div id="alertsList"></div>
     </section>
 
-    <!-- Pane 4: Profile -->
+    <!-- Pane 5: Profile & Multi-Role Switcher -->
     <section id="pane-profile" class="dash-pane">
       <div class="info-box">
         <h3><i class="fa-solid fa-user-pen"></i> वैयक्तिक माहिती अपडेट करा</h3>
         <form onsubmit="saveCustomerProfile(event)">
           <div class="filter-grid" style="margin-bottom:12px;">
             <div class="form-group">
-              <label>तुमचे पूर्ण नाव</label>
+              <label>तुमचे पूर्ण नाव *</label>
               <input type="text" id="profName" placeholder="उदा. राजेश कुलकर्णी" required />
             </div>
             <div class="form-group">
-              <label>मोबाईल नंबर</label>
+              <label>मोबाईल / WhatsApp नंबर (10 अंकी) *</label>
               <input type="tel" id="profPhone" pattern="[0-9]{10}" placeholder="98XXXXXXXX" required />
             </div>
             <div class="form-group">
               <label>ईमेल पत्ता</label>
-              <input type="email" id="profEmail" placeholder="name@example.com" />
+              <input type="email" id="profEmail" placeholder="name@gmail.com" />
             </div>
             <div class="form-group">
-              <label>पसंतीचा तालुका</label>
-              <select id="profTaluka" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:8px;">
+              <label>पसंतीचा तालुका (सांगली जिल्हा)</label>
+              <select id="profTaluka" class="prof-select">
                 <option value="Sangli">सांगली शहर</option>
                 <option value="Miraj">मिरज</option>
-                <option value="Kupwad">कुपवाड</option>
+                <option value="Kupwad">कुपवाड (MIDC)</option>
                 <option value="Islampur">इस्लामपूर / वाळवा</option>
                 <option value="Vita">विटा / खानापूर</option>
                 <option value="Tasgaon">तासगाव</option>
                 <option value="Palus">पलूस</option>
+                <option value="Kadegaon">कडेगाव</option>
+                <option value="KavatheMahankal">कवठेमहांकाळ</option>
+                <option value="Shirala">शिराळा</option>
+                <option value="Atpadi">आटपाडी</option>
+                <option value="Jat">जत</option>
               </select>
             </div>
           </div>
-          <button type="submit" class="btn-search-main" style="max-width:240px;">प्रोफाइल सेव्ह करा</button>
+          <button type="submit" class="btn-search-main" style="max-width:250px;">
+            <i class="fa-solid fa-floppy-disk"></i> प्रोफाइल सेव्ह करा
+          </button>
         </form>
       </div>
 
       <div class="role-switch-box">
         <div>
-          <h4 style="color:var(--primary-dark); font-size:15px;">तुम्ही बिल्डर किंवा जमीन मालक आहात का?</h4>
-          <p style="font-size:12px; color:var(--text-muted);">याच खात्यातून तुमचे प्रोजेक्ट्स किंवा प्लॉट्स लिस्ट करण्यासाठी संबंधित पोर्टल निवडा.</p>
+          <h4><i class="fa-solid fa-layer-group"></i> तुम्ही बिल्डर, जमीन मालक किंवा प्रॉपर्टी कन्सल्टंट आहात का?</h4>
+          <p>याच खात्यातून तुमचे फ्लॅट स्कीम, NA प्लॉट किंवा जमीन विक्रीसाठी टाकण्याकरिता संबंधित पोर्टल निवडा.</p>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="./builder-dashboard.html" class="btn-action btn-enquire" style="padding:9px 14px;">बिल्डर पोर्टल</a>
-          <a href="./landowner-dashboard.html" class="btn-action btn-call" style="padding:9px 14px;">जमीन मालक पोर्टल</a>
+        <div class="role-switch-actions">
+          <a href="./builder-dashboard.html" class="btn-search-main" style="width:auto; padding:9px 14px; font-size:12px;">🏗️ बिल्डर पोर्टल</a>
+          <a href="./landowner-dashboard.html" class="btn-action btn-wa" style="padding:9px 14px;">🌾 जमीन मालक</a>
+          <a href="./builder-projects.html?role=consultant" class="btn-action btn-enquire" style="padding:9px 14px;">🤝 कन्सल्टंट</a>
+          <a href="./auth.html" class="btn-pill" style="padding:8px 13px;">⚙️ खाते स्विच</a>
         </div>
       </div>
     </section>
@@ -209,106 +339,252 @@
   <script src="../js/components.js"></script>
 
   <script>
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     function switchDashTab(name, btn) {
       document.querySelectorAll(".dash-tab").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".dash-pane").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`pane-${name}`).classList.add("active");
+      if (btn) btn.classList.add("active");
+      document.getElementById(`pane-${name}`)?.classList.add("active");
     }
 
-    function renderDashboard() {
-      const leads = JSON.parse(localStorage.getItem("sph_leads") || "[]");
-      const serviceLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]");
-      const allEnq = [...leads, ...serviceLeads];
+    function openDashTabByKey(name) {
+      const btn = document.querySelector(`.dash-tab[data-tab="${name}"]`);
+      switchDashTab(name, btn);
+    }
+
+    function formatAlertBudget(budget) {
+      if (!budget || budget === "all") return "सर्व बजेट";
+      if (budget === "above75") return "₹75 लाखांपुढे";
+      const n = Number(budget);
+      if (isNaN(n) || n <= 0) return String(budget);
+      if (n >= 10000000) return `₹${(n / 10000000).toFixed(2).replace(/\.00$/, "")} कोटींपर्यंत`;
+      return `₹${(n / 100000).toFixed(0)} लाखांपर्यंत`;
+    }
+
+    function getUnifiedCustomerEnquiries() {
+      const propLeads = JSON.parse(localStorage.getItem("sph_leads") || "[]").map(l => ({
+        uid: l.id || ("LD-" + (l.createdAt || "")),
+        kind: "प्रॉपर्टी चौकशी",
+        isReq: false,
+        title: l.propertyTitle || "प्रॉपर्टी चौकशी",
+        propId: l.propertyId || "",
+        phone: l.customerPhone || "-",
+        detail: l.notes || "",
+        status: l.status || "New",
+        createdAt: l.createdAt || ""
+      }));
+
+      // Reverse Buyer Requirements ("मला प्रॉपर्टी हवी आहे") — Admin updates status here
+      const revLeads = JSON.parse(localStorage.getItem("sph_reverse_leads") || "[]").map(r => ({
+        uid: r.id || ("REQ-" + (r.createdAt || "")),
+        kind: "🔥 माझी प्रॉपर्टी गरज",
+        isReq: true,
+        title: `${r.propertyType || "प्रॉपर्टी गरज"} — ${r.talukaArea || "सांगली"} (${r.budget || ""})`,
+        propId: r.id || "",
+        phone: r.phone || "-",
+        detail: r.details || "",
+        status: r.status || "Hot Buyer Lead",
+        createdAt: r.createdAt || ""
+      }));
+
+      const revIds = new Set(revLeads.map(r => r.propId).filter(Boolean));
+
+      // Home Loan & Service Enquiries (skip duplicates already in revLeads)
+      const srvLeads = JSON.parse(localStorage.getItem("sph_service_enquiries") || "[]")
+        .filter(s => !s.id || !revIds.has(s.id))
+        .map(s => ({
+          uid: s.id || ("SRV-" + (s.createdAt || "")),
+          kind: "होम लोन / सेवा चौकशी",
+          isReq: false,
+          title: s.serviceType || "सेवा चौकशी",
+          propId: s.id || "",
+          phone: s.phone || "-",
+          detail: s.loanAmount ? `अपेक्षित कर्ज: ₹${Number(s.loanAmount).toLocaleString("en-IN")}` : (s.notes || ""),
+          status: s.status || "Submitted",
+          createdAt: s.createdAt || ""
+        }));
+
+      return [...revLeads, ...propLeads, ...srvLeads].sort((a, b) =>
+        new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
+      );
+    }
+
+    async function renderDashboard() {
+      const currUser = (window.SPH_AUTH && window.SPH_AUTH.getCurrentUser()) || JSON.parse(localStorage.getItem("sph_current_user") || "null") || {};
+      if (currUser.name) {
+        document.getElementById("custWelcomeLine").textContent =
+          `स्वागत आहे, ${currUser.name}! तुमच्या सर्व चौकशा, साईट व्हिजिट्स व सेव्ह प्रॉपर्टीज येथे पहा.`;
+      }
+
+      const allEnq = getUnifiedCustomerEnquiries();
       const visits = JSON.parse(localStorage.getItem("sph_visits") || "[]");
-      const saved = JSON.parse(localStorage.getItem("sph_saved") || "[]");
+      const savedIds = JSON.parse(localStorage.getItem("sph_saved") || "[]");
       const alerts = JSON.parse(localStorage.getItem("sph_saved_searches") || "[]");
 
       document.getElementById("stEnq").textContent = allEnq.length;
       document.getElementById("stVisits").textContent = visits.length;
-      document.getElementById("stSaved").textContent = saved.length;
+      document.getElementById("stSaved").textContent = savedIds.length;
       document.getElementById("stAlerts").textContent = alerts.length;
 
-      // 1. Enquiries
+      // 1. Enquiries & Requirements
       const enqBox = document.getElementById("enquiriesList");
       if (!allEnq.length) {
-        enqBox.innerHTML = `<div class="info-box" style="text-align:center;">
-          <p style="font-weight:700; color:var(--text-muted); margin-bottom:10px;">अजून कोणतीही चौकशी पाठवलेली नाही.</p>
-          <a href="./search.html" class="btn-search-main" style="max-width:200px; margin:0 auto;">प्रॉपर्टी शोधा</a>
-        </div>`;
-      } else {
-        enqBox.innerHTML = allEnq.map(e => `
-          <div class="record-card">
-            <div>
-              <strong>${e.propertyTitle || e.serviceType || 'प्रॉपर्टी चौकशी'}</strong>
-              <div class="record-meta">
-                ${e.propertyId ? `ID: ${e.propertyId} • ` : ''}संपर्क: ${e.customerPhone || e.phone || '-'} • तारीख: ${new Date(e.createdAt).toLocaleDateString('en-IN')}
-              </div>
+        enqBox.innerHTML = `
+          <div class="empty-dash-box">
+            <i class="fa-solid fa-envelope-open-text" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">अजून कोणतीही चौकशी किंवा गरज नोंदवलेली नाही</h4>
+            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">तुम्ही सांगलीतील प्रॉपर्टी शोधू शकता किंवा "मला प्रॉपर्टी हवी आहे" फॉर्म भरून मोफत पर्याय मिळवू शकता.</p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <a href="./search.html" class="btn-search-main" style="width:auto; padding:10px 18px;">प्रॉपर्टी शोधा</a>
+              <a href="../index.html#buyerRequirementSection" class="btn-action btn-enquire" style="padding:10px 16px;">माझी गरज नोंदवा</a>
             </div>
-            <span class="badge badge-verified">${e.status || 'Submitted'}</span>
-          </div>`).join("");
+          </div>`;
+      } else {
+        enqBox.innerHTML = allEnq.map(e => {
+          const dt = e.createdAt ? new Date(e.createdAt).toLocaleDateString("en-IN") : "-";
+          const isValidPropLink = e.propId && !e.isReq && !e.propId.startsWith("SRV") && !e.propId.startsWith("PROFILE") && e.propId !== "WALKIN";
+          return `
+            <div class="record-card ${e.isReq ? 'req-hot' : ''}">
+              <div>
+                <span class="type-mini-pill">${escHtml(e.kind)}</span><br/>
+                <strong style="color:#090D16; font-size:14.5px;">${escHtml(e.title)}</strong>
+                <div class="record-meta">
+                  ${e.propId ? `ID: ${escHtml(e.propId)} • ` : ''}संपर्क: ${escHtml(e.phone)} • तारीख: ${escHtml(dt)}
+                  ${e.detail ? `<br/><span style="color:#334155;">तपशील: ${escHtml(e.detail)}</span>` : ''}
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <span class="badge badge-verified">${escHtml(e.status)}</span>
+                ${isValidPropLink ? `<a href="./property.html?id=${escHtml(e.propId)}" class="btn-pill" style="font-size:11px;">प्रॉपर्टी पहा →</a>` : ''}
+              </div>
+            </div>`;
+        }).join("");
       }
 
       // 2. Site Visits
       const visitBox = document.getElementById("visitsList");
       if (!visits.length) {
-        visitBox.innerHTML = `<div class="info-box" style="text-align:center;">
-          <p style="font-weight:700; color:var(--text-muted); margin-bottom:10px;">सध्या कोणतीही साईट व्हिजिट बुक केलेली नाही.</p>
-          <a href="./search.html" class="btn-search-main" style="max-width:220px; margin:0 auto;">प्रॉपर्टी पहा व व्हिजिट बुक करा</a>
-        </div>`;
+        visitBox.innerHTML = `
+          <div class="empty-dash-box">
+            <i class="fa-regular fa-calendar-check" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">सध्या कोणतीही साईट व्हिजिट बुक केलेली नाही</h4>
+            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">कोणत्याही प्रॉपर्टीच्या पेजवर जाऊन सोयीच्या तारखेनुसार साईट व्हिजिट बुक करा.</p>
+            <a href="./search.html" class="btn-search-main" style="width:auto; padding:10px 20px; display:inline-flex;">प्रॉपर्टी पहा व व्हिजिट बुक करा</a>
+          </div>`;
       } else {
         visitBox.innerHTML = visits.map((v, idx) => `
           <div class="record-card">
             <div>
-              <strong>${v.propertyTitle}</strong>
+              <strong style="color:#090D16; font-size:14.5px;">${escHtml(v.propertyTitle)}</strong>
               <div class="record-meta">
-                <i class="fa-regular fa-calendar"></i> ${v.visitDate} • <i class="fa-regular fa-clock"></i> ${v.visitSlot}
+                <i class="fa-regular fa-calendar" style="color:#D97706;"></i> ${escHtml(v.visitDate)} •
+                <i class="fa-regular fa-clock" style="color:#D97706;"></i> ${escHtml(v.visitSlot)}
               </div>
-              <div class="record-meta">ID: ${v.propertyId}</div>
+              <div class="record-meta">ID: ${escHtml(v.propertyId || '-')}</div>
             </div>
-            <div style="text-align:right;">
-              <span class="badge badge-featured">${v.status || 'Requested'}</span><br/>
-              <button class="btn-pill" style="margin-top:6px; font-size:11px;" onclick="cancelVisit(${idx})">रद्द करा</button>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+              <span class="badge ${v.status === 'Confirmed' || v.status === 'Completed' ? 'badge-verified' : 'badge-featured'}">${escHtml(v.status || 'Requested')}</span>
+              <div style="display:flex; gap:6px;">
+                ${v.propertyId ? `<a href="./property.html?id=${escHtml(v.propertyId)}" class="btn-pill" style="font-size:11px;">पहा</a>` : ''}
+                <button type="button" class="btn-pill" style="font-size:11px; color:#B91C1C;" onclick="cancelVisit(${idx})">रद्द करा</button>
+              </div>
             </div>
           </div>`).join("");
       }
 
-      // 3. Saved Searches / Alerts
+      // 3. Saved Properties (Includes Sold Out badge so user sees status transparently)
+      const savedGrid = document.getElementById("savedPropsGrid");
+      if (!savedIds.length) {
+        savedGrid.innerHTML = `
+          <div class="empty-dash-box" style="grid-column:1/-1;">
+            <i class="fa-regular fa-heart" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">अजून कोणतीही प्रॉपर्टी सेव्ह केलेली नाही</h4>
+            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">प्रॉपर्टी कार्डवरील ❤️ आयकॉनवर क्लिक करून तुमच्या पसंतीची घरे व प्लॉट्स सेव्ह करा.</p>
+            <a href="./search.html" class="btn-search-main" style="width:auto; padding:10px 20px; display:inline-flex;">प्रॉपर्टी शोधा</a>
+          </div>`;
+      } else {
+        const allProps = await window.SPH_DB.getAllPropertiesForAdmin();
+        const matched = savedIds.map(id => allProps.find(p => p.id === id)).filter(Boolean);
+
+        savedGrid.innerHTML = matched.length
+          ? matched.map(p => {
+              const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+              const isSold = Boolean(p.sold || p.availability === "Sold Out");
+              return `
+                <article class="prop-card">
+                  <div class="prop-img-wrap" style="height:165px;">
+                    <a href="./property.html?id=${escHtml(p.id)}">
+                      <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" loading="lazy" />
+                    </a>
+                    <div class="prop-badges-top">
+                      ${isSold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
+                      ${p.verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+                    </div>
+                    <div class="prop-price-tag">${escHtml(p.priceText)}</div>
+                  </div>
+                  <div class="prop-body">
+                    <a href="./property.html?id=${escHtml(p.id)}" class="prop-title">${escHtml(p.title)}</a>
+                    <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)}</div>
+                    <div class="prop-actions" style="grid-template-columns:1.3fr 1fr; margin-top:8px;">
+                      <a href="./property.html?id=${escHtml(p.id)}" class="btn-action btn-enquire">तपशील पहा</a>
+                      <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C;" onclick="removeSavedProp('${escHtml(p.id)}')">काढा ✕</button>
+                    </div>
+                  </div>
+                </article>`;
+            }).join("")
+          : `<div class="empty-dash-box" style="grid-column:1/-1;"><p>सेव्ह प्रॉपर्टीज सापडल्या नाहीत.</p></div>`;
+      }
+
+      // 4. Saved Searches / Alerts
       const alertBox = document.getElementById("alertsList");
       if (!alerts.length) {
-        alertBox.innerHTML = `<div class="info-box" style="text-align:center;">
-          <p style="font-weight:700; color:var(--text-muted); margin-bottom:10px;">कोणताही शोध सेव्ह केलेला नाही.</p>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Search पेजवर तुमचे फिल्टर्स निवडून 'Save Search' दाबा.</p>
-          <a href="./search.html" class="btn-search-main" style="max-width:200px; margin:0 auto;">शोध पेजवर जा</a>
-        </div>`;
+        alertBox.innerHTML = `
+          <div class="empty-dash-box">
+            <i class="fa-regular fa-bell" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">कोणताही शोध सेव्ह केलेला नाही</h4>
+            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">Search पेजवर तुमचे तालुका व बजेट फिल्टर्स निवडून 'Save Search' दाबा.</p>
+            <a href="./search.html" class="btn-search-main" style="width:auto; padding:10px 20px; display:inline-flex;">शोध पेजवर जा</a>
+          </div>`;
       } else {
         alertBox.innerHTML = alerts.map((a, idx) => `
           <div class="record-card">
             <div>
-              <strong>${a.taluka === 'all' ? 'संपूर्ण सांगली जिल्हा' : a.taluka} — ${a.type === 'all' ? 'सर्व प्रॉपर्टी' : a.type}</strong>
+              <strong style="color:#090D16; font-size:14.5px;">
+                ${a.taluka === 'all' ? 'संपूर्ण सांगली जिल्हा' : escHtml(a.taluka)} — ${a.type === 'all' ? 'सर्व प्रॉपर्टी' : escHtml(a.type)}
+              </strong>
               <div class="record-meta">
-                शोध शब्द: ${a.keyword || 'सर्व'} • बजेट: ${a.budget === 'all' ? 'सर्व' : '₹' + (Number(a.budget)/100000) + ' लाखांपर्यंत'} • सेव्ह: ${a.savedAt}
+                शोध शब्द: ${escHtml(a.keyword || 'सर्व')} • बजेट: ${escHtml(formatAlertBudget(a.budget))} • सेव्ह: ${escHtml(a.savedAt || '-')}
               </div>
             </div>
             <div style="display:flex; gap:6px;">
-              <a href="./search.html?taluka=${a.taluka}&type=${a.type}&q=${encodeURIComponent(a.keyword || '')}" class="btn-action btn-call" style="padding:7px 10px;">पहा</a>
-              <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:7px 10px;" onclick="removeAlert(${idx})">काढा</button>
+              <a href="./search.html?taluka=${encodeURIComponent(a.taluka || 'all')}&type=${encodeURIComponent(a.type || 'all')}&budget=${encodeURIComponent(a.budget || 'all')}&q=${encodeURIComponent(a.keyword || '')}" class="btn-action btn-call" style="padding:7px 12px;">पहा</a>
+              <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:7px 11px;" onclick="removeAlert(${idx})">काढा</button>
             </div>
           </div>`).join("");
       }
 
-      // 4. Profile
+      // 5. Profile (Auto-sync with sph_current_user & sph_user_profile)
       const prof = JSON.parse(localStorage.getItem("sph_user_profile") || "{}");
-      if (prof.name) document.getElementById("profName").value = prof.name;
-      if (prof.phone) document.getElementById("profPhone").value = prof.phone;
-      if (prof.email) document.getElementById("profEmail").value = prof.email;
+      document.getElementById("profName").value = prof.name || currUser.name || "";
+      document.getElementById("profPhone").value = prof.phone || currUser.phone || "";
+      document.getElementById("profEmail").value = prof.email || currUser.email || "";
       if (prof.taluka) document.getElementById("profTaluka").value = prof.taluka;
     }
 
     function cancelVisit(idx) {
+      if (!confirm("ही साईट व्हिजिट रद्द करायची आहे का?")) return;
       const visits = JSON.parse(localStorage.getItem("sph_visits") || "[]");
       visits.splice(idx, 1);
       localStorage.setItem("sph_visits", JSON.stringify(visits));
+      renderDashboard();
+    }
+
+    function removeSavedProp(propId) {
+      const saved = JSON.parse(localStorage.getItem("sph_saved") || "[]").filter(id => id !== propId);
+      localStorage.setItem("sph_saved", JSON.stringify(saved));
       renderDashboard();
     }
 
@@ -319,16 +595,41 @@
       renderDashboard();
     }
 
-    function saveCustomerProfile(e) {
+    async function saveCustomerProfile(e) {
       e.preventDefault();
       const profile = {
         name: document.getElementById("profName").value.trim(),
         phone: document.getElementById("profPhone").value.trim(),
         email: document.getElementById("profEmail").value.trim(),
-        taluka: document.getElementById("profTaluka").value
+        taluka: document.getElementById("profTaluka").value,
+        updatedAt: new Date().toISOString()
       };
       localStorage.setItem("sph_user_profile", JSON.stringify(profile));
+
+      // मुख्य लॉगिन सेशनमध्येही सिंक करा
+      const curr = JSON.parse(localStorage.getItem("sph_current_user") || "null");
+      if (curr) {
+        curr.name = profile.name;
+        curr.phone = profile.phone;
+        if (profile.email) curr.email = profile.email;
+        curr.preferredTaluka = profile.taluka;
+        localStorage.setItem("sph_current_user", JSON.stringify(curr));
+
+        if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined" && curr.uid) {
+          try {
+            await firebase.firestore().collection("users").doc(curr.uid).set({
+              name: profile.name,
+              phone: profile.phone,
+              preferredTaluka: profile.taluka
+            }, { merge: true });
+          } catch (err) {
+            console.warn("Firestore profile update fallback:", err);
+          }
+        }
+      }
+
       alert("तुमची प्रोफाइल माहिती यशस्वीरीत्या सेव्ह झाली आहे!");
+      renderDashboard();
     }
 
     document.addEventListener("DOMContentLoaded", renderDashboard);
