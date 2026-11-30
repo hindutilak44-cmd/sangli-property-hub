@@ -1,10 +1,11 @@
 /* =========================================================
    Sangli Property Hub - Front Page High-Revenue Ad Engine
    Theme: 3D Luxury Obsidian + Champagne Gold
-   1) Mega Flash Popup  2) Launch Poster Slider  3) 10-Sec Video Reels
+   - Live Firestore Sync (platform_settings/front_page_ads)
+   - Live Click ROI Tracking (platform_settings/ad_clicks)
+   - 1) Mega Flash Popup  2) Launch Poster Slider  3) 10-Sec Video Reels
    ========================================================= */
 (function () {
-  // डिफॉल्ट डेमो जाहिराती (Admin मधून 'sph_front_ads' अपडेट करताच खऱ्या जाहिराती दिसतील)
   const DEFAULT_FRONT_ADS = {
     flashPopup: {
       id: "FL-01",
@@ -83,20 +84,127 @@
     ]
   };
 
-  function getFrontAdsData() {
-    const saved = JSON.parse(localStorage.getItem("sph_front_ads") || "null");
-    return saved || DEFAULT_FRONT_ADS;
+  let activeAdsData = null;
+  let currentSlide = 0;
+  let slideTimer = null;
+
+  function escHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  // जाहिरात क्लिक ट्रॅकिंग (बिल्डरला ROI रिपोर्ट दाखवण्यासाठी)
+  function getCachedFrontAdsData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("sph_front_ads") || "null");
+      if (saved && (saved.flashPopup || saved.posters || saved.reels)) {
+        return {
+          flashPopup: saved.flashPopup || DEFAULT_FRONT_ADS.flashPopup,
+          posters: Array.isArray(saved.posters) ? saved.posters : DEFAULT_FRONT_ADS.posters,
+          reels: Array.isArray(saved.reels) ? saved.reels : DEFAULT_FRONT_ADS.reels
+        };
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_FRONT_ADS));
+  }
+
+  async function loadFrontAdsData() {
+    let data = getCachedFrontAdsData();
+
+    // Live Firebase असल्यास Firestore मधून ताज्या अ‍ॅडमिन जाहिराती आणा
+    if (
+      window.SPH_DB &&
+      typeof window.SPH_DB.isLive === "function" &&
+      window.SPH_DB.isLive() &&
+      typeof firebase !== "undefined" &&
+      firebase.firestore
+    ) {
+      try {
+        const doc = await firebase
+          .firestore()
+          .collection("platform_settings")
+          .doc("front_page_ads")
+          .get();
+        if (doc.exists) {
+          const remote = doc.data() || {};
+          data = {
+            flashPopup: remote.flashPopup || data.flashPopup,
+            posters: Array.isArray(remote.posters) ? remote.posters : data.posters,
+            reels: Array.isArray(remote.reels) ? remote.reels : data.reels
+          };
+          localStorage.setItem("sph_front_ads", JSON.stringify(data));
+        }
+      } catch (err) {
+        console.warn("Firestore front_page_ads fallback:", err);
+      }
+    }
+
+    activeAdsData = data;
+    return data;
+  }
+
+  function getReelStartPriceText() {
+    try {
+      if (window.SPH_DB && typeof window.SPH_DB.getPlanCatalog === "function") {
+        const cat = window.SPH_DB.getPlanCatalog();
+        const reelPkg = (cat.adPackages || []).find(a => a.slot === "reels");
+        if (reelPkg && Number(reelPkg.price) > 0) {
+          return "₹" + Number(reelPkg.price).toLocaleString("en-IN");
+        }
+      }
+    } catch (e) {}
+    return "₹1,999";
+  }
+
+  function formatEmbedVideoUrl(rawUrl) {
+    let url = String(rawUrl || "").trim();
+    if (url.includes("youtube.com/shorts/")) {
+      const id = url.split("youtube.com/shorts/")[1].split(/[?&]/)[0];
+      url = `https://www.youtube.com/embed/${id}`;
+    } else if (url.includes("youtu.be/")) {
+      const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
+      url = `https://www.youtube.com/embed/${id}`;
+    } else if (url.includes("youtube.com/watch?v=")) {
+      const id = url.split("v=")[1].split(/[?&]/)[0];
+      url = `https://www.youtube.com/embed/${id}`;
+    }
+    return url;
+  }
+
+  // जाहिरात क्लिक ट्रॅकिंग (Local + Live Firestore ROI)
   window.trackSphAdClick = function (adId) {
-    const stats = JSON.parse(localStorage.getItem("sph_ad_clicks") || "{}");
-    stats[adId] = (stats[adId] || 0) + 1;
-    localStorage.setItem("sph_ad_clicks", JSON.stringify(stats));
+    if (!adId) return;
+    try {
+      const stats = JSON.parse(localStorage.getItem("sph_ad_clicks") || "{}");
+      stats[adId] = (stats[adId] || 0) + 1;
+      localStorage.setItem("sph_ad_clicks", JSON.stringify(stats));
+    } catch (e) {}
+
+    if (
+      window.SPH_DB &&
+      typeof window.SPH_DB.isLive === "function" &&
+      window.SPH_DB.isLive() &&
+      typeof firebase !== "undefined" &&
+      firebase.firestore
+    ) {
+      try {
+        firebase
+          .firestore()
+          .collection("platform_settings")
+          .doc("ad_clicks")
+          .set({ [adId]: firebase.firestore.FieldValue.increment(1) }, { merge: true });
+      } catch (err) {
+        console.warn("Firestore ad click log warning:", err);
+      }
+    }
   };
 
   function injectAdStyles() {
+    if (document.getElementById("sph-front-ads-style")) return;
     const style = document.createElement("style");
+    style.id = "sph-front-ads-style";
     style.textContent = `
       /* 3D Luxury Launch Ticker */
       .launch-ticker {
@@ -226,7 +334,7 @@
         border-radius: 8px;
       }
 
-      /* Reels Section Header Fix (No Wrapping) */
+      /* Reels Section Header */
       .reels-header {
         display: flex;
         align-items: center;
@@ -350,7 +458,7 @@
         top: 10px;
         right: 10px;
         z-index: 5;
-        background: rgba(9, 13, 22, 0.8);
+        background: rgba(9, 13, 22, 0.82);
         border: 1px solid rgba(255, 255, 255, 0.25);
         color: #FFFFFF;
         border-radius: 20px;
@@ -390,88 +498,93 @@
     document.head.appendChild(style);
   }
 
-  let currentSlide = 0;
-  let slideTimer = null;
-
-  function renderFrontAds() {
+  async function renderFrontAds() {
     const root = document.getElementById("sph-front-ads-root");
     if (!root) return;
     injectAdStyles();
-    const data = getFrontAdsData();
 
-    // 1. Ticker + Poster Slider + 10-Sec Video Reels HTML
-    root.innerHTML = `
-      <!-- Breaking New Launch Ticker -->
+    const data = await loadFrontAdsData();
+    const fl = data.flashPopup || DEFAULT_FRONT_ADS.flashPopup;
+    const posters = Array.isArray(data.posters) ? data.posters : [];
+    const reels = Array.isArray(data.reels) ? data.reels : [];
+    const reelPriceText = getReelStartPriceText();
+
+    const tickerHtml = fl && fl.active && fl.title ? `
       <div class="launch-ticker">
-        <span><i class="fa-solid fa-fire" style="color:#FCD34D;"></i> ${data.flashPopup.title}</span>
-        <a href="${data.flashPopup.link}" onclick="trackSphAdClick('${data.flashPopup.id}')">पहा →</a>
-      </div>
+        <span><i class="fa-solid fa-fire" style="color:#FCD34D;"></i> ${escHtml(fl.title)}</span>
+        <a href="${escHtml(fl.link || './pages/search.html')}" onclick="trackSphAdClick('${escHtml(fl.id)}')">पहा →</a>
+      </div>` : "";
 
-      <!-- Hero Launch Poster Slider -->
+    const sliderHtml = posters.length ? `
       <div class="poster-slider-wrap" id="sphPosterSlider">
-        ${data.posters.map((p, idx) => `
+        ${posters.map((p, idx) => `
           <div class="poster-slide ${idx === 0 ? 'active' : ''}">
-            <img src="${p.img}" alt="${p.title}" />
-            <span class="poster-tag">${p.tag}</span>
+            <img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" />
+            <span class="poster-tag">${escHtml(p.tag || 'LAUNCH')}</span>
             <span class="poster-ad-label">Sponsored Ad</span>
             <div class="poster-overlay">
-              <h3>${p.title}</h3>
-              <p>${p.sub}</p>
+              <h3>${escHtml(p.title)}</h3>
+              <p>${escHtml(p.sub || '')}</p>
               <div class="poster-cta-row">
-                <a href="${p.link}" onclick="trackSphAdClick('${p.id}')" class="btn-action btn-enquire" style="padding:8px 14px;">प्रोजेक्ट पहा</a>
-                <a href="https://wa.me/91${p.phone}?text=${encodeURIComponent('नमस्कार, Sangli Property Hub वर ' + p.title + ' जाहिरात पाहिली. कृपया माहिती द्या.')}"
-                   target="_blank" onclick="trackSphAdClick('${p.id}')" class="btn-action btn-wa" style="padding:8px 13px;">
+                <a href="${escHtml(p.link || './pages/search.html')}" onclick="trackSphAdClick('${escHtml(p.id)}')" class="btn-action btn-enquire" style="padding:8px 14px;">प्रोजेक्ट पहा</a>
+                <a href="https://wa.me/91${escHtml(p.phone || '9423151668')}?text=${encodeURIComponent('नमस्कार, Sangli Property Hub वर ' + (p.title || '') + ' जाहिरात पाहिली. कृपया माहिती द्या.')}"
+                   target="_blank" onclick="trackSphAdClick('${escHtml(p.id)}')" class="btn-action btn-wa" style="padding:8px 13px;">
                   <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </a>
               </div>
             </div>
           </div>
         `).join("")}
-        <div class="poster-dots">
-          ${data.posters.map((_, i) => `<span class="poster-dot ${i === 0 ? 'active' : ''}" onclick="goSphSlide(${i})"></span>`).join("")}
-        </div>
-      </div>
+        ${posters.length > 1 ? `
+          <div class="poster-dots">
+            ${posters.map((_, i) => `<span class="poster-dot ${i === 0 ? 'active' : ''}" onclick="goSphSlide(${i})"></span>`).join("")}
+          </div>` : ""}
+      </div>` : "";
 
-      <!-- 10-Second Builder Video Reels Section -->
+    const reelsHtml = `
       <section class="section-block">
         <div class="reels-header">
           <h3 class="section-title"><i class="fa-solid fa-clapperboard"></i> 10-सेकंद साईट लॉन्च रील्स</h3>
-          <a href="./pages/builder-plans.html" class="view-all-link">तुमची रील टाका →</a>
+          <a href="./pages/builder-plans.html#launchPackages" class="view-all-link">तुमची रील टाका →</a>
         </div>
         <div class="reels-scroll">
-          ${data.reels.map((r, i) => `
+          ${reels.map((r, i) => `
             <div class="reel-card" onclick="openSphReel(${i})">
-              <img src="${r.thumb}" alt="${r.title}" loading="lazy" />
-              <span class="reel-duration"><i class="fa-solid fa-video"></i> ${r.duration}</span>
+              <img src="${escHtml(r.thumb)}" alt="${escHtml(r.title)}" loading="lazy" />
+              <span class="reel-duration"><i class="fa-solid fa-video"></i> ${escHtml(r.duration || '0:10')}</span>
               <div class="reel-play-icon"><i class="fa-solid fa-play"></i></div>
               <div class="reel-caption">
-                <small>${r.builder} • ${r.price}</small>
-                <strong>${r.title}</strong>
+                <small>${escHtml(r.builder)} • ${escHtml(r.price)}</small>
+                <strong>${escHtml(r.title)}</strong>
               </div>
             </div>
           `).join("")}
-          <!-- Advertise CTA Card inside Reels -->
-          <a href="./pages/builder-plans.html" class="reel-card reel-cta-card">
+          <a href="./pages/builder-plans.html#launchPackages" class="reel-card reel-cta-card">
             <i class="fa-solid fa-circle-plus" style="font-size:34px; color:#FBBF24; margin-bottom:10px;"></i>
             <strong style="font-size:13.5px; color:#FDE68A;">तुमची साईट रील येथे झळकवा!</strong>
-            <small style="font-size:11px; color:#CBD5E1; margin-top:6px;">फक्त ₹1,999 पासून • 10-Sec Video Ad</small>
+            <small style="font-size:11px; color:#CBD5E1; margin-top:6px;">फक्त ${escHtml(reelPriceText)} पासून • 10-Sec Video Ad</small>
           </a>
         </div>
-      </section>
+      </section>`;
+
+    root.innerHTML = `
+      ${tickerHtml}
+      ${sliderHtml}
+      ${reelsHtml}
 
       <!-- Flash Popup Modal -->
-      <div class="sph-ad-modal" id="sphFlashModal">
+      <div class="sph-ad-modal" id="sphFlashModal" onclick="if(event.target===this) closeSphFlash()">
         <div class="flash-box">
-          <button class="flash-close" onclick="closeSphFlash()">✕ बंद करा</button>
-          <img src="${data.flashPopup.img}" style="width:100%; height:220px; object-fit:cover; display:block;" alt="Launch Ad" />
+          <button type="button" class="flash-close" onclick="closeSphFlash()">✕ बंद करा</button>
+          <img src="${escHtml(fl.img)}" style="width:100%; height:220px; object-fit:cover; display:block;" alt="Launch Ad" />
           <div style="padding:16px;">
-            <span class="badge badge-featured" style="margin-bottom:6px;">${data.flashPopup.badge}</span>
-            <h3 style="font-size:17px; color:#090D16; font-weight:800; margin-bottom:4px;">${data.flashPopup.title}</h3>
-            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">${data.flashPopup.subtitle}</p>
+            <span class="badge badge-featured" style="margin-bottom:6px;">${escHtml(fl.badge || 'NEW LAUNCH')}</span>
+            <h3 style="font-size:17px; color:#090D16; font-weight:800; margin-bottom:4px;">${escHtml(fl.title)}</h3>
+            <p style="font-size:12.5px; color:#475569; margin-bottom:14px;">${escHtml(fl.subtitle || '')}</p>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <a href="${data.flashPopup.link}" onclick="trackSphAdClick('${data.flashPopup.id}')" class="btn-action btn-enquire" style="padding:10px;">${data.flashPopup.ctaText}</a>
-              <a href="https://wa.me/91${data.flashPopup.phone}?text=${encodeURIComponent('नमस्कार, ' + data.flashPopup.title + ' बद्दल माहिती हवी आहे.')}"
-                 target="_blank" onclick="trackSphAdClick('${data.flashPopup.id}')" class="btn-action btn-wa" style="padding:10px;">
+              <a href="${escHtml(fl.link || './pages/search.html')}" onclick="trackSphAdClick('${escHtml(fl.id)}')" class="btn-action btn-enquire" style="padding:10px;">${escHtml(fl.ctaText || 'ऑफर पहा')}</a>
+              <a href="https://wa.me/91${escHtml(fl.phone || '9423151668')}?text=${encodeURIComponent('नमस्कार, ' + (fl.title || '') + ' बद्दल माहिती हवी आहे.')}"
+                 target="_blank" onclick="trackSphAdClick('${escHtml(fl.id)}')" class="btn-action btn-wa" style="padding:10px;">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
               </a>
             </div>
@@ -480,22 +593,26 @@
       </div>
 
       <!-- Video Reel Player Modal -->
-      <div class="sph-ad-modal" id="sphReelModal">
+      <div class="sph-ad-modal" id="sphReelModal" onclick="if(event.target===this) closeSphReel()">
         <div class="reel-player-box">
-          <button class="flash-close" onclick="closeSphReel()">✕</button>
+          <button type="button" class="flash-close" onclick="closeSphReel()">✕</button>
           <div id="sphReelVideoHost"></div>
           <div class="reel-player-footer" id="sphReelFooter"></div>
         </div>
       </div>
     `;
 
-    // Auto-slide posters every 4.5 seconds
-    slideTimer = setInterval(() => {
-      goSphSlide((currentSlide + 1) % data.posters.length);
-    }, 4500);
+    // Safe Auto-Slide Posters
+    if (slideTimer) clearInterval(slideTimer);
+    if (posters.length > 1) {
+      currentSlide = 0;
+      slideTimer = setInterval(() => {
+        goSphSlide((currentSlide + 1) % posters.length);
+      }, 4500);
+    }
 
-    // Show Flash Launch Popup once per browser session (after 1.8 sec)
-    if (data.flashPopup.active && !sessionStorage.getItem("sph_flash_seen")) {
+    // Show Flash Launch Popup once per browser session
+    if (fl && fl.active && !sessionStorage.getItem("sph_flash_seen")) {
       setTimeout(() => {
         document.getElementById("sphFlashModal")?.classList.add("open");
         sessionStorage.setItem("sph_flash_seen", "1");
@@ -517,34 +634,37 @@
   };
 
   window.openSphReel = function (idx) {
-    const data = getFrontAdsData();
-    const r = data.reels[idx];
+    const data = activeAdsData || getCachedFrontAdsData();
+    const r = (data.reels || [])[idx];
     if (!r) return;
     trackSphAdClick(r.id);
 
     const host = document.getElementById("sphReelVideoHost");
-    if (r.videoUrl.includes("youtube.com") || r.videoUrl.includes("youtu.be")) {
-      host.innerHTML = `<iframe src="${r.videoUrl}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    const embedUrl = formatEmbedVideoUrl(r.videoUrl);
+    if (embedUrl.includes("youtube.com/embed/")) {
+      const sep = embedUrl.includes("?") ? "&" : "?";
+      host.innerHTML = `<iframe src="${escHtml(embedUrl + sep + 'autoplay=1')}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
     } else {
-      host.innerHTML = `<video src="${r.videoUrl}" autoplay loop controls playsinline></video>`;
+      host.innerHTML = `<video src="${escHtml(embedUrl)}" autoplay loop controls playsinline></video>`;
     }
 
     document.getElementById("sphReelFooter").innerHTML = `
-      <div style="font-size:11px; color:#FCD34D; font-weight:700;">${r.builder} • ${r.price}</div>
-      <div style="font-size:14px; font-weight:800; margin-bottom:10px;">${r.title}</div>
+      <div style="font-size:11px; color:#FCD34D; font-weight:700;">${escHtml(r.builder)} • ${escHtml(r.price)}</div>
+      <div style="font-size:14px; font-weight:800; margin-bottom:10px;">${escHtml(r.title)}</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <a href="${r.propLink}" class="btn-action btn-enquire" style="padding:9px;">प्रोजेक्ट पहा</a>
-        <a href="https://wa.me/91${r.phone}?text=${encodeURIComponent('नमस्कार, Sangli Property Hub वर ' + r.title + ' व्हिडिओ पाहिला.')}" target="_blank" class="btn-action btn-wa" style="padding:9px;">
+        <a href="${escHtml(r.propLink || './pages/search.html')}" class="btn-action btn-enquire" style="padding:9px;">प्रोजेक्ट पहा</a>
+        <a href="https://wa.me/91${escHtml(r.phone || '9423151668')}?text=${encodeURIComponent('नमस्कार, Sangli Property Hub वर ' + (r.title || '') + ' व्हिडिओ पाहिला.')}" target="_blank" class="btn-action btn-wa" style="padding:9px;">
           <i class="fa-brands fa-whatsapp"></i> WhatsApp
         </a>
       </div>
     `;
-    document.getElementById("sphReelModal").classList.add("open");
+    document.getElementById("sphReelModal")?.classList.add("open");
   };
 
   window.closeSphReel = function () {
     document.getElementById("sphReelModal")?.classList.remove("open");
-    document.getElementById("sphReelVideoHost").innerHTML = "";
+    const host = document.getElementById("sphReelVideoHost");
+    if (host) host.innerHTML = "";
   };
 
   document.addEventListener("DOMContentLoaded", renderFrontAds);
