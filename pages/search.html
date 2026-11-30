@@ -8,6 +8,33 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/customer.css" />
+  <style>
+    .badge-sold {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+    }
+    .owner-tag-mini {
+      font-size: 11px;
+      font-weight: 700;
+      color: #B45309;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      padding: 2px 7px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .empty-search-card {
+      background: #FFFFFF;
+      padding: 30px 18px;
+      border-radius: 18px;
+      text-align: center;
+      grid-column: 1 / -1;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #D97706;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+  </style>
 </head>
 <body>
 
@@ -15,8 +42,8 @@
 
   <section class="page-banner">
     <div class="container">
-      <h2><i class="fa-solid fa-magnifying-glass-location"></i> सांगली जिल्ह्यातील प्रॉपर्टी शोधा</h2>
-      <p>जिल्हा, तालुका, बजेट, RERA आणि मॅपनुसार अचूक फ्लॅट, प्लॉट व जमीन शोधा</p>
+      <h2><i class="fa-solid fa-magnifying-glass-location" style="color:#FCD34D;"></i> सांगली जिल्ह्यातील प्रॉपर्टी शोधा</h2>
+      <p>जिल्हा, तालुका, बजेट, RERA, NA आणि मॅपनुसार अचूक फ्लॅट, प्लॉट व जमीन शोधा</p>
     </div>
   </section>
 
@@ -26,15 +53,15 @@
       <div class="filter-grid">
         <div class="filter-field">
           <label>शोध शब्द / परिसर (Keyword)</label>
-          <input type="text" id="fKeyword" placeholder="विश्रामबाग, धामणी, मिरज..." oninput="applyFilters()" />
+          <input type="text" id="fKeyword" placeholder="विश्रामबाग, धामणी, मिरज, 2BHK..." oninput="applyFilters()" />
         </div>
         <div class="filter-field">
-          <label>तालुका (Taluka)</label>
+          <label>तालुका (सर्व 12 तालुके)</label>
           <select id="fTaluka" onchange="applyFilters()">
             <option value="all">सर्व सांगली जिल्हा</option>
             <option value="Sangli">सांगली शहर</option>
             <option value="Miraj">मिरज</option>
-            <option value="Kupwad">कुपवाड</option>
+            <option value="Kupwad">कुपवाड (MIDC)</option>
             <option value="Islampur">इस्लामपूर / वाळवा</option>
             <option value="Vita">विटा / खानापूर</option>
             <option value="Tasgaon">तासगाव</option>
@@ -53,24 +80,29 @@
             <option value="flat">फ्लॅट्स (Flats)</option>
             <option value="rowhouse">रो-हाऊस / बंगले</option>
             <option value="plot">NA प्लॉट्स</option>
-            <option value="land">शेतजमीन / फार्म प्लॉट्स</option>
+            <option value="farmplot">फार्म प्लॉट्स</option>
+            <option value="land">शेतजमीन (Agri Land)</option>
             <option value="commercial">कमर्शियल / दुकाने</option>
+            <option value="resale">रिसेल प्रॉपर्टी</option>
+            <option value="upcoming">आगामी प्रोजेक्ट्स</option>
           </select>
         </div>
         <div class="filter-field">
-          <label>कमाल बजेट (Max Budget)</label>
+          <label>बजेट मर्यादा (Budget)</label>
           <select id="fBudget" onchange="applyFilters()">
             <option value="all">कोणतेही बजेट</option>
             <option value="2000000">₹20 लाखांपर्यंत</option>
             <option value="4500000">₹45 लाखांपर्यंत</option>
             <option value="7500000">₹75 लाखांपर्यंत</option>
             <option value="15000000">₹1.5 कोटींपर्यंत</option>
+            <option value="above75">₹75 लाखांपुढे</option>
           </select>
         </div>
       </div>
 
       <div class="filter-checks">
         <label><input type="checkbox" id="fVerified" onchange="applyFilters()" /> फक्त Verified लिस्टिंग</label>
+        <label><input type="checkbox" id="fFeatured" onchange="applyFilters()" /> फक्त Featured प्रोजेक्ट्स</label>
         <label><input type="checkbox" id="fRera" onchange="applyFilters()" /> फक्त MahaRERA Registered</label>
         <label><input type="checkbox" id="fReady" onchange="applyFilters()" /> Ready Possession</label>
       </div>
@@ -84,14 +116,15 @@
           <option value="featured">क्रम: Featured प्रथम</option>
           <option value="low">किंमत: कमी ते जास्त</option>
           <option value="high">किंमत: जास्त ते कमी</option>
+          <option value="popular">सर्वाधिक पाहिलेले</option>
         </select>
-        <button class="btn-pill save-search" onclick="saveCurrentSearch()">
+        <button type="button" class="btn-pill save-search" onclick="saveCurrentSearch()">
           <i class="fa-regular fa-bell"></i> Save Search
         </button>
-        <button id="btnListView" class="btn-pill active" onclick="switchView('list')">
+        <button type="button" id="btnListView" class="btn-pill active" onclick="switchView('list')">
           <i class="fa-solid fa-list"></i> List
         </button>
-        <button id="btnMapView" class="btn-pill" onclick="switchView('map')">
+        <button type="button" id="btnMapView" class="btn-pill" onclick="switchView('map')">
           <i class="fa-solid fa-map"></i> Map
         </button>
       </div>
@@ -121,24 +154,82 @@
   <script src="../js/components.js"></script>
 
   <script>
+    const TALUKA_COORDS = {
+      Sangli: [16.8524, 74.5815],
+      Miraj: [16.8222, 74.6509],
+      Kupwad: [16.8850, 74.6311],
+      Islampur: [17.0489, 74.2651],
+      Vita: [17.2725, 74.5364],
+      Tasgaon: [17.0332, 74.6025],
+      Palus: [17.0974, 74.4479],
+      Kadegaon: [17.2995, 74.3278],
+      KavatheMahankal: [17.0018, 74.8634],
+      Shirala: [16.9877, 74.1292],
+      Atpadi: [17.4201, 74.9388],
+      Jat: [17.0480, 75.2173]
+    };
+
     let allProps = [];
     let filteredProps = [];
     let mapInstance = null;
     let mapMarkers = [];
 
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getOwnerRoleLabel(role) {
+      if (role === "landowner") return "🌾 थेट जमीन / प्लॉट मालक";
+      if (role === "consultant") return "🤝 प्रॉपर्टी कन्सल्टंट";
+      return "🏗️ व्हेरिफाईड बिल्डर";
+    }
+
     function readUrlParams() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("q")) document.getElementById("fKeyword").value = params.get("q");
-      if (params.get("loc")) document.getElementById("fKeyword").value = params.get("loc");
-      if (params.get("taluka")) document.getElementById("fTaluka").value = params.get("taluka");
-      if (params.get("type")) {
-        const t = params.get("type");
-        const el = document.getElementById("fType");
-        if ([...el.options].some(o => o.value === t)) el.value = t;
+      const kwParts = [];
+      if (params.get("q")) kwParts.push(params.get("q"));
+      if (params.get("loc")) kwParts.push(params.get("loc"));
+      if (params.get("bhk") && params.get("bhk") !== "all") kwParts.push(params.get("bhk"));
+      if (kwParts.length) {
+        document.getElementById("fKeyword").value = kwParts.join(" ").trim();
       }
-      if (params.get("budget") && params.get("budget") !== "all") {
-        const bMap = { "20": "2000000", "40": "4500000", "75": "7500000", "100": "15000000" };
-        document.getElementById("fBudget").value = bMap[params.get("budget")] || "all";
+
+      if (params.get("taluka")) {
+        const tSel = document.getElementById("fTaluka");
+        const tv = params.get("taluka");
+        if ([...tSel.options].some(o => o.value === tv)) tSel.value = tv;
+      }
+
+      const typeParam = params.get("type") || params.get("tab");
+      if (typeParam && typeParam !== "all" && typeParam !== "buy") {
+        const el = document.getElementById("fType");
+        if ([...el.options].some(o => o.value === typeParam)) el.value = typeParam;
+      }
+
+      const bParam = params.get("budget");
+      if (bParam && bParam !== "all") {
+        const bMap = {
+          "20": "2000000",
+          "40": "4500000",
+          "45": "4500000",
+          "75": "7500000",
+          "75+": "above75",
+          "100": "above75",
+          "above75": "above75"
+        };
+        const target = bMap[bParam] || bParam;
+        const bEl = document.getElementById("fBudget");
+        if ([...bEl.options].some(o => o.value === target)) bEl.value = target;
+      }
+
+      if (params.get("verified") === "1" || params.get("verified") === "true") {
+        document.getElementById("fVerified").checked = true;
+      }
+      if (params.get("featured") === "1" || params.get("featured") === "true") {
+        document.getElementById("fFeatured").checked = true;
+      }
+      if (params.get("rera") === "1") {
+        document.getElementById("fRera").checked = true;
       }
     }
 
@@ -148,26 +239,39 @@
       const type = document.getElementById("fType").value;
       const budget = document.getElementById("fBudget").value;
       const onlyVerified = document.getElementById("fVerified").checked;
+      const onlyFeatured = document.getElementById("fFeatured").checked;
       const onlyRera = document.getElementById("fRera").checked;
       const onlyReady = document.getElementById("fReady").checked;
       const sort = document.getElementById("fSort").value;
 
       filteredProps = allProps.filter(p => {
-        if (kw && !(`${p.title} ${p.location} ${p.village} ${p.taluka} ${p.builderName}`).toLowerCase().includes(kw)) return false;
+        if (kw) {
+          const hay = `${p.id} ${p.title} ${p.location} ${p.village || ""} ${p.taluka} ${p.builderName || ""} ${p.bhk || ""} ${p.type}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
         if (taluka !== "all" && p.taluka !== taluka) return false;
-        if (type !== "all" && p.type !== type) return false;
-        if (budget !== "all" && p.price > Number(budget)) return false;
+        if (type !== "all") {
+          if (type === "land" && p.type !== "land" && p.type !== "farmplot") return false;
+          else if (type !== "land" && p.type !== type) return false;
+        }
+        if (budget === "above75") {
+          if (Number(p.price) < 7500000) return false;
+        } else if (budget !== "all" && Number(p.price) > Number(budget)) {
+          return false;
+        }
         if (onlyVerified && !p.verified) return false;
-        if (onlyRera && (!p.reraNo || p.reraNo.includes("लागू नाही"))) return false;
+        if (onlyFeatured && !p.featured) return false;
+        if (onlyRera && (!p.reraNo || p.reraNo.includes("लागू नाही") || p.reraNo.includes("प्रलंबित"))) return false;
         if (onlyReady && !(p.possession || "").toLowerCase().includes("ready")) return false;
         return true;
       });
 
-      if (sort === "low") filteredProps.sort((a, b) => a.price - b.price);
-      else if (sort === "high") filteredProps.sort((a, b) => b.price - a.price);
+      if (sort === "low") filteredProps.sort((a, b) => (a.price || 0) - (b.price || 0));
+      else if (sort === "high") filteredProps.sort((a, b) => (b.price || 0) - (a.price || 0));
+      else if (sort === "popular") filteredProps.sort((a, b) => (b.views || 0) - (a.views || 0));
       else filteredProps.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
-      renderChips({ kw, taluka, type, budget, onlyVerified, onlyRera, onlyReady });
+      renderChips({ kw, taluka, type, budget, onlyVerified, onlyFeatured, onlyRera, onlyReady });
       renderList();
       if (document.getElementById("searchMapWrap").style.display === "block") renderMapMarkers();
     }
@@ -178,8 +282,10 @@
       if (f.kw) chips.push({ label: `शोध: ${f.kw}`, clear: () => { document.getElementById("fKeyword").value = ""; } });
       if (f.taluka !== "all") chips.push({ label: `तालुका: ${f.taluka}`, clear: () => { document.getElementById("fTaluka").value = "all"; } });
       if (f.type !== "all") chips.push({ label: `प्रकार: ${f.type}`, clear: () => { document.getElementById("fType").value = "all"; } });
-      if (f.budget !== "all") chips.push({ label: `कमाल: ₹${(Number(f.budget)/100000)} लाख`, clear: () => { document.getElementById("fBudget").value = "all"; } });
+      if (f.budget === "above75") chips.push({ label: "बजेट: ₹75 लाखांपुढे", clear: () => { document.getElementById("fBudget").value = "all"; } });
+      else if (f.budget !== "all") chips.push({ label: `कमाल: ₹${(Number(f.budget) / 100000)} लाख`, clear: () => { document.getElementById("fBudget").value = "all"; } });
       if (f.onlyVerified) chips.push({ label: "Verified", clear: () => { document.getElementById("fVerified").checked = false; } });
+      if (f.onlyFeatured) chips.push({ label: "Featured", clear: () => { document.getElementById("fFeatured").checked = false; } });
       if (f.onlyRera) chips.push({ label: "MahaRERA", clear: () => { document.getElementById("fRera").checked = false; } });
       if (f.onlyReady) chips.push({ label: "Ready Possession", clear: () => { document.getElementById("fReady").checked = false; } });
 
@@ -187,13 +293,14 @@
       chips.forEach(c => {
         const span = document.createElement("span");
         span.className = "filter-chip";
-        span.innerHTML = `${c.label} <button title="Remove">✕</button>`;
+        span.innerHTML = `${escHtml(c.label)} <button type="button" title="Remove">✕</button>`;
         span.querySelector("button").onclick = () => { c.clear(); applyFilters(); };
         bar.appendChild(span);
       });
 
       if (chips.length) {
         const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
         resetBtn.className = "btn-pill";
         resetBtn.textContent = "सर्व फिल्टर काढा (Reset)";
         resetBtn.onclick = resetAllFilters;
@@ -207,6 +314,7 @@
       document.getElementById("fType").value = "all";
       document.getElementById("fBudget").value = "all";
       document.getElementById("fVerified").checked = false;
+      document.getElementById("fFeatured").checked = false;
       document.getElementById("fRera").checked = false;
       document.getElementById("fReady").checked = false;
       applyFilters();
@@ -214,15 +322,18 @@
 
     function renderList() {
       const grid = document.getElementById("searchResultsGrid");
-      document.getElementById("resultCountText").textContent = `${filteredProps.length} प्रॉपर्टीज सापडल्या`;
+      document.getElementById("resultCountText").textContent = `${filteredProps.length} खात्रीशीर प्रॉपर्टीज सापडल्या`;
 
       if (!filteredProps.length) {
         grid.innerHTML = `
-          <div style="background:#fff; padding:28px; border-radius:14px; text-align:center; grid-column:1/-1; border:1px solid var(--border);">
-            <i class="fa-solid fa-house-circle-xmark" style="font-size:36px; color:var(--accent); margin-bottom:10px;"></i>
-            <h3>या फिल्टरनुसार सध्या कोणतीही प्रॉपर्टी सापडली नाही</h3>
-            <p style="font-size:12.5px; color:var(--text-muted); margin:6px 0 14px;">कृपया फिल्टर कमी करून पहा किंवा हा शोध सेव्ह करा, नवीन प्रॉपर्टी येताच अलर्ट मिळेल.</p>
-            <button class="btn-search-main" style="max-width:220px; margin:0 auto;" onclick="resetAllFilters()">सर्व प्रॉपर्टी पहा</button>
+          <div class="empty-search-card">
+            <i class="fa-solid fa-house-circle-xmark" style="font-size:38px; color:#D97706; margin-bottom:10px;"></i>
+            <h3 style="color:#090D16;">या फिल्टरनुसार सध्या कोणतीही प्रॉपर्टी सापडली नाही</h3>
+            <p style="font-size:12.5px; color:#475569; margin:6px 0 16px;">कृपया फिल्टर कमी करून पहा किंवा होमपेजवरील "मला प्रॉपर्टी हवी आहे" फॉर्ममध्ये तुमची गरज नोंदवा.</p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-search-main" style="width:auto; padding:10px 20px;" onclick="resetAllFilters()">सर्व प्रॉपर्टी पहा</button>
+              <a href="../index.html#buyerRequirementSection" class="btn-action btn-enquire" style="padding:10px 18px;">गरज नोंदवा (मोफत)</a>
+            </div>
           </div>`;
         return;
       }
@@ -230,39 +341,53 @@
       const saved = JSON.parse(localStorage.getItem("sph_saved") || "[]");
       grid.innerHTML = filteredProps.map(p => {
         const isSaved = saved.includes(p.id);
+        const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+        const statusText = p.sold ? "Sold Out" : (p.possession || p.availability || "उपलब्ध");
+        const waMsg = encodeURIComponent(`नमस्कार, Sangli Property Hub वर '${p.title}' (${p.id}) पाहिले. कृपया सविस्तर माहिती द्या.`);
+
         return `
           <article class="prop-card">
             <div class="prop-img-wrap">
-              <a href="./property.html?id=${p.id}">
-                <img src="${p.images[0]}" alt="${p.title}" loading="lazy" />
+              <a href="./property.html?id=${escHtml(p.id)}">
+                <img src="${escHtml(coverImg)}" alt="${escHtml(p.title)}" loading="lazy" />
               </a>
               <div class="prop-badges-top">
-                ${p.featured ? '<span class="badge badge-featured">Featured</span>' : ''}
-                ${p.verified ? '<span class="badge badge-verified">Verified</span>' : ''}
-                <span class="badge ${p.formType === 'plot_land' ? 'badge-na' : 'badge-rera'}">${p.formType === 'plot_land' ? (p.zone || 'Plot/Land') : 'MahaRERA'}</span>
+                ${p.sold ? '<span class="badge badge-sold">SOLD OUT</span>' : ''}
+                ${p.featured ? '<span class="badge badge-featured">⭐ Featured</span>' : ''}
+                ${p.verified ? '<span class="badge badge-verified">✓ Verified</span>' : ''}
+                <span class="badge ${p.formType === 'plot_land' ? 'badge-na' : 'badge-rera'}">${escHtml(p.formType === 'plot_land' ? (p.zone || 'Plot/Land') : (p.reraNo && !p.reraNo.includes('लागू नाही') ? 'MahaRERA' : 'Direct Project'))}</span>
               </div>
-              <button class="btn-fav ${isSaved ? 'saved' : ''}" onclick="toggleSearchFav('${p.id}', this)">
+              <button type="button" class="btn-fav ${isSaved ? 'saved' : ''}" onclick="toggleSearchFav('${escHtml(p.id)}', this)" aria-label="Save">
                 <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
               </button>
-              <div class="prop-price-tag">${p.priceText}</div>
+              <div class="prop-price-tag">${escHtml(p.priceText)}</div>
             </div>
             <div class="prop-body">
-              <div class="prop-id-row"><span>ID: ${p.id}</span><span>${p.updatedDate}</span></div>
-              <a href="./property.html?id=${p.id}" class="prop-title">${p.title}</a>
-              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${p.location}</div>
-              <div class="prop-specs">
-                <span><i class="fa-solid fa-ruler-combined"></i> ${p.areaText}</span>
-                <span>•</span>
-                <span>${p.possession}</span>
+              <div class="prop-id-row">
+                <span>ID: ${escHtml(p.id)}</span>
+                <span>${escHtml(p.updatedDate || "")}</span>
               </div>
-              <div class="prop-actions" style="grid-template-columns:1fr 1.3fr;">
-                <a href="./property.html?id=${p.id}" class="btn-action btn-call">संपूर्ण माहिती</a>
-                <a href="./property.html?id=${p.id}#visit" class="btn-action btn-enquire">साईट व्हिजिट / कॉल</a>
+              <div><span class="owner-tag-mini">${getOwnerRoleLabel(p.ownerRole)}</span></div>
+              <a href="./property.html?id=${escHtml(p.id)}" class="prop-title">${escHtml(p.title)}</a>
+              <div class="prop-loc"><i class="fa-solid fa-location-dot"></i> ${escHtml(p.location)}</div>
+              <div class="prop-specs">
+                <span><i class="fa-solid fa-ruler-combined" style="color:#D97706;"></i> ${escHtml(p.areaText)}</span>
+                <span>•</span>
+                <span>${escHtml(statusText)}</span>
+              </div>
+              <div class="prop-actions">
+                <a href="tel:${escHtml(p.phone)}" class="btn-action btn-call"><i class="fa-solid fa-phone"></i> कॉल</a>
+                <a href="https://wa.me/91${escHtml(p.phone)}?text=${waMsg}" target="_blank" class="btn-action btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="./property.html?id=${escHtml(p.id)}" class="btn-action btn-enquire">संपूर्ण माहिती</a>
               </div>
             </div>
           </article>
         `;
       }).join("");
+
+      if (typeof window.applyLanguage === "function" && window.SPH_LANG === "en") {
+        window.applyLanguage("en");
+      }
     }
 
     function toggleSearchFav(id, btn) {
@@ -308,20 +433,23 @@
       if (!mapInstance) return;
       mapMarkers.forEach(m => mapInstance.removeLayer(m));
       mapMarkers = [];
-      filteredProps.forEach(p => {
-        if (p.lat && p.lng) {
-          const marker = L.marker([p.lat, p.lng]).addTo(mapInstance);
-          marker.bindPopup(`
-            <div style="min-width:170px;">
-              <img src="${p.images[0]}" style="width:100%; height:85px; object-fit:cover; border-radius:6px; margin-bottom:5px;" />
-              <strong style="color:#0D47A1;">${p.priceText}</strong><br/>
-              <span style="font-size:12px; font-weight:700;">${p.title}</span><br/>
-              <small>${p.areaText}</small><br/>
-              <a href="./property.html?id=${p.id}" style="display:inline-block; margin-top:6px; color:#F57C00; font-weight:800;">तपशील पहा →</a>
-            </div>
-          `);
-          mapMarkers.push(marker);
-        }
+      filteredProps.forEach((p, idx) => {
+        const fallback = TALUKA_COORDS[p.taluka] || [16.8524, 74.5815];
+        const lat = Number(p.lat) || (fallback[0] + (idx % 5) * 0.004);
+        const lng = Number(p.lng) || (fallback[1] + (idx % 5) * 0.004);
+        const coverImg = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : p.img;
+
+        const marker = L.marker([lat, lng]).addTo(mapInstance);
+        marker.bindPopup(`
+          <div style="min-width:175px; font-family:inherit;">
+            <img src="${escHtml(coverImg)}" style="width:100%; height:88px; object-fit:cover; border-radius:8px; margin-bottom:6px; border:1px solid #F59E0B;" />
+            <strong style="color:#090D16; font-size:14px;">${escHtml(p.priceText)}</strong><br/>
+            <span style="font-size:12px; font-weight:800; color:#0F172A;">${escHtml(p.title)}</span><br/>
+            <small style="color:#475569;">${escHtml(p.areaText)} • ${escHtml(p.taluka)}</small><br/>
+            <a href="./property.html?id=${escHtml(p.id)}" style="display:inline-block; margin-top:6px; background:#090D16; color:#FCD34D; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800;">तपशील पहा →</a>
+          </div>
+        `);
+        mapMarkers.push(marker);
       });
     }
 
@@ -336,7 +464,7 @@
       };
       savedSearches.unshift(entry);
       localStorage.setItem("sph_saved_searches", JSON.stringify(savedSearches.slice(0, 10)));
-      alert("तुमचा शोध सेव्ह झाला आहे! या निकषांनुसार नवीन प्रॉपर्टी आल्यावर तुम्हाला अलर्ट दिसेल.");
+      alert("तुमचा शोध सेव्ह झाला आहे! या निकषांनुसार नवीन प्रॉपर्टी आल्यावर तुम्हाला ग्राहक डॅशबोर्डवर दिसेल.");
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
