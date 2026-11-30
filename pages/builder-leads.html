@@ -8,45 +8,161 @@
   <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="../css/dashboard.css" />
   <style>
-    .lead-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+    /* --- CRM Tabs & Toolbar --- */
+    .crm-tabs-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .lead-card.converted { border-left-color: var(--success); }
-    .lead-card.lost { border-left-color: var(--danger); }
+    .crm-tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .crm-tab-btn {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 9px 14px;
+      border-radius: 22px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.2s ease;
+    }
+    .crm-tab-btn i { color: #D97706; margin-right: 4px; }
+    .crm-tab-btn.active {
+      background: linear-gradient(135deg, #1E293B, #090D16);
+      color: #FCD34D;
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(9, 13, 22, 0.24);
+    }
+    .crm-tab-btn.active i { color: #FCD34D; }
+
+    .crm-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .crm-filter-bar input,
+    .crm-filter-bar select {
+      padding: 9px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #090D16;
+      outline: none;
+    }
+    .crm-filter-bar input:focus,
+    .crm-filter-bar select:focus {
+      border-color: #D97706;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    /* --- 3D Luxury Lead & Visit Cards --- */
+    .lead-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFD 100%);
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #D97706;
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.04), 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+    .lead-card.converted { border-left-color: #16A34A; }
+    .lead-card.lost { border-left-color: #DC2626; opacity: 0.88; }
+    .lead-card.new-lead { border-left-color: #F59E0B; }
+
     .lead-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 8px;
     }
+    .lead-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .source-tag {
+      background: #0F172A;
+      color: #FDE68A;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .due-today-tag {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
     .lead-controls {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
-      background: var(--bg-body);
-      padding: 10px;
-      border-radius: 8px;
+      gap: 9px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 11px;
+      border-radius: 12px;
       margin-top: 10px;
+    }
+    .lead-controls label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 4px;
     }
     .lead-controls select,
     .lead-controls input {
       width: 100%;
-      padding: 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
       font-size: 12.5px;
-      background: #fff;
+      font-weight: 600;
+      color: #090D16;
+      background: #FFFFFF;
+      outline: none;
     }
+    .lead-controls select:focus,
+    .lead-controls input:focus {
+      border-color: #D97706;
+    }
+
+    .empty-crm-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #D97706;
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      color: #475569;
+    }
+
     @media (min-width: 768px) {
-      .lead-controls { grid-template-columns: 1.1fr 1fr 1.5fr auto; align-items: end; }
+      .lead-controls {
+        grid-template-columns: 1.15fr 0.95fr 1.55fr auto;
+        align-items: end;
+      }
     }
   </style>
 </head>
@@ -54,29 +170,69 @@
 
   <div id="app-header"></div>
 
-  <!-- Builder Portal Navigation -->
+  <!-- Builder / Consultant Portal Navigation -->
   <div class="portal-nav">
     <div class="container portal-nav-inner">
       <a href="./builder-dashboard.html" class="pnav-link"><i class="fa-solid fa-gauge-high"></i> डॅशबोर्ड & KYC</a>
       <a href="./builder-projects.html" class="pnav-link"><i class="fa-solid fa-building-circle-arrow-right"></i> प्रोजेक्ट्स & युनिट्स</a>
       <a href="./builder-leads.html" class="pnav-link active"><i class="fa-solid fa-users-viewfinder"></i> लीड्स & साईट व्हिजिट</a>
       <a href="./builder-plans.html" class="pnav-link"><i class="fa-solid fa-crown"></i> प्लॅन्स & जाहिराती</a>
+      <a href="./builder-profile.html" class="pnav-link"><i class="fa-solid fa-id-badge"></i> माझी मिनी-साईट</a>
+      <a href="./auth.html" class="pnav-link"><i class="fa-solid fa-repeat"></i> खाते स्विच</a>
     </div>
   </div>
 
   <main class="container">
-    <!-- Top Section Switch -->
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-      <div style="display:flex; gap:8px;">
-        <button class="btn-pill active" id="btnTabLeads" onclick="switchCrmView('leads')">
+
+    <!-- 4 Quick CRM KPI Cards -->
+    <div class="kpi-grid" style="margin-bottom:16px;">
+      <div class="kpi-card">
+        <div class="kpi-head"><span>नवीन लीड्स (New)</span><i class="fa-solid fa-bolt"></i></div>
+        <div class="kpi-val" id="kpiNewLeads">0</div>
+        <div class="kpi-sub">त्वरित कॉल करणे आवश्यक</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-head"><span>आजचे Follow-ups</span><i class="fa-regular fa-bell"></i></div>
+        <div class="kpi-val" id="kpiDueToday">0</div>
+        <div class="kpi-sub">नियोजित ग्राहक संपर्क</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-head"><span>बुक झालेले (Converted)</span><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-val" id="kpiConverted">0</div>
+        <div class="kpi-sub">यशस्वी विक्री व्यवहार</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-head"><span>प्रलंबित साईट व्हिजिट</span><i class="fa-regular fa-calendar-check"></i></div>
+        <div class="kpi-val" id="kpiPendingVisits">0</div>
+        <div class="kpi-sub">पुष्टी करणे बाकी</div>
+      </div>
+    </div>
+
+    <!-- Top Tabs & Actions -->
+    <div class="crm-tabs-row">
+      <div class="crm-tab-group">
+        <button type="button" class="crm-tab-btn active" id="btnTabLeads" onclick="switchCrmView('leads')">
           <i class="fa-solid fa-phone-volume"></i> ग्राहक लीड्स (<span id="cntLeads">0</span>)
         </button>
-        <button class="btn-pill" id="btnTabVisits" onclick="switchCrmView('visits')">
+        <button type="button" class="crm-tab-btn" id="btnTabVisits" onclick="switchCrmView('visits')">
           <i class="fa-regular fa-calendar-check"></i> साईट व्हिजिट्स (<span id="cntVisits">0</span>)
         </button>
       </div>
 
-      <select id="leadStatusFilter" class="btn-pill" onchange="renderLeads()">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-action btn-enquire" style="padding:8px 14px;" onclick="openAddLeadModal()">
+          <i class="fa-solid fa-user-plus"></i> + ऑफलाईन लीड जोडा
+        </button>
+        <button type="button" class="btn-pill" onclick="exportMyLeadsCSV()">
+          <i class="fa-solid fa-file-csv"></i> CSV डाउनलोड
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Status Filter (Shown on Leads Tab) -->
+    <div class="crm-filter-bar" id="leadsFilterBar">
+      <input type="text" id="leadSearchInput" placeholder="ग्राहकाचे नाव, मोबाईल किंवा प्रोजेक्ट नाव शोधा..." style="flex:1; min-width:210px;" oninput="renderLeads()" />
+      <select id="leadStatusFilter" onchange="renderLeads()">
         <option value="all">सर्व स्टेटस (All Leads)</option>
         <option value="New">New Lead (नवीन)</option>
         <option value="Contacted">Contacted (संपर्क झाला)</option>
@@ -94,6 +250,41 @@
     <!-- Section 2: Site Visit Management -->
     <section id="view-visits" style="display:none;"></section>
   </main>
+
+  <!-- Add Manual / Walk-in Lead Modal -->
+  <div class="modal-overlay" id="addLeadModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-size:15.5px; font-weight:800; color:#090D16;">
+          <i class="fa-solid fa-user-plus" style="color:#D97706;"></i> नवीन ऑफलाईन / कॉल लीड नोंदवा
+        </h3>
+        <button type="button" class="modal-close" onclick="closeAddLeadModal()">✕</button>
+      </div>
+      <form onsubmit="saveManualLead(event)">
+        <div class="form-group">
+          <label>ग्राहकाचे पूर्ण नाव *</label>
+          <input type="text" id="mlName" required placeholder="उदा. अमोल जाधव" />
+        </div>
+        <div class="form-group">
+          <label>मोबाईल / WhatsApp नंबर (10 अंकी) *</label>
+          <input type="tel" id="mlPhone" pattern="[0-9]{10}" required placeholder="98XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>कोणत्या प्रोजेक्टमध्ये स्वारस्य आहे? *</label>
+          <input type="text" id="mlProp" required placeholder="उदा. कृष्णा हाइट्स 2 BHK / प्लॉट नं. 07" />
+        </div>
+        <div class="form-group">
+          <label>पुढील Follow-up तारीख</label>
+          <input type="date" id="mlDate" />
+        </div>
+        <div class="form-group">
+          <label>चर्चेचा तपशील / बजेट नोट्स</label>
+          <input type="text" id="mlNotes" placeholder="उदा. बजेट 42 लाख, रविवारी साईट पाहणार" />
+        </div>
+        <button type="submit" class="btn-search-main">लीड CRM मध्ये सेव्ह करा</button>
+      </form>
+    </div>
+  </div>
 
   <div id="app-footer"></div>
   <div id="app-bottom-nav"></div>
@@ -117,163 +308,297 @@
       "Closed Lost"
     ];
 
+    function escHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function normalizeLeadStatus(st) {
+      if (!st) return "New";
+      if (st === "Site Visit") return "Site Visit Scheduled";
+      return LEAD_STATUSES.includes(st) ? st : "New";
+    }
+
     function getLeads() {
-      let list = JSON.parse(localStorage.getItem("sph_leads") || "null");
-      if (!list || !list.length) {
-        list = [
-          {
-            id: "LD-101",
-            propertyId: "SPH-SGL-101",
-            propertyTitle: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
-            customerName: "अजित पाटील",
-            customerPhone: "9822112233",
-            status: "New",
-            followUpDate: "2026-12-01",
-            notes: "बजेट 40–42 लाख, बँक लोन हवे आहे.",
-            customerConsent: true,
-            createdAt: new Date().toISOString()
-          },
-          {
-            id: "LD-102",
-            propertyId: "SPH-SGL-102",
-            propertyTitle: "सुवर्णनगरी कलेक्टर NA प्लॉटिंग लेआउट",
-            customerName: "स्नेहल कुलकर्णी",
-            customerPhone: "9850445566",
-            status: "Negotiation",
-            followUpDate: "2026-12-02",
-            notes: "Plot-07 पसंत आला आहे; रविवारी कुटुंबासोबत अंतिम चर्चा.",
-            customerConsent: true,
-            createdAt: new Date().toISOString()
-          }
-        ];
-        localStorage.setItem("sph_leads", JSON.stringify(list));
-      }
+      let list = JSON.parse(localStorage.getItem("sph_leads") || "[]");
+      let mutated = false;
+      list = list.map((l, i) => {
+        const next = { ...l };
+        if (!next.id) {
+          next.id = "LD-" + (1000 + i);
+          mutated = true;
+        }
+        const normSt = normalizeLeadStatus(next.status);
+        if (next.status !== normSt) {
+          next.status = normSt;
+          mutated = true;
+        }
+        return next;
+      });
+      if (mutated) localStorage.setItem("sph_leads", JSON.stringify(list));
       return list;
     }
 
     function getVisits() {
-      let list = JSON.parse(localStorage.getItem("sph_visits") || "null");
-      if (!list || !list.length) {
-        list = [
-          {
-            id: "SV-201",
-            propertyId: "SPH-SGL-101",
-            propertyTitle: "कृष्णा हाइट्स — 2 BHK लक्झरी फ्लॅट्स",
-            customerName: "संदीप जाधव",
-            customerPhone: "9765001122",
-            visitDate: "2026-12-01",
-            visitSlot: "सकाळी 10:00 ते 12:00",
-            status: "Requested"
-          }
-        ];
-        localStorage.setItem("sph_visits", JSON.stringify(list));
-      }
+      let list = JSON.parse(localStorage.getItem("sph_visits") || "[]");
+      let mutated = false;
+      list = list.map((v, i) => {
+        if (!v.id) {
+          mutated = true;
+          return { ...v, id: "SV-" + (2000 + i) };
+        }
+        return v;
+      });
+      if (mutated) localStorage.setItem("sph_visits", JSON.stringify(list));
       return list;
     }
 
+    function updateCrmKPIs() {
+      const leads = getLeads();
+      const visits = getVisits();
+      const todayISO = new Date().toISOString().split("T")[0];
+
+      document.getElementById("cntLeads").textContent = leads.length;
+      document.getElementById("cntVisits").textContent = visits.length;
+      document.getElementById("kpiNewLeads").textContent = leads.filter(l => l.status === "New").length;
+      document.getElementById("kpiDueToday").textContent = leads.filter(l => l.followUpDate && l.followUpDate <= todayISO && l.status !== "Converted" && l.status !== "Closed Lost").length;
+      document.getElementById("kpiConverted").textContent = leads.filter(l => l.status === "Converted").length;
+      document.getElementById("kpiPendingVisits").textContent = visits.filter(v => (v.status || "Requested") === "Requested").length;
+    }
+
     function switchCrmView(tab) {
-      document.getElementById("view-leads").style.display = tab === "leads" ? "block" : "none";
-      document.getElementById("view-visits").style.display = tab === "visits" ? "block" : "none";
-      document.getElementById("btnTabLeads").classList.toggle("active", tab === "leads");
-      document.getElementById("btnTabVisits").classList.toggle("active", tab === "visits");
-      document.getElementById("leadStatusFilter").style.display = tab === "leads" ? "inline-flex" : "none";
+      const isLeads = tab === "leads";
+      document.getElementById("view-leads").style.display = isLeads ? "block" : "none";
+      document.getElementById("view-visits").style.display = isLeads ? "none" : "block";
+      document.getElementById("leadsFilterBar").style.display = isLeads ? "flex" : "none";
+      document.getElementById("btnTabLeads").classList.toggle("active", isLeads);
+      document.getElementById("btnTabVisits").classList.toggle("active", !isLeads);
     }
 
     function renderLeads() {
+      updateCrmKPIs();
       const all = getLeads();
       const filter = document.getElementById("leadStatusFilter").value;
-      const list = filter === "all" ? all : all.filter(l => l.status === filter);
-      document.getElementById("cntLeads").textContent = all.length;
+      const q = (document.getElementById("leadSearchInput").value || "").trim().toLowerCase();
+      const todayISO = new Date().toISOString().split("T")[0];
+
+      const list = all.filter(l => {
+        if (filter !== "all" && l.status !== filter) return false;
+        if (q) {
+          const hay = `${l.id} ${l.customerName} ${l.customerPhone} ${l.propertyTitle} ${l.notes || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
       const wrap = document.getElementById("view-leads");
       if (!list.length) {
-        wrap.innerHTML = `<div class="dash-card" style="text-align:center;">या स्टेटसमध्ये सध्या कोणताही लीड नाही.</div>`;
+        wrap.innerHTML = `
+          <div class="empty-crm-card">
+            <i class="fa-solid fa-users-viewfinder" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">सध्या कोणतीही ग्राहक लीड उपलब्ध नाही</h4>
+            <p style="font-size:12.5px; margin-bottom:14px;">तुमच्या प्रोजेक्टवर कोणी चौकशी किंवा साईट व्हिजिट बुक करताच ती इथे आपोआप दिसेल, किंवा तुम्ही स्वतः ऑफलाईन लीड जोडू शकता.</p>
+            <button type="button" class="btn-search-main" style="width:auto; padding:9px 18px;" onclick="openAddLeadModal()">+ नवीन लीड जोडा</button>
+          </div>`;
         return;
       }
 
-      wrap.innerHTML = list.map((l, idx) => {
-        const waMsg = encodeURIComponent(`नमस्कार ${l.customerName}, सांगली प्रॉपर्टी हब वर तुम्ही '${l.propertyTitle}' बद्दल चौकशी केली होती. कधी साईट व्हिजिट करायला सोयीचे होईल?`);
-        const cls = l.status === "Converted" ? "converted" : l.status === "Closed Lost" ? "lost" : "";
+      wrap.innerHTML = list.map(l => {
+        const waMsg = encodeURIComponent(`नमस्कार ${l.customerName}, सांगली प्रॉपर्टी हब वर तुम्ही '${l.propertyTitle || "आमच्या प्रोजेक्ट"}' बद्दल चौकशी केली होती. कधी साईट व्हिजिट करायला सोयीचे होईल?`);
+        const cls = l.status === "Converted" ? "converted" : l.status === "Closed Lost" ? "lost" : l.status === "New" ? "new-lead" : "";
+        const isDue = l.followUpDate && l.followUpDate <= todayISO && l.status !== "Converted" && l.status !== "Closed Lost";
+        const createdLabel = l.createdAt ? new Date(l.createdAt).toLocaleDateString("en-IN") : "";
+
         return `
           <div class="lead-card ${cls}">
             <div class="lead-top">
               <div>
-                <span class="badge badge-verified" style="margin-bottom:4px;"><i class="fa-solid fa-check"></i> Consent Verified</span>
-                <h4 style="font-size:15px; color:var(--primary-dark);">${l.customerName} — <a href="tel:${l.customerPhone}" style="color:var(--accent);">${l.customerPhone}</a></h4>
-                <p style="font-size:12px; color:var(--text-muted);">${l.propertyTitle} (${l.propertyId || 'SPH'})</p>
+                <div class="lead-badges-row">
+                  <span class="badge badge-verified"><i class="fa-solid fa-check"></i> Consent Verified</span>
+                  <span class="source-tag">${escHtml(l.source || "Portal Lead")}</span>
+                  ${isDue ? '<span class="due-today-tag"><i class="fa-solid fa-bell"></i> Follow-up Due</span>' : ''}
+                </div>
+                <h4 style="font-size:15.5px; font-weight:800; color:#090D16;">
+                  ${escHtml(l.customerName)} —
+                  <a href="tel:${escHtml(l.customerPhone)}" style="color:#B45309;">${escHtml(l.customerPhone)}</a>
+                </h4>
+                <p style="font-size:12px; color:#475569; margin-top:2px;">
+                  <strong>${escHtml(l.propertyTitle || "प्रॉपर्टी चौकशी")}</strong>
+                  ${l.propertyId ? ` (${escHtml(l.propertyId)})` : ""}
+                  ${createdLabel ? ` • ${escHtml(createdLabel)}` : ""}
+                </p>
               </div>
-              <div style="display:flex; gap:6px;">
-                <a href="tel:${l.customerPhone}" class="btn-action btn-call" style="padding:7px 12px;"><i class="fa-solid fa-phone"></i> कॉल</a>
-                <a href="https://wa.me/91${l.customerPhone}?text=${waMsg}" target="_blank" class="btn-action btn-wa" style="padding:7px 12px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="tel:${escHtml(l.customerPhone)}" class="btn-action btn-call" style="padding:7px 12px;"><i class="fa-solid fa-phone"></i> कॉल</a>
+                <a href="https://wa.me/91${escHtml(l.customerPhone)}?text=${waMsg}" target="_blank" class="btn-action btn-wa" style="padding:7px 12px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <button type="button" class="btn-pill" style="color:#FCA5A5;" onclick="deleteLead('${escHtml(l.id)}')" title="काढा">✕</button>
               </div>
             </div>
 
             <div class="lead-controls">
               <div>
-                <label style="font-size:11px; font-weight:700;">लीड स्टेटस (CRM Stage)</label>
-                <select id="st-${idx}">
-                  ${LEAD_STATUSES.map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join("")}
+                <label>लीड स्टेटस (CRM Stage)</label>
+                <select id="st-${escHtml(l.id)}">
+                  ${LEAD_STATUSES.map(s => `<option value="${escHtml(s)}" ${l.status === s ? 'selected' : ''}>${escHtml(s)}</option>`).join("")}
                 </select>
               </div>
               <div>
-                <label style="font-size:11px; font-weight:700;">पुढील Follow-up तारीख</label>
-                <input type="date" id="dt-${idx}" value="${l.followUpDate || ''}" />
+                <label>पुढील Follow-up तारीख</label>
+                <input type="date" id="dt-${escHtml(l.id)}" value="${escHtml(l.followUpDate || '')}" />
               </div>
               <div>
-                <label style="font-size:11px; font-weight:700;">लीड नोट्स (चर्चेचा तपशील)</label>
-                <input type="text" id="nt-${idx}" value="${l.notes || ''}" placeholder="ग्राहकाची गरज / ऑफर लिहा..." />
+                <label>लीड नोट्स (चर्चेचा तपशील)</label>
+                <input type="text" id="nt-${escHtml(l.id)}" value="${escHtml(l.notes || '')}" placeholder="ग्राहकाची गरज / ऑफर लिहा..." />
               </div>
-              <button class="btn-action btn-enquire" style="padding:9px 14px;" onclick="updateLead('${l.id || idx}', ${idx})">अपडेट करा</button>
+              <button type="button" class="btn-action btn-enquire" style="padding:9px 15px;" onclick="updateLead('${escHtml(l.id)}')">
+                <i class="fa-solid fa-floppy-disk"></i> सेव्ह
+              </button>
             </div>
           </div>`;
       }).join("");
     }
 
-    function updateLead(idOrIdx, idx) {
+    async function updateLead(leadId) {
       const all = getLeads();
-      const target = all.find(x => x.id === idOrIdx) || all[idx];
+      const target = all.find(x => x.id === leadId);
       if (!target) return;
-      target.status = document.getElementById(`st-${idx}`).value;
-      target.followUpDate = document.getElementById(`dt-${idx}`).value;
-      target.notes = document.getElementById(`nt-${idx}`).value.trim();
+      target.status = document.getElementById(`st-${leadId}`).value;
+      target.followUpDate = document.getElementById(`dt-${leadId}`).value;
+      target.notes = document.getElementById(`nt-${leadId}`).value.trim();
+      target.updatedAt = new Date().toISOString();
       localStorage.setItem("sph_leads", JSON.stringify(all));
-      alert("लीड स्टेटस व नोट्स सेव्ह झाल्या आहेत!");
+
+      if (window.SPH_DB && window.SPH_DB.isLive() && typeof firebase !== "undefined" && target.docId) {
+        try {
+          await firebase.firestore().collection("leads").doc(target.docId).set({
+            status: target.status,
+            followUpDate: target.followUpDate,
+            notes: target.notes,
+            updatedAt: target.updatedAt
+          }, { merge: true });
+        } catch (err) {
+          console.warn("Firestore lead update fallback:", err);
+        }
+      }
+
+      alert("लीड स्टेटस व नोट्स यशस्वीरीत्या सेव्ह झाल्या आहेत!");
       renderLeads();
     }
 
-    function renderVisits() {
-      const visits = getVisits();
-      document.getElementById("cntVisits").textContent = visits.length;
-      const wrap = document.getElementById("view-visits");
-
-      wrap.innerHTML = visits.map((v, idx) => `
-        <div class="lead-card">
-          <div class="lead-top">
-            <div>
-              <h4 style="font-size:15px; color:var(--primary-dark);">${v.customerName} (${v.customerPhone})</h4>
-              <p style="font-size:12.5px; font-weight:700; color:var(--accent);">${v.propertyTitle}</p>
-              <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">
-                <i class="fa-regular fa-calendar"></i> ${v.visitDate} • <i class="fa-regular fa-clock"></i> ${v.visitSlot}
-              </p>
-            </div>
-            <span class="pill-status ${v.status === 'Confirmed' ? 'pill-approved' : v.status === 'Rejected' ? 'pill-rejected' : 'pill-pending'}">${v.status}</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <button class="btn-action btn-wa" style="padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Confirmed')"><i class="fa-solid fa-check"></i> स्वीकार करा (Confirm)</button>
-            <button class="btn-action btn-call" style="padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Completed')"><i class="fa-solid fa-flag-checkered"></i> भेट पूर्ण झाली</button>
-            <button class="btn-action" style="background:#FFEBEE; color:#C62828; padding:7px 14px;" onclick="setVisitStatus(${idx}, 'Rejected')">नाकारा / वेळ बदला</button>
-          </div>
-        </div>
-      `).join("");
+    function deleteLead(leadId) {
+      if (!confirm("ही लीड CRM मधून काढून टाकायची आहे का?")) return;
+      const remaining = getLeads().filter(x => x.id !== leadId);
+      localStorage.setItem("sph_leads", JSON.stringify(remaining));
+      renderLeads();
     }
 
-    function setVisitStatus(idx, status) {
+    function openAddLeadModal() {
+      document.getElementById("addLeadModal").classList.add("open");
+    }
+
+    function closeAddLeadModal() {
+      document.getElementById("addLeadModal").classList.remove("open");
+    }
+
+    async function saveManualLead(e) {
+      e.preventDefault();
+      const prof = JSON.parse(localStorage.getItem("sph_builder_profile") || "{}");
+      await window.SPH_DB.saveLead({
+        propertyId: "WALKIN",
+        propertyTitle: document.getElementById("mlProp").value.trim(),
+        builderName: prof.company || "Builder CRM",
+        customerName: document.getElementById("mlName").value.trim(),
+        customerPhone: document.getElementById("mlPhone").value.trim(),
+        followUpDate: document.getElementById("mlDate").value,
+        notes: document.getElementById("mlNotes").value.trim() || "थेट फोन / ऑफिस भेट लीड",
+        source: "Walk-in / Direct Call",
+        status: "New",
+        customerConsent: true
+      });
+      closeAddLeadModal();
+      e.target.reset();
+      switchCrmView("leads");
+      renderLeads();
+      alert("नवीन ग्राहक लीड CRM मध्ये यशस्वीरीत्या नोंदवली गेली!");
+    }
+
+    function renderVisits() {
+      updateCrmKPIs();
       const visits = getVisits();
-      if (visits[idx]) {
-        visits[idx].status = status;
+      const wrap = document.getElementById("view-visits");
+
+      if (!visits.length) {
+        wrap.innerHTML = `
+          <div class="empty-crm-card">
+            <i class="fa-regular fa-calendar-check" style="font-size:34px; color:#D97706; margin-bottom:8px;"></i>
+            <h4 style="color:#090D16; margin-bottom:5px;">अजून कोणतीही साईट व्हिजिट विनंती नाही</h4>
+            <p style="font-size:12.5px;">प्रॉपर्टी पेजवरून कोणी ग्राहक साईट व्हिजिट बुक करताच तारीख व वेळेसह इथे दिसेल.</p>
+          </div>`;
+        return;
+      }
+
+      wrap.innerHTML = visits.map(v => {
+        const st = v.status || "Requested";
+        const pillCls = st === "Confirmed" || st === "Completed" ? "pill-approved" : st === "Rejected" ? "pill-rejected" : "pill-pending";
+        const confirmMsg = encodeURIComponent(
+          `नमस्कार ${v.customerName}, तुमची '${v.propertyTitle}' साठी ${v.visitDate} (${v.visitSlot}) ची साईट व्हिजिट निश्चित (Confirm) झाली आहे. साईट लोकेशनसाठी या नंबरवर संपर्क साधा — Sangli Property Hub.`
+        );
+        return `
+          <div class="lead-card ${st === 'Completed' ? 'converted' : st === 'Rejected' ? 'lost' : ''}">
+            <div class="lead-top">
+              <div>
+                <h4 style="font-size:15.5px; font-weight:800; color:#090D16;">
+                  ${escHtml(v.customerName)} — <a href="tel:${escHtml(v.customerPhone)}" style="color:#B45309;">${escHtml(v.customerPhone)}</a>
+                </h4>
+                <p style="font-size:12.5px; font-weight:800; color:#B45309; margin-top:2px;">${escHtml(v.propertyTitle)}</p>
+                <p style="font-size:12px; color:#475569; margin-top:4px;">
+                  <i class="fa-regular fa-calendar" style="color:#D97706;"></i> ${escHtml(v.visitDate)} •
+                  <i class="fa-regular fa-clock" style="color:#D97706;"></i> ${escHtml(v.visitSlot)}
+                </p>
+              </div>
+              <span class="pill-status ${pillCls}">${escHtml(st)}</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn-action btn-wa" style="padding:7px 13px;" onclick="setVisitStatus('${escHtml(v.id)}', 'Confirmed')">
+                <i class="fa-solid fa-check"></i> Confirm करा
+              </button>
+              <a href="https://wa.me/91${escHtml(v.customerPhone)}?text=${confirmMsg}" target="_blank" class="btn-action btn-enquire" style="padding:7px 13px;">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp पुष्टी पाठवा
+              </a>
+              <button type="button" class="btn-action btn-call" style="padding:7px 13px;" onclick="setVisitStatus('${escHtml(v.id)}', 'Completed')">
+                <i class="fa-solid fa-flag-checkered"></i> भेट पूर्ण झाली
+              </button>
+              <button type="button" class="btn-action" style="background:#FEE2E2; color:#B91C1C; padding:7px 13px;" onclick="setVisitStatus('${escHtml(v.id)}', 'Rejected')">
+                वेळ बदला / नाकारा
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function setVisitStatus(visitId, status) {
+      const visits = getVisits();
+      const target = visits.find(v => v.id === visitId);
+      if (target) {
+        target.status = status;
         localStorage.setItem("sph_visits", JSON.stringify(visits));
         renderVisits();
       }
+    }
+
+    function exportMyLeadsCSV() {
+      const list = getLeads();
+      if (!list.length) {
+        alert("डाउनलोड करण्यासाठी सध्या कोणतीही लीड उपलब्ध नाही.");
+        return;
+      }
+      const rows = [["LeadID", "CustomerName", "Phone", "Property", "Status", "FollowUpDate", "Notes", "Source"]];
+      list.forEach(l => rows.push([l.id, l.customerName, l.customerPhone, l.propertyTitle, l.status, l.followUpDate || "", l.notes || "", l.source || ""]));
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "my_builder_leads.csv";
+      link.click();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
